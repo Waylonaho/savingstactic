@@ -4,13 +4,14 @@ from datetime import datetime, timezone
 
 BASE_URL = "https://www.savingstactic.com"
 SITEMAP_PATH = "sitemap.xml"
-HUB_FOLDERS = ["tools", "tactics", "cvs", "earn", "blog"]
+HUB_FOLDERS = ["tools", "tactics", "cvs", "earn", "blog", "credit"]
 
 
 def generate_sitemap():
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     core_pages = [
         ("/", "1.0", "weekly"),
+        ("/credit/", "0.90", "weekly"),
         ("/tools/", "0.95", "weekly"),
         ("/tactics/", "0.90", "weekly"),
         ("/cvs/", "0.90", "weekly"),

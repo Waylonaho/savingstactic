@@ -27,7 +27,7 @@ jobs:
             python scripts/generate_sitemap.py
           fi
 
-      - name: Run HTML integrity audit (non-blocking for /blog/?q= search URLs)
+      - name: Run HTML integrity audit if script exists
         run: |
           if [ -f scripts/fix_remaining_issues.py ]; then
             python scripts/fix_remaining_issues.py || true

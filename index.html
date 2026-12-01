@@ -3,20 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Savings Tactic | Free Unit-Price Calculators, Price-Book &amp; Cashback Guides</title>
-    <meta name="description" content="Compare grocery unit prices, track target stock-up prices, and learn proven coupon, loyalty, and cashback strategies with free browser tools—updated November 2026.">
+    <title>Savings Tactic | Stop Overpaying at Checkout — Unit Price Tools &amp; Cashback Guides</title>
+    <meta name="description" content="Compare real grocery unit prices, spot fake store sales, and stack coupons and cashback without guesswork. Free offline-ready calculators and plain-English store guides.">
     <link rel="canonical" href="https://www.savingstactic.com/">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
+    <meta name="theme-color" content="#047857">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Savings Tactic">
-    <meta property="og:title" content="Savings Tactic | Smart Math &amp; Practical Systems to Save and Earn More">
-    <meta property="og:description" content="Free offline-ready calculators, personal Price-Book tracker, and vetted grocery, drugstore, and cashback guides.">
+    <meta property="og:title" content="Savings Tactic | Know the Real Price Before You Buy">
+    <meta property="og:description" content="Free grocery unit-price calculators, personal Price-Book trackers, and step-by-step coupon and cashback guides.">
     <meta property="og:url" content="https://www.savingstactic.com/">
     <meta name="twitter:card" content="summary_large_image">
     <script src="https://cdn.tailwindcss.com"></script>
-    <style>html { scroll-behavior: smooth; }</style>
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -26,7 +28,7 @@
       "@id": "https://www.savingstactic.com/#website",
       "url": "https://www.savingstactic.com/",
       "name": "Savings Tactic",
-      "description": "Independent consumer savings publication offering free financial and shopping calculators, browser price-book trackers, and verified cashback guides.",
+      "description": "Independent consumer savings publication offering free shopping calculators, browser price-book trackers, and practical coupon and cashback guides.",
       "publisher": {
         "@id": "https://www.savingstactic.com/#organization"
       },
@@ -53,24 +55,24 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
-    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center gap-4">
-            <a href="/" class="flex items-center space-x-2.5 shrink-0">
-                <span class="bg-blue-600 text-white font-black text-lg px-2.5 py-1 rounded-lg tracking-wider">ST</span>
-                <span class="text-lg font-extrabold tracking-tight text-slate-900">Savings<span class="text-blue-600">Tactic</span></span>
+    <header class="bg-white/95 backdrop-blur border-b border-slate-200/90 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex justify-between items-center gap-4">
+            <a href="/" class="flex items-center gap-2.5 shrink-0">
+                <span class="bg-emerald-700 text-white font-black text-base px-2.5 py-1 rounded-lg tracking-wider">ST</span>
+                <span class="text-lg font-extrabold tracking-tight text-slate-900">Savings<span class="text-emerald-700">Tactic</span></span>
             </a>
 
-            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-600">
-                <a href="#tools" class="hover:text-blue-600 transition">Calculators</a>
+            <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+                <a href="#tools" class="hover:text-emerald-700 transition">Calculators</a>
                 <a href="/earn/" class="hover:text-emerald-700 transition">Earn &amp; Cashback</a>
-                <a href="/credit/" class="hover:text-indigo-600 transition">Credit</a>
-                <a href="/cvs/" class="hover:text-rose-600 transition">CVS Hub</a>
-                <a href="/blog/" class="hover:text-blue-600 transition">All Guides</a>
-                <a href="/about.html" class="hover:text-blue-600 transition">Editorial Policy</a>
+                <a href="/credit/" class="hover:text-emerald-700 transition">Credit</a>
+                <a href="/cvs/" class="hover:text-emerald-700 transition">CVS Hub</a>
+                <a href="/blog/" class="hover:text-emerald-700 transition">All Guides</a>
+                <a href="/about.html" class="hover:text-emerald-700 transition">Editorial Policy</a>
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="/tools/grocery-unit-price-calculator.html" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition shadow-xs">
+                <a href="/tools/grocery-unit-price-calculator.html" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-3.5 py-2 rounded-lg transition shadow-xs">
                     Unit Calculator &rarr;
                 </a>
                 <button type="button" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100">
@@ -81,41 +83,41 @@
             </div>
         </div>
 
-        <div id="mobile-nav" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-xs font-bold text-slate-700">
-            <a href="#tools" class="block py-1.5 hover:text-blue-600">Free Calculators</a>
+        <div id="mobile-nav" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-2 text-xs font-semibold text-slate-700">
+            <a href="#tools" class="block py-1.5 hover:text-emerald-700">Free Calculators</a>
             <a href="/earn/" class="block py-1.5 hover:text-emerald-700">Earn &amp; Cashback</a>
-            <a href="/credit/" class="block py-1.5 hover:text-indigo-600">Credit &amp; Score Hub</a>
-            <a href="/cvs/" class="block py-1.5 hover:text-rose-600">CVS Hub</a>
-            <a href="/blog/" class="block py-1.5 hover:text-blue-600">All Guides &amp; Archive</a>
-            <a href="/about.html" class="block py-1.5 hover:text-blue-600">Editorial Policy</a>
-            <a href="/contact.html" class="block py-1.5 hover:text-blue-600">Contact</a>
+            <a href="/credit/" class="block py-1.5 hover:text-emerald-700">Credit &amp; Score Hub</a>
+            <a href="/cvs/" class="block py-1.5 hover:text-emerald-700">CVS Hub</a>
+            <a href="/blog/" class="block py-1.5 hover:text-emerald-700">All Guides &amp; Archive</a>
+            <a href="/about.html" class="block py-1.5 hover:text-emerald-700">Editorial Policy</a>
+            <a href="/contact.html" class="block py-1.5 hover:text-emerald-700">Contact</a>
         </div>
     </header>
 
     <main class="flex-grow">
         <!-- Hero + Instant Search -->
-        <section class="bg-white border-b border-slate-200 py-12 sm:py-16">
-            <div class="max-w-5xl mx-auto px-4 text-center space-y-6">
-                <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold px-3.5 py-1 rounded-full">
-                    <span>Updated November 2026</span>
-                    <span>&bull;</span>
-                    <span>Offline-Ready Browser Tools</span>
-                    <span>&bull;</span>
-                    <span>No Account Required</span>
+        <section class="bg-gradient-to-b from-white to-slate-50 border-b border-slate-200/80 py-12 sm:py-16">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-emerald-50 border border-emerald-200/80 text-emerald-900 text-xs font-semibold px-3.5 py-1 rounded-full">
+                    <span>Updated December 2026</span>
+                    <span class="text-emerald-400">&bull;</span>
+                    <span>Free Browser Tools</span>
+                    <span class="text-emerald-400">&bull;</span>
+                    <span>No Sign-Up Required</span>
                 </div>
 
-                <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-3xl mx-auto">
-                    Smart Math &amp; Practical Systems to <span class="text-blue-600">Save</span> and <span class="text-emerald-600">Earn</span> More Money
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15] max-w-3xl mx-auto">
+                    Stop Overpaying at Checkout &mdash; <span class="text-emerald-700">See Real Prices</span> &amp; Stack Cashback
                 </h1>
 
                 <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                    Cut through shelf-tag tricks, coupon fine print, and rebate rules. Compare true unit prices, track stock-up targets locally in your browser, and stack cashback safely.
+                    Shelf tags and store apps make it hard to tell what is actually a deal. Compare true per-ounce and per-sheet prices in seconds, save your target buy prices, and stack coupons and rebates without surprises at the register.
                 </p>
 
                 <!-- Search Bar -->
                 <form action="/blog/" method="GET" class="max-w-2xl mx-auto pt-1">
                     <label for="home-search" class="sr-only">Search calculators, stores, and guides</label>
-                    <div class="relative flex items-center bg-slate-50 border border-slate-300 focus-within:border-blue-600 focus-within:ring-4 focus-within:ring-blue-100 focus-within:bg-white rounded-2xl p-1.5 shadow-xs transition">
+                    <div class="relative flex items-center bg-white border border-slate-300 focus-within:border-emerald-700 focus-within:ring-4 focus-within:ring-emerald-100 rounded-2xl p-1.5 shadow-xs transition">
                         <span class="pl-3.5 text-slate-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -125,200 +127,200 @@
                             id="home-search"
                             name="q"
                             type="search"
-                            placeholder="Search unit calculator, CVS ExtraBucks, Walgreens, Ibotta, GTA 6..."
-                            class="w-full bg-transparent px-3 py-2.5 text-xs sm:text-sm font-semibold text-slate-900 placeholder-slate-400 focus:outline-none"
+                            placeholder="Search unit calculator, CVS ExtraBucks, Walgreens, Ibotta, Publix..."
+                            class="w-full bg-transparent px-3 py-2.5 text-xs sm:text-sm font-medium text-slate-900 placeholder-slate-400 focus:outline-none"
                         >
-                        <button type="submit" class="bg-slate-900 hover:bg-blue-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition shrink-0">
+                        <button type="submit" class="bg-slate-900 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shrink-0">
                             Search
                         </button>
                     </div>
-                    <div class="flex flex-wrap justify-center gap-2 mt-3 text-[11px] font-semibold text-slate-500">
-                        <span>Popular:</span>
-                        <a href="/tools/grocery-unit-price-calculator.html" class="underline hover:text-blue-600">Unit Price Calculator</a>
+                    <div class="flex flex-wrap justify-center gap-2 mt-3 text-[11px] font-medium text-slate-500">
+                        <span>Popular searches:</span>
+                        <a href="/tools/grocery-unit-price-calculator.html" class="underline decoration-slate-300 hover:text-emerald-700">Unit Price Calculator</a>
                         <span>&bull;</span>
-                        <a href="/blog/?q=CVS" class="underline hover:text-blue-600">CVS ExtraBucks</a>
+                        <a href="/blog/?q=CVS" class="underline decoration-slate-300 hover:text-emerald-700">CVS ExtraBucks</a>
                         <span>&bull;</span>
-                        <a href="/blog/?q=Walgreens" class="underline hover:text-blue-600">Walgreens Cash</a>
+                        <a href="/blog/?q=Walgreens" class="underline decoration-slate-300 hover:text-emerald-700">Walgreens Cash</a>
                         <span>&bull;</span>
-                        <a href="/blog/?q=Ibotta" class="underline hover:text-blue-600">Ibotta &amp; Rebates</a>
+                        <a href="/blog/?q=Ibotta" class="underline decoration-slate-300 hover:text-emerald-700">Ibotta &amp; Rebates</a>
                     </div>
                 </form>
 
                 <div class="flex flex-wrap justify-center gap-3 pt-1">
-                    <a href="/tools/grocery-unit-price-calculator.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-sm transition">
+                    <a href="/tools/grocery-unit-price-calculator.html" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-xs transition">
                         Open Unit Calculator &amp; Price-Book
                     </a>
-                    <a href="/earn/" class="bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-bold text-sm px-6 py-3 rounded-xl transition">
-                        Explore Vetted Cashback Apps &rarr;
+                    <a href="/earn/" class="bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-sm px-6 py-3 rounded-xl transition">
+                        Compare Cashback Apps &rarr;
                     </a>
                 </div>
 
                 <!-- Trust Strip -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-4 text-left">
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3">
-                        <p class="text-xs font-extrabold text-slate-900">100% Browser-Saved Tools</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Your Price-Book and calculations stay on your device with zero login walls.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto pt-4 text-left">
+                    <div class="bg-white border border-slate-200/90 rounded-xl px-4 py-3.5 shadow-2xs">
+                        <p class="text-xs font-bold text-slate-900">Private &amp; Saved on Your Device</p>
+                        <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Your Price-Book and calculations stay in your browser—no accounts or logins needed.</p>
                     </div>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3">
-                        <p class="text-xs font-extrabold text-slate-900">Real POS &amp; Rebate Math</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Clear rules on spend thresholds, coupon stacking, and rebate clawbacks.</p>
+                    <div class="bg-white border border-slate-200/90 rounded-xl px-4 py-3.5 shadow-2xs">
+                        <p class="text-xs font-bold text-slate-900">Tested Register &amp; App Rules</p>
+                        <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Plain-English answers on spend thresholds, coupon glitches, and return clawbacks.</p>
                     </div>
-                    <div class="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3">
-                        <p class="text-xs font-extrabold text-slate-900">Transparent Disclosures</p>
-                        <p class="text-[11px] text-slate-500 mt-0.5">We clearly label affiliate/referral links and never pay to fake a review.</p>
+                    <div class="bg-white border border-slate-200/90 rounded-xl px-4 py-3.5 shadow-2xs">
+                        <p class="text-xs font-bold text-slate-900">Clear Affiliate Disclosures</p>
+                        <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">Referral and partner links are always labeled, and tools remain 100% free.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Calculators & Tools -->
-        <section id="tools" class="max-w-6xl mx-auto px-4 py-12 space-y-6">
+        <section id="tools" class="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-4">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Interactive Web Utilities</span>
-                    <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Free Money &amp; Shopping Calculators</h2>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Free Shopping Tools</span>
+                    <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Check the Real Math Before You Buy</h2>
                 </div>
-                <a href="/blog/#tools" class="text-xs font-bold text-blue-600 hover:underline">See all tools &amp; playbooks &rarr;</a>
+                <a href="/blog/#tools" class="text-xs font-bold text-emerald-700 hover:underline">See all calculators &amp; templates &rarr;</a>
             </div>
 
             <div class="grid md:grid-cols-3 gap-6">
-                <a href="/tools/grocery-unit-price-calculator.html" class="group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-6 shadow-sm transition flex flex-col justify-between space-y-4">
+                <a href="/tools/grocery-unit-price-calculator.html" class="group bg-white border border-slate-200 hover:border-emerald-600 rounded-2xl p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Updated V2 App</span>
-                            <span class="text-xs font-mono text-slate-400">Price-Book + Share URL</span>
+                            <span class="bg-emerald-50 text-emerald-800 border border-emerald-200/70 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Most Used Tool</span>
+                            <span class="text-[11px] font-medium text-slate-400">Works Offline</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition">Grocery Unit Price &amp; Price-Book Tracker</h3>
+                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700 transition">Grocery Unit Price &amp; Price-Book Tool</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Compare oz, lb, fl oz, detergent loads, and per-100 paper sheets after coupons—then save winning prices to your personal browser Price-Book or share results via link.
+                            Compare ounces, pounds, detergent loads, and paper towel sheets after coupons—then save the lowest price you have seen so you never fall for a fake sale.
                         </p>
                     </div>
-                    <span class="text-xs font-bold text-blue-600 group-hover:translate-x-0.5 transition inline-block">Launch App &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-700 group-hover:translate-x-0.5 transition inline-block">Open Calculator &rarr;</span>
                 </a>
 
-                <a href="/tools/grocery-rebate-and-savings-ledger.html" class="group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-6 shadow-sm transition flex flex-col justify-between space-y-4">
+                <a href="/tools/grocery-rebate-and-savings-ledger.html" class="group bg-white border border-slate-200 hover:border-emerald-600 rounded-2xl p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="bg-blue-100 text-blue-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Cashflow Guide</span>
-                            <span class="text-xs font-mono text-slate-400">Rebate Ledger</span>
+                            <span class="bg-slate-100 text-slate-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Cashflow Tracker</span>
+                            <span class="text-[11px] font-medium text-slate-400">Rebate Log</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition">Out-of-Pocket &amp; Rebate Ledger</h3>
+                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700 transition">Out-of-Pocket &amp; Rebate Tracker</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Track true cash spent at checkout separately from pending Ibotta, Fetch, or Rakuten payouts so you never overestimate net savings.
+                            Separate what you actually paid at the register from pending Ibotta, Fetch, or Rakuten payouts so you always know your true net cost.
                         </p>
                     </div>
-                    <span class="text-xs font-bold text-blue-600 group-hover:translate-x-0.5 transition inline-block">Open Ledger Guide &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-700 group-hover:translate-x-0.5 transition inline-block">Open Tracker Guide &rarr;</span>
                 </a>
 
-                <a href="/tools/free-grocery-price-book-template.html" class="group bg-white border border-slate-200 hover:border-blue-500 rounded-2xl p-6 shadow-sm transition flex flex-col justify-between space-y-4">
+                <a href="/tools/free-grocery-price-book-template.html" class="group bg-white border border-slate-200 hover:border-emerald-600 rounded-2xl p-6 shadow-2xs hover:shadow-md transition flex flex-col justify-between space-y-4">
                     <div class="space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Price Tracking</span>
-                            <span class="text-xs font-mono text-slate-400">Baseline Targets</span>
+                            <span class="bg-amber-50 text-amber-800 border border-amber-200/70 text-[11px] font-bold px-2.5 py-0.5 rounded-full">Stock-Up Targets</span>
+                            <span class="text-[11px] font-medium text-slate-400">50 Staples</span>
                         </div>
-                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition">2026 Household Price-Book System</h3>
+                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-emerald-700 transition">Household Price-Book Starter List</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
-                            Record target buy-prices for your top 50 recurring groceries and household staples so you immediately spot real sales vs. inflated "markdowns."
+                            Track target buy prices for the 50 groceries and household staples you buy every month so you know when to stock up and when to walk past.
                         </p>
                     </div>
-                    <span class="text-xs font-bold text-blue-600 group-hover:translate-x-0.5 transition inline-block">View Price-Book Guide &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-700 group-hover:translate-x-0.5 transition inline-block">View Starter List &rarr;</span>
                 </a>
             </div>
         </section>
 
         <!-- Save vs Earn Pathways -->
-        <section class="max-w-6xl mx-auto px-4 py-8 space-y-6">
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
             <div class="border-b border-slate-200 pb-4">
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Browse By Goal</span>
-                <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Save Smarter &amp; Earn Extra Cash</h2>
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Practical Guides</span>
+                <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Lower Your Grocery Bill &amp; Earn Cash Back</h2>
             </div>
 
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-4 shadow-2xs">
                     <div class="flex items-center gap-2.5">
-                        <span class="bg-blue-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">SAVE</span>
-                        <h3 class="text-lg font-extrabold text-slate-900">Supermarket, Retail &amp; Loyalty Mechanics</h3>
+                        <span class="bg-emerald-700 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md tracking-wide">SAVE</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Store Rules, Coupons &amp; Shrinkflation</h3>
                     </div>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Plain-English breakdowns of store pricing rules, shrinkflation math, digital coupon stacking, and loyalty credit expiration policies.
+                        Straight answers on why digital coupons fail at checkout, how shrinkflation hides price hikes, and how store rewards really work.
                     </p>
                     <ul class="space-y-2.5 text-xs font-semibold text-slate-800 border-t border-slate-100 pt-4">
-                        <li><a href="/tactics/how-to-calculate-shrinkflation.html" class="hover:text-blue-600 flex justify-between py-0.5"><span>How to Calculate Shrinkflation on Everyday Groceries</span><span>&rarr;</span></a></li>
-                        <li><a href="/tactics/pickup-vs-in-store-digital-coupon-rules.html" class="hover:text-blue-600 flex justify-between py-0.5"><span>Curbside Pickup vs. In-Store Digital Coupon Rules</span><span>&rarr;</span></a></li>
-                        <li><a href="/tactics/publix-bogo-coupon-stacking.html" class="hover:text-blue-600 flex justify-between py-0.5"><span>Supermarket BOGO &amp; Manufacturer Coupon Stacking Rules</span><span>&rarr;</span></a></li>
-                        <li><a href="/cvs/" class="hover:text-blue-600 flex justify-between py-0.5"><span>Drugstore &amp; CVS Policy Reference Hub</span><span>&rarr;</span></a></li>
+                        <li><a href="/tactics/how-to-calculate-shrinkflation.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>How to Spot Shrinkflation on Everyday Groceries</span><span class="text-slate-400">&rarr;</span></a></li>
+                        <li><a href="/tactics/pickup-vs-in-store-digital-coupon-rules.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>Curbside Pickup vs. In-Store Digital Coupon Rules</span><span class="text-slate-400">&rarr;</span></a></li>
+                        <li><a href="/tactics/publix-bogo-coupon-stacking.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>Publix BOGO &amp; Manufacturer Coupon Stacking Rules</span><span class="text-slate-400">&rarr;</span></a></li>
+                        <li><a href="/cvs/" class="hover:text-emerald-700 flex justify-between py-0.5"><span>CVS ExtraBucks &amp; 98% Rule Guide Hub</span><span class="text-slate-400">&rarr;</span></a></li>
                     </ul>
                 </div>
 
                 <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 space-y-4 shadow-2xs">
                     <div class="flex items-center gap-2.5">
-                        <span class="bg-emerald-600 text-white text-xs font-black px-2.5 py-1 rounded-lg">EARN</span>
-                        <h3 class="text-lg font-extrabold text-slate-900">Receipt Rebates, Cashback Portals &amp; Micro-Earnings</h3>
+                        <span class="bg-slate-800 text-white text-[11px] font-extrabold px-2.5 py-1 rounded-md tracking-wide">EARN</span>
+                        <h3 class="text-lg font-extrabold text-slate-900">Receipt Apps, Cashback &amp; Side Earnings</h3>
                     </div>
                     <p class="text-xs text-slate-600 leading-relaxed">
-                        Realistic reviews of legitimate cashback apps, online shopping portals, and spare-time earning platforms—including minimum payout thresholds and realistic expectations.
+                        Honest breakdowns of which receipt apps and cashback portals are worth your time, what their cash-out minimums are, and how to stack them safely.
                     </p>
                     <ul class="space-y-2.5 text-xs font-semibold text-slate-800 border-t border-slate-100 pt-4">
-                        <li><a href="/earn/" class="hover:text-emerald-700 flex justify-between py-0.5"><span>2026 Verified Cashback &amp; Micro-Income Directory</span><span>&rarr;</span></a></li>
-                        <li><a href="/credit/how-to-build-credit-for-free-without-security-deposit.html" class="hover:text-indigo-700 flex justify-between py-0.5"><span>How to Build Credit for Free Without a Security Deposit</span><span>&rarr;</span></a></li>
-                        <li><a href="/tactics/best-receipt-scanning-apps-stacked.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>How to Stack Receipt-Scanning Apps Without Violating Terms</span><span>&rarr;</span></a></li>
-                        <li><a href="/earn/cashback-portals-vs-credit-card-rewards.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>Stacking Browser Cashback Portals With Card Rewards</span><span>&rarr;</span></a></li>
-                        <li><a href="/blog/" class="hover:text-emerald-700 flex justify-between py-0.5"><span>Browse All Saving &amp; Earning Guides</span><span>&rarr;</span></a></li>
+                        <li><a href="/earn/" class="hover:text-emerald-700 flex justify-between py-0.5"><span>Vetted Cashback &amp; Receipt App Directory</span><span class="text-slate-400">&rarr;</span></a></li>
+                        <li><a href="/credit/how-to-build-credit-for-free-without-security-deposit.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>How to Build Credit for Free Without a Security Deposit</span><span class="text-slate-400">&rarr;</span></a></li>
+                        <li><a href="/tactics/best-receipt-scanning-apps-stacked.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>How to Stack Receipt Apps on One Grocery Trip</span><span class="text-slate-400">&rarr;</span></a></li>
+                        <li><a href="/earn/cashback-portals-vs-credit-card-rewards.html" class="hover:text-emerald-700 flex justify-between py-0.5"><span>Stacking Cashback Portals With Credit Card Rewards</span><span class="text-slate-400">&rarr;</span></a></li>
+                        <li><a href="/blog/" class="hover:text-emerald-700 flex justify-between py-0.5"><span>Browse All Saving &amp; Earning Guides</span><span class="text-slate-400">&rarr;</span></a></li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <!-- Lead Magnet & Workbook Card -->
-        <section class="max-w-6xl mx-auto px-4 py-8">
-            <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-center shadow-sm">
+        <!-- Printable Cheat Sheet Card -->
+        <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+            <div class="bg-emerald-950 text-white rounded-2xl p-6 sm:p-10 grid md:grid-cols-2 gap-8 items-center shadow-sm">
                 <div class="space-y-3">
-                    <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">Free Printable Toolkit</span>
-                    <h2 class="text-2xl font-extrabold text-white">Get the 2026 Smart Shopper &amp; Unit Price Cheat Sheet (PDF)</h2>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        A clean 2-page quick-reference card with kitchen unit conversions, target stock-up price benchmarks, and a cashback payout checklist.
+                    <span class="bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[11px] font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">Free Printable PDF</span>
+                    <h2 class="text-2xl font-extrabold text-white">2026 Smart Shopper &amp; Unit Price Cheat Sheet</h2>
+                    <p class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
+                        A 2-page quick-reference sheet with kitchen unit conversions, stock-up price targets, and a receipt-stacking checklist you can keep on your fridge or phone.
                     </p>
-                    <p class="text-[11px] text-slate-400">
-                        Want the full editable spreadsheet bundle? <a href="https://davidboyd13.gumroad.com/l/hcwfl" target="_blank" rel="nofollow sponsored noopener" class="text-emerald-300 underline font-bold">View the 2026 Household Savings &amp; Price-Book Workbook ($24) &rarr;</a>
+                    <p class="text-[11px] text-emerald-200/75 pt-1">
+                        Prefer a full spreadsheet template? <a href="https://davidboyd13.gumroad.com/l/hcwfl" target="_blank" rel="nofollow sponsored noopener" class="text-emerald-200 underline hover:text-white font-semibold">See the Household Price-Book Workbook &rarr;</a>
                     </p>
                 </div>
-                <div class="bg-slate-800/80 border border-slate-700 rounded-2xl p-5 space-y-3">
+                <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl p-5 space-y-3">
                     <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="space-y-3">
-                        <label for="home-email" class="block text-xs font-bold text-slate-200">Where should we send the PDF?</label>
-                        <input id="home-email" type="email" name="EMAIL" placeholder="you@example.com" required class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs font-semibold px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400">
-                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">
-                            Send Me the Free PDF Cheat Sheet &rarr;
+                        <label for="home-email" class="block text-xs font-bold text-white">Where should we send your PDF?</label>
+                        <input id="home-email" type="email" name="EMAIL" placeholder="you@example.com" required class="w-full bg-white text-slate-900 placeholder-slate-400 text-xs font-medium px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400">
+                        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">
+                            Send Me the Free Cheat Sheet &rarr;
                         </button>
                     </form>
-                    <p class="text-[11px] text-slate-400 text-center">No spam. Unsubscribe in one click anytime.</p>
+                    <p class="text-[11px] text-emerald-200/75 text-center">No spam. Unsubscribe in one click anytime.</p>
                 </div>
             </div>
         </section>
     </main>
 
     <footer class="bg-white border-t border-slate-200 mt-12 py-8">
-        <div class="max-w-6xl mx-auto px-4 text-center space-y-3">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-3">
             <p class="text-xs text-slate-500 max-w-3xl mx-auto leading-relaxed">
-                <strong>Editorial &amp; Affiliate Disclosure:</strong> SavingsTactic.com is an independent consumer finance and smart-shopping resource. Some links to partner tools, cashback apps, and Amazon products are referral or affiliate links that support our free calculators at no extra cost to you. See our <a href="/about.html" class="underline hover:text-blue-600">Editorial Policy</a>.
+                <strong>Editorial &amp; Affiliate Disclosure:</strong> SavingsTactic.com is an independent consumer shopping and personal finance resource. Some links to partner apps, tools, and Amazon products are referral or affiliate links that support our free calculators at no extra cost to you. Read our <a href="/about.html" class="underline hover:text-emerald-700">Editorial Policy</a>.
             </p>
             <div class="flex flex-wrap justify-center gap-5 text-xs text-slate-500 font-semibold">
-                <a href="/" class="hover:text-blue-600">Home</a>
+                <a href="/" class="hover:text-emerald-700">Home</a>
                 <span>&bull;</span>
-                <a href="/tools/grocery-unit-price-calculator.html" class="hover:text-blue-600">Unit Calculator</a>
+                <a href="/tools/grocery-unit-price-calculator.html" class="hover:text-emerald-700">Unit Calculator</a>
                 <span>&bull;</span>
-                <a href="/earn/" class="hover:text-blue-600">Earn &amp; Cashback</a>
+                <a href="/earn/" class="hover:text-emerald-700">Earn &amp; Cashback</a>
                 <span>&bull;</span>
-                <a href="/cvs/" class="hover:text-blue-600">CVS Hub</a>
+                <a href="/cvs/" class="hover:text-emerald-700">CVS Hub</a>
                 <span>&bull;</span>
-                <a href="/blog/" class="hover:text-blue-600">Guides</a>
+                <a href="/blog/" class="hover:text-emerald-700">Guides</a>
                 <span>&bull;</span>
-                <a href="/about.html" class="hover:text-blue-600">Editorial Standards</a>
+                <a href="/about.html" class="hover:text-emerald-700">Editorial Standards</a>
                 <span>&bull;</span>
-                <a href="/contact.html" class="hover:text-blue-600">Contact</a>
+                <a href="/contact.html" class="hover:text-emerald-700">Contact</a>
                 <span>&bull;</span>
-                <a href="/privacy.html" class="hover:text-blue-600">Privacy Policy</a>
+                <a href="/privacy.html" class="hover:text-emerald-700">Privacy Policy</a>
                 <span>&bull;</span>
-                <a href="/terms.html" class="hover:text-blue-600">Terms</a>
+                <a href="/terms.html" class="hover:text-emerald-700">Terms</a>
             </div>
             <p class="text-xs text-slate-400">&copy; 2026 SavingsTactic.com &mdash; All Rights Reserved.</p>
         </div>

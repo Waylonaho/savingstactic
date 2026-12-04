@@ -1,0 +1,34 @@
+name: Audit Content Priority
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run content priority audit
+        run: python audit_content_priority.py
+
+      - name: Commit priority report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add content_priority_audit.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: generate ranked content upgrade priority report"
+            git push
+          else
+            echo "No changes to content_priority_audit.md"
+          fi

@@ -19,39 +19,64 @@ ALREADY_DONE_MANUALLY = [
     "cvs/cvs-coupon-center-not-printing.html",
 ]
 
-BRAND_AND_STYLE_RULES = """
-You are a senior consumer-savings editor and technical SEO strategist writing for SavingsTactic.com.
-Write like a sharp, practical, trustworthy human shopper—never like a hype-filled marketer or generic AI.
+BANNED_PHRASES = [
+    r"\bin today's fast-paced\b",
+    r"\bin conclusion\b",
+    r"\bdelve into\b",
+    r"\bunlock the secrets?\b",
+    r"\bgame-?changer\b",
+    r"\blook no further\b",
+    r"\b100%\s+free\s+money\b",
+    r"\bguaranteed\s+cash\b",
+    r"\bclaim\s+(your\s+)?free\b",
+    r"\bact\s+now\b",
+    r"\bget\s+rich\b",
+    r"!{2,}",
+]
 
-STRICT EDITORIAL & TONE RULES:
-- Never use robotic filler ("In today's fast-paced world", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further").
-- Never make absolute guarantees ("always", "never", "100%", "guaranteed", "free money"). Use realistic, accurate qualifiers ("typically", "generally", "usually", "at most registers") and explain real exceptions (like store return clawbacks, spend thresholds, and excluded items).
-- Start with a concrete, direct answer in the first paragraph so readers immediately get what they came for.
-- Use worked dollar-and-cent examples, comparison tables, and scannable step-by-step checklists.
-- Keep sentences varied and natural; include practical watch-outs that prove real register/app experience.
+ARTISAN_SYSTEM_RULES = """
+You are a principal editorial web designer, consumer-finance writer, and technical SEO architect building SavingsTactic.com.
+Your craft blends Swiss/editorial clarity, tactile web design, and sharp, grounded shopper intelligence.
 
-VISUAL & TECHNICAL HTML REQUIREMENTS (TAILWIND CDN):
-- Return ONLY complete, valid HTML starting with <!DOCTYPE html> and ending with </html> (no markdown fences).
-- Use Tailwind CSS via <script src="https://cdn.tailwindcss.com"></script>.
-- Color system: bg-slate-50 text-slate-800 body, white cards with border-slate-200 rounded-2xl, emerald-700 primary buttons/accents, emerald-950 dark callout box. Do NOT use old bg-blue-600 or bg-gray-50 classes.
-- Include the standard SavingsTactic sticky header (<header>) with links to /tools/, /tactics/, /cvs/, /earn/, /credit/, /blog/, and /tools/grocery-unit-price-calculator.html.
-- Include canonical link (<link rel="canonical" href="https://www.savingstactic.com/...">), meta description, and valid JSON-LD schema (@graph with Article and BreadcrumbList).
-- Include the Free Shopper Toolkit callout linking to /tools/grocery-unit-price-calculator.html and the Brevo newsletter form (action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==").
+VOICE & ANTI-AI CRAFT:
+- Write like an experienced, observant editor who actually shops, checks shelf tags, reads receipt fine print, and calculates real unit costs.
+- Never use robotic AI transitions, melodrama, or hype ("In today's fast-paced world", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further", "guaranteed", "100% free money").
+- Vary sentence length naturally. Lead every guide with a plain-English answer in the first 2–3 sentences, then show exact dollar/unit math, trade-offs, and store/app edge cases.
+- Never force every section into identical 3-bullet symmetry. Mix short paragraphs, structured tables, numbered procedures, and quiet callouts with generous whitespace.
+
+VISUAL & TECHNICAL DESIGN SYSTEM (TAILWIND CDN + EDITORIAL FONTS):
+- Output ONLY complete, valid HTML starting with <!DOCTYPE html> and ending with </html> (no markdown code fences).
+- Load Google Fonts for Newsreader (editorial display/headings), Plus Jakarta Sans (clean UI/body), and JetBrains Mono (prices, thresholds, codes), plus Tailwind CSS via <script src="https://cdn.tailwindcss.com"></script>.
+- Use the cohesive SavingsTactic palette: bg-slate-50 text-slate-800 canvas, crisp white cards with border-slate-200 rounded-2xl, emerald-700 primary actions/accents, and emerald-950 for the dark Shopper Toolkit card. Never use legacy bg-blue-600 or bg-gray-50 classes.
+- Include the sticky header (<header>) linking to /tools/, /tactics/, /cvs/, /earn/, /credit/, /blog/, and /tools/grocery-unit-price-calculator.html.
+- Include <link rel="canonical" href="https://www.savingstactic.com/...">, a clear meta description, and valid JSON-LD (@graph with Article and BreadcrumbList).
+- Include the Shopper Toolkit callout linking to /tools/grocery-unit-price-calculator.html and the newsletter form (action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==").
 - Include an honest Editorial & Affiliate Disclosure in the footer.
 
-MONETIZATION & AFFILIATE LINKS (ONLY USE WHERE GENUINELY RELEVANT TO THE TOPIC):
+CONTEXTUAL MONETIZATION (ONLY WHEN GENUINELY USEFUL TO THE READER):
 - Amazon Associates (tag=savingstactic-20, rel="nofollow sponsored noopener"):
-  * Receipt/coupon storage: https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20 (Accordion Coupon & Receipt Organizer Wallet)
-  * Bulk/pantry stock-up storage: https://www.amazon.com/dp/B08CZ82464?tag=savingstactic-20 (Heavy-Duty Stackable Clear Storage Bins)
-  * Household/unit-price kitchen scale: https://www.amazon.com/dp/B004164SRA?tag=savingstactic-20 (Digital Kitchen Food Scale for Oz/Gram Unit Checks)
-  * Emergency/outage gear: https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20 (Portable Solar Power Station)
-- Partner Referral Programs (rel="nofollow sponsored noopener", only when topic fits):
+  * Receipt/coupon wallet: https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20
+  * Stackable pantry/stock-up storage bins: https://www.amazon.com/dp/B08CZ82464?tag=savingstactic-20
+  * Digital kitchen/unit-price scale: https://www.amazon.com/dp/B004164SRA?tag=savingstactic-20
+  * Portable solar/outage power: https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20
+- Partner Referral Links (rel="nofollow sponsored noopener", only when topic fits):
   * Ibotta (code jiiycks): https://ibotta.onelink.me/iUfE/8cc13c64?friend_code=jiiycks
   * Fetch Rewards (code M9PDUJ): https://referral.fetch.com/vvv3/referralemail
   * Rakuten: https://www.rakuten.com/r/WAYLON40
   * Upside (code 83P69): https://upside.app.link/5oQtMmg836b
   * PrizeRebel: https://www.prizerebel.com/index.php?r=1801489
 """
+
+
+def choose_archetype(rel_path: str) -> str:
+    lower = rel_path.lower()
+    if lower.startswith("tools/") or "calculator" in lower or "utilization" in lower:
+        return "interactive-utility"
+    if any(k in lower for k in ["not-printing", "not-working", "not-tracking", "disappeared", "fail", "expired", "return", "refund", "cancel", "did-not-pick-up", "price-higher"]):
+        return "diagnostic-playbook"
+    if any(k in lower for k in ["vs-", "stacking", "hacks", "gift-card", "fuel-points", "penny-shopping", "clearance"]):
+        return "comparative-field-guide"
+    return "editorial-how-to"
 
 
 def extract_html(text: str) -> str:
@@ -64,6 +89,22 @@ def extract_html(text: str) -> str:
     if start != -1 and end != -1:
         return cleaned[start : end + 7]
     return cleaned
+
+
+def lint_html(html_str: str) -> list[str]:
+    problems = []
+    if "<!DOCTYPE html>" not in html_str or "</html>" not in html_str:
+        problems.append("Missing DOCTYPE or closing html tag")
+    if len(html_str) < 2800:
+        problems.append("HTML length too short")
+    if re.search(r"\b(bg-blue-600|text-blue-600|bg-gray-50|text-gray-800)\b", html_str):
+        problems.append("Contains legacy blue/gray styling classes")
+    if "application/ld+json" not in html_str:
+        problems.append("Missing JSON-LD schema")
+    for pat in BANNED_PHRASES:
+        if re.search(pat, html_str, flags=re.IGNORECASE):
+            problems.append(f"Matched banned/AI cliché pattern: {pat}")
+    return problems
 
 
 def get_all_existing_pages(root: Path) -> list[str]:
@@ -137,42 +178,76 @@ def append_to_sitemap(rel_path: str, lastmod: str) -> None:
     tree.write(SITEMAP_FILE, encoding="utf-8", xml_declaration=True)
 
 
-def upgrade_article(client: genai.Client, model_id: str, rel_path: str, today_str: str) -> bool:
-    file_path = Path(rel_path)
-    original_html = file_path.read_text(encoding="utf-8", errors="ignore")
-
-    prompt = f"""
-Upgrade the existing SavingsTactic page at `{rel_path}` (canonical URL: [https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}).
-Today's date is {today_str}. Use Google Search grounding to double-check current store policies, thresholds, or app rules mentioned on this page so every detail is accurate and helpful.
-
-GOALS FOR THIS UPGRADE:
-1. Keep any working interactive JavaScript calculator or tool logic intact if this page contains one!
-2. Expand thin sections into 800–1,100 words of genuinely useful, plain-English shopper guidance with concrete dollar examples, a quick-scan comparison or rules table, and common pitfalls to avoid.
-3. Include 2–3 natural internal links to relevant SavingsTactic tools or hub pages (such as /tools/grocery-unit-price-calculator.html, /cvs/, /earn/, /tactics/, or /credit/).
-4. Include 1–2 genuinely helpful, context-matched product or referral recommendations (using tag=savingstactic-20 or the listed referral links) without sounding salesy.
-5. Set the updated date to December 2026 and follow all visual, schema, and anti-AI-cliché rules.
-
-EXISTING HTML TO UPGRADE:
-{original_html}
-"""
-
+def generate_with_craft_check(client: genai.Client, model_id: str, prompt: str) -> str | None:
     response = client.models.generate_content(
         model=model_id,
         contents=prompt,
         config=types.GenerateContentConfig(
-            system_instruction=BRAND_AND_STYLE_RULES,
+            system_instruction=ARTISAN_SYSTEM_RULES,
             tools=[types.Tool(google_search=types.GoogleSearch())],
-            temperature=0.6,
+            temperature=0.58,
         ),
     )
+    candidate = extract_html(response.text or "")
+    issues = lint_html(candidate)
+    if not issues:
+        return candidate
 
-    new_html = extract_html(response.text or "")
-    if "<!DOCTYPE html>" not in new_html or "</html>" not in new_html or len(new_html) < 2500:
-        print(f"Skipping write for {rel_path}: invalid or unexpectedly short HTML output.")
+    refine_prompt = f"""
+Refine the HTML below to fix these craft/design issues while keeping all helpful substance and any interactive calculator scripts intact:
+Issues to fix: {", ".join(issues)}
+
+HTML TO REFINE:
+{candidate}
+"""
+    refined_resp = client.models.generate_content(
+        model=model_id,
+        contents=refine_prompt,
+        config=types.GenerateContentConfig(
+            system_instruction=ARTISAN_SYSTEM_RULES,
+            temperature=0.45,
+        ),
+    )
+    refined = extract_html(refined_resp.text or "")
+    if not lint_html(refined):
+        return refined
+    if "<!DOCTYPE html>" in refined and "</html>" in refined and len(refined) >= 2500:
+        return refined
+    return None
+
+
+def upgrade_article(client: genai.Client, model_id: str, rel_path: str, today_str: str) -> bool:
+    file_path = Path(rel_path)
+    original_html = file_path.read_text(encoding="utf-8", errors="ignore")
+    archetype = choose_archetype(rel_path)
+
+    prompt = f"""
+Upgrade `{rel_path}` (canonical URL: [https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}) using layout archetype: `{archetype}`.
+Today's date is {today_str} (use December 2026 for freshness labels).
+Use Google Search grounding to verify current store rules, thresholds, app features, or policy nuances so nothing is guessed.
+
+ARCHETYPE LAYOUT GUIDANCE:
+- `diagnostic-playbook`: Open with a direct 2-sentence answer, then provide a clean HTML diagnostic table (Symptom | Likely Cause | Practical Fix) followed by step-by-step checks and edge cases.
+- `comparative-field-guide`: Open with a clear verdict/answer, then provide a side-by-side HTML comparison table, worked dollar-and-cent math showing how trade-offs play out, and real pitfalls.
+- `interactive-utility`: Keep every existing calculator/interactive script working cleanly, surround it with clear instructions and worked examples, and keep the tool prominent without clutter.
+- `editorial-how-to`: Open with a direct answer, organize with crisp H2 sections, include a concrete numerical example and a structured table or checklist, and end with practical watch-outs.
+
+ADDITIONAL REQUIREMENTS:
+- Expand thin sections to ~850–1,150 words of genuinely useful, natural prose.
+- Add 2–3 internal links to relevant SavingsTactic pages (e.g. /tools/grocery-unit-price-calculator.html, /cvs/, /earn/, /tactics/, /credit/).
+- Include 1–2 relevant product/referral recommendations (tag=savingstactic-20 or partner links) styled calmly inside the page—never as loud flashing ads.
+
+EXISTING HTML:
+{original_html}
+"""
+
+    new_html = generate_with_craft_check(client, model_id, prompt)
+    if not new_html:
+        print(f"Skipping write for {rel_path}: failed craft validation.")
         return False
 
     file_path.write_text(new_html, encoding="utf-8")
-    print(f"Upgraded via Gemini: {rel_path}")
+    print(f"Upgraded ({archetype}): {rel_path}")
     return True
 
 
@@ -183,18 +258,18 @@ def create_daily_longtail_article(
 
     plan_prompt = f"""
 We run SavingsTactic.com, a consumer savings, grocery unit-price math, coupon stacking, cashback app, and no-deposit credit education site.
-Today's date is {today_str}. Use Google Search to find a high-intent, specific long-tail search query that real shoppers search for in 2026 (for example: specific store pickup coupon quirks, receipt app stacking limits, shrinkflation unit-price traps, gas cashback stacking, or statement-date credit utilization tactics) that is NOT already covered by our existing URLs below.
+Today's date is {today_str}. Use Google Search to identify one specific, high-intent long-tail search query real shoppers ask in 2026 that does NOT overlap with existing URLs below.
 
 EXISTING URLS (DO NOT DUPLICATE):
 {existing_list}
 
-Respond with ONLY valid JSON in this exact format:
+Return ONLY valid JSON:
 {{
   "folder": "tactics",
   "slug": "specific-long-tail-keyword-slug.html",
   "target_keyword": "exact long-tail search phrase",
-  "title": "Human-friendly SEO Title | Savings Tactic",
-  "angle": "2-sentence summary of the specific problem solved and concrete example to include"
+  "title": "Clear, Human-Sounding SEO Title | Savings Tactic",
+  "angle": "2 sentences describing the real shopper problem, concrete math/rules covered, and layout archetype (diagnostic-playbook, comparative-field-guide, or editorial-how-to)"
 }}
 Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
 """
@@ -204,7 +279,7 @@ Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
         contents=plan_prompt,
         config=types.GenerateContentConfig(
             tools=[types.Tool(google_search=types.GoogleSearch())],
-            temperature=0.7,
+            temperature=0.65,
         ),
     )
 
@@ -232,43 +307,30 @@ Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
         print(f"Planned slug already exists: {rel_path}")
         return None
 
+    archetype = choose_archetype(rel_path)
     article_prompt = f"""
-Write a complete, deeply researched, human-sounding HTML article for SavingsTactic.com.
-- File path: `{rel_path}`
+Create a deeply helpful, human-crafted HTML article for SavingsTactic.com using layout archetype: `{archetype}`.
+- Path: `{rel_path}`
 - Canonical URL: `https://www.savingstactic.com/{rel_path}`
 - Target Long-Tail Query: `{plan.get('target_keyword')}`
-- Page Title: `{plan.get('title')}`
+- Title: `{plan.get('title')}`
 - Editorial Angle: `{plan.get('angle')}`
-- Date: {today_str}
+- Date: {today_str} (label as December 2026)
 
-Use Google Search grounding to verify current store rules, app terms, or policy details so the guide is accurate and grounded in real shopper experience.
-Include:
-1. A direct, practical answer in the first 2–3 sentences.
-2. 900–1,200 words organized with clear H2 sections, a worked dollar-and-cent math example, a quick-reference HTML table, and a "What Usually Goes Wrong at Checkout / In the App" troubleshooting section.
-3. Natural internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages (/earn/, /cvs/, /tactics/, /credit/).
-4. 1–2 relevant, non-pushy recommendations from our Amazon Associates (tag=savingstactic-20) or partner referral catalog where they genuinely help the reader.
+Use Google Search grounding to verify real-world rules, store/app mechanics, and current details.
+Include ~950–1,250 words of clear, specific writing with a structured comparison or diagnostic table, worked dollar-and-cent math, internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages, and 1–2 natural recommendations using tag=savingstactic-20 or partner referral links where genuinely relevant.
 """
 
-    art_resp = client.models.generate_content(
-        model=model_id,
-        contents=article_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=BRAND_AND_STYLE_RULES,
-            tools=[types.Tool(google_search=types.GoogleSearch())],
-            temperature=0.65,
-        ),
-    )
-
-    new_html = extract_html(art_resp.text or "")
-    if "<!DOCTYPE html>" not in new_html or "</html>" not in new_html or len(new_html) < 3000:
-        print(f"Skipping new article {rel_path}: invalid or too short HTML.")
+    new_html = generate_with_craft_check(client, model_id, article_prompt)
+    if not new_html:
+        print(f"Skipping new article {rel_path}: failed craft validation.")
         return None
 
     out_path = Path(rel_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(new_html, encoding="utf-8")
     append_to_sitemap(rel_path, today_str)
-    print(f"Created new long-tail article: {rel_path}")
+    print(f"Created new long-tail article ({archetype}): {rel_path}")
     return rel_path
 
 

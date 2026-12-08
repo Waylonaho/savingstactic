@@ -1,0 +1,42 @@
+name: Daily Gemini Article Upgrade & Long-Tail Publisher
+
+on:
+  schedule:
+    - cron: "0 14 * * *" # Runs daily at 9:00 AM EST (14:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-gemini-content-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Google Gen AI SDK
+        run: pip install --upgrade google-genai
+
+      - name: Upgrade 3 priority articles and publish 1 new long-tail guide
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.8-flash"
+        run: python scripts/gemini_content_engine.py
+
+      - name: Commit and push content updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(content): daily Gemini upgrade (3 articles) + 1 new long-tail guide"
+            git push
+          else
+            echo "No changes to commit"
+          fi

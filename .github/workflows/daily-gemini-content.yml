@@ -23,10 +23,13 @@ jobs:
       - name: Install Google Gen AI SDK
         run: pip install --upgrade google-genai
 
-      - name: Upgrade 3 priority articles and publish 1 new long-tail guide
+      - name: Upgrade priority articles and publish 1 new long-tail guide
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_MODEL: "gemini-3.8-flash"
+          GEMINI_LITE_MODEL: "gemini-3.5-flash-lite"
+          GROQ_MODEL: "llama-3.3-70b-versatile"
         run: python scripts/gemini_content_engine.py
 
       - name: Commit and push content updates
@@ -35,7 +38,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "feat(content): daily Gemini upgrade (3 articles) + 1 new long-tail guide"
+            git commit -m "feat(content): daily editorial upgrade + new long-tail guide"
             git push
           else
             echo "No changes to commit"

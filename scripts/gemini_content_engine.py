@@ -23,6 +23,54 @@ ALREADY_DONE_MANUALLY = [
     "cvs/cvs-coupon-center-not-printing.html",
 ]
 
+AFFILIATE_POOL = {
+    "coupon_wallet": {
+        "label": "Accordion Coupon & Receipt Organizer Wallet",
+        "url": "https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20",
+        "note": "Keep paper manufacturer coupons, store reward slips, and itemized receipts sorted by date and category instead of losing them in a bag.",
+    },
+    "kitchen_scale": {
+        "label": "Digital Kitchen Scale (Ounces & Grams)",
+        "url": "https://www.amazon.com/dp/B004164SRA?tag=savingstactic-20",
+        "note": "Helpful when checking net weight against shelf unit prices or spotting shrinkflation on bulk and pantry items.",
+    },
+    "storage_bins": {
+        "label": "Stackable Clear Pantry & Stock-Up Bins",
+        "url": "https://www.amazon.com/dp/B08CZ82464?tag=savingstactic-20",
+        "note": "Useful when stocking up on a sale cycle so you can see what you already have on hand before buying more.",
+    },
+    "solar_power": {
+        "label": "Portable Power Station & Backup Gear",
+        "url": "https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20",
+        "note": "Practical backup power when comparing emergency prep costs and outage readiness.",
+    },
+    "ibotta": {
+        "label": "Ibotta (referral code: jiiycks)",
+        "url": "https://ibotta.onelink.me/iUfE/8cc13c64?friend_code=jiiycks",
+        "note": "Check item-specific offers and receipt/linked-account rules before buying; code jiiycks can be entered during sign-up where eligible.",
+    },
+    "fetch": {
+        "label": "Fetch (referral code: M9PDUJ)",
+        "url": "https://referral.fetch.com/vvv3/referralemail",
+        "note": "Scan eligible grocery and retail receipts for points; referral code M9PDUJ applies to qualifying new accounts.",
+    },
+    "upside": {
+        "label": "Upside (referral code: 83P69)",
+        "url": "https://upside.app.link/5oQtMmg836b",
+        "note": "Claim the offer in the app before paying at participating gas stations or restaurants and check in/submit the receipt within the window; code 83P69.",
+    },
+    "rakuten": {
+        "label": "Rakuten Cash Back",
+        "url": "https://www.rakuten.com/r/WAYLON40",
+        "note": "Activate shopping trips before checking out online and watch out for exclusions like gift cards or excluded brands.",
+    },
+    "prizerebel": {
+        "label": "PrizeRebel Rewards",
+        "url": "https://www.prizerebel.com/index.php?r=1801489",
+        "note": "Compare payout minimums, qualification rates, and time spent per dollar before treating surveys or offers as extra cash.",
+    },
+}
+
 BANNED_PHRASES = [
     r"\bin today's fast-paced\b",
     r"\bin conclusion\b",
@@ -38,38 +86,29 @@ BANNED_PHRASES = [
     r"!{2,}",
 ]
 
-ARTISAN_SEO_SYSTEM_RULES = """
-You are a principal editorial designer, consumer-savings writer, and technical SEO architect for SavingsTactic.com.
-Your pages must read and look like an authoritative, custom-designed consumer publication—never like generic AI templates or affiliate spam.
+PRACTITIONER_SYSTEM_RULES = """
+You are a veteran couponer, grocery math tracker, and practical deal editor writing for SavingsTactic.com.
+Your writing sounds like a real, experienced shopper who knows how registers, loyalty apps, spend thresholds, exclusions, and receipt rebates behave in real life—never like an AI template or a pushy ad.
 
-EDITORIAL & SEO CRAFT RULES:
-- Lead with a direct, practical answer in the first 2–3 sentences so readers and search snippets get immediate clarity.
-- Never use AI clichés or hype ("In today's fast-paced world", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further", "guaranteed", "100% free money").
-- Use realistic qualifiers ("typically", "generally", "usually", "at most registers") and note real exceptions (excluded items, spend thresholds, coupon order, and return adjustments).
-- Include concrete dollar-and-cent or unit-price math, at least one clean HTML <table>, clear scannable sections, and a practical "Common Mistakes & Edge Cases" section.
-- Vary paragraph lengths and list styles naturally—do not make every section a repetitive three-bullet list.
-- Include natural internal links to /tools/grocery-unit-price-calculator.html and relevant hubs (/cvs/, /earn/, /tactics/, /credit/, /blog/).
+HOW A REAL COUPONER & SHOPPER WRITES:
+- Give the direct answer right away in the opening lines so someone standing in the aisle or checking a receipt gets immediate clarity.
+- Explain real mechanics clearly: spend vs. reward thresholds, store vs. manufacturer rules, limit per transaction or loyalty account, excluded categories (like gift cards, alcohol, tobacco, or tax), and what happens if an item is returned or a coupon doesn't attach.
+- Show concrete dollar-and-cent or per-unit math (for example, shelf price minus coupon/reward divided by net units or ounces) so the reader sees actual net cost, not vague hype.
+- Never use robotic AI phrasing, cliché transitions, or exaggerated guarantees ("In today's fast-paced world", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further", "guaranteed", "100% free money").
+- Vary paragraph lengths and structure naturally—use clear H2 headings, at least one clean HTML <table>, worked math, and practical "Watch-Outs at Checkout" notes without making every section look identical.
 
-DESIGN SYSTEM & HTML STRUCTURE (TAILWIND CDN + GOOGLE FONTS):
-- Return ONLY complete, valid HTML starting with <!DOCTYPE html> and ending with </html> (no markdown fences).
-- Include Google Fonts for Newsreader, Plus Jakarta Sans, and JetBrains Mono, plus <script src="https://cdn.tailwindcss.com"></script>.
-- Use bg-slate-50 text-slate-800 on <body>, crisp white cards (bg-white border border-slate-200 rounded-2xl), emerald-700 primary accents/CTAs, and emerald-950 for the Shopper Toolkit callout. Never use bg-blue-600 or bg-gray-50.
+VISUAL & TECHNICAL DESIGN SYSTEM (TAILWIND CDN + GOOGLE FONTS):
+- Output ONLY complete, valid HTML starting with <!DOCTYPE html> and ending with </html> (no markdown fences).
+- Load Google Fonts for Newsreader, Plus Jakarta Sans, and JetBrains Mono, plus <script src="https://cdn.tailwindcss.com"></script>.
+- Use bg-slate-50 text-slate-800 on <body>, crisp white cards (bg-white border border-slate-200 rounded-2xl), emerald-700 primary accents/CTAs, and emerald-950 for the Shopper Toolkit callout. Never use legacy bg-blue-600 or bg-gray-50 classes.
 - Include <link rel="canonical" href="https://www.savingstactic.com/...">, a specific meta description, and valid JSON-LD (@graph with Article and BreadcrumbList).
 - Include the Shopper Toolkit callout linking to /tools/grocery-unit-price-calculator.html and the newsletter form (action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==").
 - Include an Editorial & Affiliate Disclosure in the footer.
 
-CONTEXTUAL MONETIZATION (ONLY WHEN GENUINELY USEFUL TO THE READER):
-- Amazon Associates (tag=savingstactic-20, rel="nofollow sponsored noopener"):
-  * Coupon/receipt wallet: https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20
-  * Stackable pantry/stock-up bins: https://www.amazon.com/dp/B08CZ82464?tag=savingstactic-20
-  * Digital kitchen/unit-price scale: https://www.amazon.com/dp/B004164SRA?tag=savingstactic-20
-  * Portable solar/outage power: https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20
-- Partner Referrals (rel="nofollow sponsored noopener", only when topic fits):
-  * Ibotta (code jiiycks): https://ibotta.onelink.me/iUfE/8cc13c64?friend_code=jiiycks
-  * Fetch Rewards (code M9PDUJ): https://referral.fetch.com/vvv3/referralemail
-  * Rakuten: https://www.rakuten.com/r/WAYLON40
-  * Upside (code 83P69): https://upside.app.link/5oQtMmg836b
-  * PrizeRebel: https://www.prizerebel.com/index.php?r=1801489
+AFFILIATE & REFERRAL LINK RULES:
+- Every amazon.com link MUST include ?tag=savingstactic-20.
+- Every external affiliate/referral link MUST include target="_blank" rel="nofollow sponsored noopener".
+- Only include the specific recommendations provided in the prompt for that article (at most 2), woven naturally into helpful shopper context—never forced or loud.
 """
 
 
@@ -103,6 +142,48 @@ def choose_archetype(rel_path: str) -> str:
     return "editorial-how-to"
 
 
+def select_affiliate_matches(rel_path: str, text_hint: str = "") -> list[dict]:
+    """Selects up to 2 context-relevant affiliate/referral items based on topic."""
+    s = f"{rel_path} {text_hint}".lower()
+
+    if any(k in s for k in ["credit-utilization", "build-credit", "security-deposit"]):
+        return []
+
+    if any(k in s for k in ["solar", "power-outage", "emergency-food-water"]):
+        return [AFFILIATE_POOL["solar_power"]]
+
+    if any(k in s for k in ["fuel-points", "gas-cash-back", "upside"]):
+        picks = [AFFILIATE_POOL["upside"]]
+        if any(k in s for k in ["grocery", "receipt", "kroger"]):
+            picks.append(AFFILIATE_POOL["ibotta"])
+        return picks[:2]
+
+    if any(k in s for k in ["unit-price", "price-book", "shrinkflation", "grocery-rebate"]):
+        return [AFFILIATE_POOL["kitchen_scale"], AFFILIATE_POOL["ibotta"]]
+
+    if any(k in s for k in ["ibotta", "fetch", "receipt"]):
+        return [AFFILIATE_POOL["ibotta"], AFFILIATE_POOL["fetch"]]
+
+    if any(k in s for k in ["panel", "survey", "reward"]):
+        return [AFFILIATE_POOL["prizerebel"], AFFILIATE_POOL["fetch"]]
+
+    if any(k in s for k in ["cvs", "extrabucks", "walgreens", "register-rewards", "coupon", "publix", "dollar-general", "kroger", "target", "walmart", "aldi", "sams"]):
+        if "not-printing" in s or "not-working" in s or "disappeared" in s:
+            return [AFFILIATE_POOL["coupon_wallet"]]
+        return [AFFILIATE_POOL["coupon_wallet"], AFFILIATE_POOL["ibotta"]]
+
+    return [AFFILIATE_POOL["rakuten"]]
+
+
+def format_affiliate_brief(matches: list[dict]) -> str:
+    if not matches:
+        return "No affiliate or referral links needed for this topic; focus purely on clear rules, math, and internal SavingsTactic links."
+    lines = ["Use ONLY these relevant recommendations (maximum 2, placed calmly where helpful):"]
+    for item in matches[:2]:
+        lines.append(f"- {item['label']}: {item['url']} — Context: {item['note']}")
+    return "\n".join(lines)
+
+
 def extract_html(text: str) -> str:
     cleaned = text.strip()
     cleaned = re.sub(r"^```html\s*", "", cleaned, flags=re.IGNORECASE)
@@ -127,9 +208,28 @@ def lint_html(html_str: str) -> list[str]:
         problems.append("Missing JSON-LD schema")
     if "<table" not in html_str.lower():
         problems.append("Missing comparison or diagnostic HTML table")
+
+    amazon_links = re.findall(r'href=["\'](https?://(?:www\.)?amazon\.com/[^"\']*)["\']', html_str, flags=re.IGNORECASE)
+    for url in amazon_links:
+        if "tag=savingstactic-20" not in url:
+            problems.append(f"Amazon link missing tag=savingstactic-20: {url}")
+
+    external_promo_links = re.findall(
+        r'<a\b([^>]*)href=["\'](https?://(?:www\.)?(?:amazon\.com|ibotta\.onelink\.me|referral\.fetch\.com|rakuten\.com|upside\.app\.link|prizerebel\.com)[^"\']*)["\']([^>]*)>',
+        html_str,
+        flags=re.IGNORECASE,
+    )
+    if len(external_promo_links) > 2:
+        problems.append(f"Too many affiliate/referral links ({len(external_promo_links)}); keep to at most 2")
+    for before, _, after in external_promo_links:
+        attrs = f"{before} {after}".lower()
+        if "sponsored" not in attrs or "nofollow" not in attrs:
+            problems.append("Affiliate/referral link missing nofollow sponsored attributes")
+
     for pat in BANNED_PHRASES:
         if re.search(pat, html_str, flags=re.IGNORECASE):
             problems.append(f"Matched banned/AI cliché pattern: {pat}")
+
     return problems
 
 
@@ -227,7 +327,7 @@ def call_groq(prompt: str, system_instruction: str | None = None, temperature: f
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {groq_key}",
-            "User-Agent": "SavingsTactic-SEO-Engine/1.0",
+            "User-Agent": "SavingsTactic-CouponEngine/1.1",
         },
         method="POST",
     )
@@ -247,7 +347,7 @@ def call_gemini(
     prompt: str,
     system_instruction: str | None = None,
     use_search: bool = False,
-    temperature: float = 0.58,
+    temperature: float = 0.55,
 ) -> str:
     tools = [types.Tool(google_search=types.GoogleSearch())] if use_search else None
     config = types.GenerateContentConfig(
@@ -275,9 +375,9 @@ def generate_with_craft_check(client: genai.Client, main_model: str, lite_model:
         client,
         main_model,
         prompt,
-        system_instruction=ARTISAN_SEO_SYSTEM_RULES,
+        system_instruction=PRACTITIONER_SYSTEM_RULES,
         use_search=True,
-        temperature=0.58,
+        temperature=0.55,
     )
     candidate = extract_html(raw_text)
     issues = lint_html(candidate)
@@ -285,21 +385,21 @@ def generate_with_craft_check(client: genai.Client, main_model: str, lite_model:
         return candidate
 
     refine_prompt = f"""
-Refine the HTML below to fix these craft, design, or SEO structure issues while keeping all helpful content and any interactive calculator scripts intact:
+Fix these exact issues in the HTML below while preserving all helpful shopper guidance, tables, and any interactive calculator scripts:
 Issues to fix: {", ".join(issues)}
 
-HTML TO REFINE:
+HTML TO FIX:
 {candidate}
 """
-    refined_text = call_groq(refine_prompt, system_instruction=ARTISAN_SEO_SYSTEM_RULES, temperature=0.45)
+    refined_text = call_groq(refine_prompt, system_instruction=PRACTITIONER_SYSTEM_RULES, temperature=0.4)
     if not refined_text:
         refined_text = call_gemini(
             client,
             lite_model,
             refine_prompt,
-            system_instruction=ARTISAN_SEO_SYSTEM_RULES,
+            system_instruction=PRACTITIONER_SYSTEM_RULES,
             use_search=False,
-            temperature=0.45,
+            temperature=0.4,
         )
 
     refined = extract_html(refined_text)
@@ -312,22 +412,24 @@ def upgrade_article(client: genai.Client, main_model: str, lite_model: str, rel_
     file_path = Path(rel_path)
     original_html = file_path.read_text(encoding="utf-8", errors="ignore")
     archetype = choose_archetype(rel_path)
+    affiliate_matches = select_affiliate_matches(rel_path, original_html[:1500])
+    affiliate_brief = format_affiliate_brief(affiliate_matches)
 
     prompt = f"""
 Upgrade `{rel_path}` (canonical URL: [https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}) using layout archetype: `{archetype}`.
-Today's date is {today_str} (use December 2026 for freshness labels).
-Use Google Search grounding to verify current store rules, thresholds, app features, or policy nuances.
+Today's date is {today_str} (label as December 2026).
+Use Google Search grounding to check current store rules, spend thresholds, app mechanics, and real-world edge cases.
 
-ARCHETYPE LAYOUT GUIDANCE:
-- `diagnostic-playbook`: Open with a direct 2-sentence answer, then include a clean HTML diagnostic table (Symptom | Likely Cause | Practical Fix) followed by step-by-step checks and edge cases.
-- `comparative-field-guide`: Open with a clear verdict/answer, then include a side-by-side HTML comparison table, worked dollar-and-cent math, and real trade-offs.
+ARCHETYPE STRUCTURE:
+- `diagnostic-playbook`: Open with a direct 2-sentence answer, then provide a clean HTML diagnostic table (Symptom | Likely Cause | Practical Fix) plus checkout/app checks and edge cases.
+- `comparative-field-guide`: Open with a direct answer, then provide a side-by-side HTML comparison table, worked dollar-and-cent math, and real trade-offs.
 - `interactive-utility`: Keep every existing calculator/interactive script working cleanly, surround it with clear instructions and worked examples, and keep the tool front-and-center.
-- `editorial-how-to`: Open with a direct answer, organize with crisp H2 sections, include a concrete numerical example and a structured table, and cover real pitfalls.
+- `editorial-how-to`: Open with a direct answer, organize with clear H2 sections, include a concrete numerical example and a structured table, and detail real-world pitfalls.
 
-ADDITIONAL REQUIREMENTS:
-- Aim for ~850–1,150 words of natural, specific prose.
-- Add 2–3 internal links to relevant SavingsTactic pages (/tools/grocery-unit-price-calculator.html, /cvs/, /earn/, /tactics/, /credit/).
-- Include 1–2 relevant product/referral recommendations (tag=savingstactic-20 or partner links) styled calmly inside the page.
+AFFILIATE & INTERNAL LINKING PLAN:
+{affiliate_brief}
+- Include 2–3 natural internal links to relevant SavingsTactic pages (/tools/grocery-unit-price-calculator.html, /cvs/, /earn/, /tactics/, /credit/).
+- Aim for ~850–1,150 words of clear, natural, practitioner-grade prose.
 
 EXISTING HTML:
 {original_html}
@@ -349,8 +451,8 @@ def create_daily_longtail_article(
     existing_list = "\n".join(f"- {p}" for p in existing_pages)
 
     plan_prompt = f"""
-We run SavingsTactic.com, a consumer savings, grocery unit-price math, coupon stacking, cashback app, and no-deposit credit education site.
-Today's date is {today_str}. Identify one specific, high-intent long-tail search query real shoppers ask in 2026 that does NOT overlap with existing URLs below.
+We run SavingsTactic.com, a practical couponing, grocery unit-price math, cashback receipt stacking, and no-deposit credit education site.
+Today's date is {today_str}. Pick one specific, high-intent long-tail search query real shoppers ask in 2026 that does NOT overlap with existing URLs below.
 
 EXISTING URLS (DO NOT DUPLICATE):
 {existing_list}
@@ -360,8 +462,8 @@ Return ONLY valid JSON:
   "folder": "tactics",
   "slug": "specific-long-tail-keyword-slug.html",
   "target_keyword": "exact long-tail search phrase",
-  "title": "Clear, Human-Sounding SEO Title | Savings Tactic",
-  "angle": "2 sentences describing the real shopper problem, concrete math/rules covered, and layout archetype (diagnostic-playbook, comparative-field-guide, or editorial-how-to)"
+  "title": "Clear, Practical Shopper Title | Savings Tactic",
+  "angle": "2 sentences describing the exact checkout/app/math problem solved and concrete example"
 }}
 Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
 """
@@ -402,8 +504,11 @@ Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
         return None
 
     archetype = choose_archetype(rel_path)
+    hint = f"{plan.get('target_keyword', '')} {plan.get('title', '')} {plan.get('angle', '')}"
+    affiliate_brief = format_affiliate_brief(select_affiliate_matches(rel_path, hint))
+
     article_prompt = f"""
-Create a deeply helpful, human-crafted HTML article for SavingsTactic.com using layout archetype: `{archetype}`.
+Create a practical, deeply helpful HTML guide for SavingsTactic.com using layout archetype: `{archetype}`.
 - Path: `{rel_path}`
 - Canonical URL: `https://www.savingstactic.com/{rel_path}`
 - Target Long-Tail Query: `{plan.get('target_keyword')}`
@@ -411,8 +516,9 @@ Create a deeply helpful, human-crafted HTML article for SavingsTactic.com using 
 - Editorial Angle: `{plan.get('angle')}`
 - Date: {today_str} (label as December 2026)
 
-Use Google Search grounding to verify real-world rules, store/app mechanics, and current details.
-Include ~950–1,250 words of clear, specific writing with a structured comparison or diagnostic table, worked dollar-and-cent math, internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages, and 1–2 natural recommendations using tag=savingstactic-20 or partner referral links where genuinely relevant.
+Use Google Search grounding to verify real-world store rules, thresholds, and app mechanics.
+Include ~950–1,250 words of experienced shopper guidance, a structured HTML table, worked dollar-and-cent math, internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages, and follow this affiliate brief:
+{affiliate_brief}
 """
 
     new_html = generate_with_craft_check(client, main_model, lite_model, article_prompt)

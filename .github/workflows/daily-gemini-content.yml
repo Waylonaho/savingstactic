@@ -27,9 +27,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_MODEL: "gemini-3.8-flash"
           GEMINI_LITE_MODEL: "gemini-3.5-flash-lite"
-          GROQ_MODEL: "llama-3.3-70b-versatile"
+          GROQ_MODEL: "openai/gpt-oss-120b"
+          OPENROUTER_MODEL: "openrouter/free"
         run: python scripts/gemini_content_engine.py
 
       - name: Commit and push content updates

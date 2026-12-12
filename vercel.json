@@ -1,17 +1,53 @@
 {
   "rewrites": [
-    { "source": "/cvs", "destination": "/cvs/index.html" },
-    { "source": "/cvs/", "destination": "/cvs/index.html" },
-    { "source": "/tools", "destination": "/tools/index.html" },
-    { "source": "/tools/", "destination": "/tools/index.html" },
-    { "source": "/tactics", "destination": "/tactics/index.html" },
-    { "source": "/tactics/", "destination": "/tactics/index.html" },
-    { "source": "/earn", "destination": "/earn/index.html" },
-    { "source": "/earn/", "destination": "/earn/index.html" },
-    { "source": "/credit", "destination": "/credit/index.html" },
-    { "source": "/credit/", "destination": "/credit/index.html" },
-    { "source": "/blog", "destination": "/blog/index.html" },
-    { "source": "/blog/", "destination": "/blog/index.html" }
+    {
+      "source": "/rewards",
+      "destination": "/rewards/index.html"
+    },
+    {
+      "source": "/rewards/",
+      "destination": "/rewards/index.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools/index.html"
+    },
+    {
+      "source": "/tools/",
+      "destination": "/tools/index.html"
+    },
+    {
+      "source": "/tactics",
+      "destination": "/tactics/index.html"
+    },
+    {
+      "source": "/tactics/",
+      "destination": "/tactics/index.html"
+    },
+    {
+      "source": "/earn",
+      "destination": "/earn/index.html"
+    },
+    {
+      "source": "/earn/",
+      "destination": "/earn/index.html"
+    },
+    {
+      "source": "/credit",
+      "destination": "/credit/index.html"
+    },
+    {
+      "source": "/credit/",
+      "destination": "/credit/index.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/",
+      "destination": "/blog/index.html"
+    }
   ],
   "redirects": [
     {
@@ -52,7 +88,7 @@
     },
     {
       "source": "/blog/can-you-use-cvs-extrabucks-on-gift-cards.html",
-      "destination": "/cvs/can-you-use-cvs-extrabucks-on-gift-cards.html",
+      "destination": "/rewards/can-you-use-cvs-extrabucks-on-gift-cards.html",
       "permanent": true
     },
     {
@@ -62,47 +98,47 @@
     },
     {
       "source": "/blog/cvs-98-percent-rule-calculator.html",
-      "destination": "/cvs/cvs-98-percent-rule-calculator.html",
+      "destination": "/rewards/cvs-98-percent-rule-calculator.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-clearance-markdown-schedule.html",
-      "destination": "/cvs/cvs-clearance-markdown-schedule.html",
+      "destination": "/rewards/cvs-clearance-markdown-schedule.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-coupon-center-not-printing.html",
-      "destination": "/cvs/cvs-coupon-center-not-printing.html",
+      "destination": "/rewards/cvs-coupon-center-not-printing.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-digital-coupon-not-working.html",
-      "destination": "/cvs/cvs-digital-coupon-not-working.html",
+      "destination": "/rewards/cvs-digital-coupon-not-working.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-extrabucks-expired-what-to-do.html",
-      "destination": "/cvs/cvs-extrabucks-expired-what-to-do.html",
+      "destination": "/rewards/cvs-extrabucks-expired-what-to-do.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-extrabucks-hacks.html",
-      "destination": "/cvs/cvs-extrabucks-hacks.html",
+      "destination": "/rewards/cvs-extrabucks-hacks.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-extrabucks-not-printing-self-checkout.html",
-      "destination": "/cvs/cvs-extrabucks-not-printing-self-checkout.html",
+      "destination": "/rewards/cvs-extrabucks-not-printing-self-checkout.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-extracare-vs-walgreens-rewards.html",
-      "destination": "/cvs/cvs-extracare-vs-walgreens-rewards.html",
+      "destination": "/rewards/cvs-extracare-vs-walgreens-rewards.html",
       "permanent": true
     },
     {
       "source": "/blog/cvs-returns-extrabucks-reversed.html",
-      "destination": "/cvs/cvs-returns-extrabucks-reversed.html",
+      "destination": "/rewards/cvs-returns-extrabucks-reversed.html",
       "permanent": true
     },
     {
@@ -117,7 +153,7 @@
     },
     {
       "source": "/blog/do-cvs-coupons-count-toward-extrabucks-spend-deals.html",
-      "destination": "/cvs/do-cvs-coupons-count-toward-extrabucks-spend-deals.html",
+      "destination": "/rewards/do-cvs-coupons-count-toward-extrabucks-spend-deals.html",
       "permanent": true
     },
     {
@@ -177,7 +213,7 @@
     },
     {
       "source": "/blog/how-to-get-cvs-extrabucks-back-after-refund.html",
-      "destination": "/cvs/how-to-get-cvs-extrabucks-back-after-refund.html",
+      "destination": "/rewards/how-to-get-cvs-extrabucks-back-after-refund.html",
       "permanent": true
     },
     {

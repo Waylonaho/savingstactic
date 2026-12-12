@@ -1,4 +1,18 @@
 {
+  "rewrites": [
+    { "source": "/cvs", "destination": "/cvs/index.html" },
+    { "source": "/cvs/", "destination": "/cvs/index.html" },
+    { "source": "/tools", "destination": "/tools/index.html" },
+    { "source": "/tools/", "destination": "/tools/index.html" },
+    { "source": "/tactics", "destination": "/tactics/index.html" },
+    { "source": "/tactics/", "destination": "/tactics/index.html" },
+    { "source": "/earn", "destination": "/earn/index.html" },
+    { "source": "/earn/", "destination": "/earn/index.html" },
+    { "source": "/credit", "destination": "/credit/index.html" },
+    { "source": "/credit/", "destination": "/credit/index.html" },
+    { "source": "/blog", "destination": "/blog/index.html" },
+    { "source": "/blog/", "destination": "/blog/index.html" }
+  ],
   "redirects": [
     {
       "source": "/(.*)",

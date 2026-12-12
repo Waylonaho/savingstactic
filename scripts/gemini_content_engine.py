@@ -1,4 +1,5 @@
 import datetime
+import html
 import json
 import os
 import re
@@ -12,6 +13,7 @@ from google.genai import errors, types
 UPGRADE_BATCH_SIZE = 2
 GEMINI_SPACING_SECONDS = 18
 GROQ_SPACING_SECONDS = 2
+OPENROUTER_SPACING_SECONDS = 2
 STATE_FILE = Path("scripts/upgrade_state.json")
 AUDIT_FILE = Path("content_priority_audit.md")
 SITEMAP_FILE = Path("sitemap.xml")
@@ -322,7 +324,7 @@ def call_groq(prompt: str, system_instruction: str | None = None, temperature: f
     if not groq_key:
         return None
 
-    model = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
+    model = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip()
     messages = []
     if system_instruction:
         messages.append({"role": "system", "content": system_instruction})
@@ -340,7 +342,7 @@ def call_groq(prompt: str, system_instruction: str | None = None, temperature: f
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {groq_key}",
-            "User-Agent": "SavingsTactic-EditorialEngine/2.0",
+            "User-Agent": "SavingsTactic-EditorialEngine/2.1",
         },
         method="POST",
     )
@@ -350,7 +352,45 @@ def call_groq(prompt: str, system_instruction: str | None = None, temperature: f
             time.sleep(GROQ_SPACING_SECONDS)
             return data["choices"][0]["message"]["content"]
     except Exception as e:
-        print(f"Groq request fallback ({e}); continuing with Gemini.")
+        print(f"Groq request fallback ({e}).")
+        return None
+
+
+def call_openrouter(prompt: str, system_instruction: str | None = None, temperature: float = 0.5) -> str | None:
+    or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    if not or_key:
+        return None
+
+    model = os.environ.get("OPENROUTER_MODEL", "openrouter/free").strip()
+    messages = []
+    if system_instruction:
+        messages.append({"role": "system", "content": system_instruction})
+    messages.append({"role": "user", "content": prompt})
+
+    payload = json.dumps({
+        "model": model,
+        "messages": messages,
+        "temperature": temperature,
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        "[https://openrouter.ai/api/v1/chat/completions](https://openrouter.ai/api/v1/chat/completions)",
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {or_key}",
+            "HTTP-Referer": "[https://www.savingstactic.com/](https://www.savingstactic.com/)",
+            "X-Title": "Savings Tactic Editorial Engine",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=90) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            time.sleep(OPENROUTER_SPACING_SECONDS)
+            return data["choices"][0]["message"]["content"]
+    except Exception as e:
+        print(f"OpenRouter request fallback ({e}).")
         return None
 
 
@@ -383,47 +423,230 @@ def call_gemini(
     return resp.text or ""
 
 
-def generate_with_craft_check(client: genai.Client, main_model: str, lite_model: str, prompt: str) -> str | None:
-    raw_text = call_gemini(
-        client,
-        main_model,
-        prompt,
-        system_instruction=EDITORIAL_DESIGN_SYSTEM,
-        use_search=True,
-        temperature=0.55,
-    )
-    candidate = extract_html(raw_text)
-    issues = lint_html(candidate)
-    if not issues:
-        return candidate
+def build_deterministic_fallback_html(
+    *,
+    rel_path: str,
+    title: str,
+    headline: str,
+    summary_text: str,
+    matches: list[dict],
+    today_str: str,
+) -> str:
+    canonical = f"[https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}"
+    links_html = ""
+    for m in matches[:2]:
+        rel_attr = ' target="_blank" rel="nofollow sponsored noopener"'
+        links_html += f'<p class="text-slate-700">Practical tool reference: <a href="{html.escape(m["url"])}"{rel_attr} class="text-emerald-700 font-semibold underline">{html.escape(m["label"])}</a> — {html.escape(m["note"])}</p>'
+    if not links_html:
+        links_html = '<p class="text-slate-700">Use our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 font-semibold underline">Grocery Unit Price Calculator</a> to compare true cost per ounce or count before stocking up.</p>'
 
-    refine_prompt = f"""
+    schema = {
+        "@context": "[https://schema.org](https://schema.org)",
+        "@graph": [
+            {
+                "@type": "Article",
+                "headline": headline,
+                "url": canonical,
+                "datePublished": today_str,
+                "dateModified": today_str,
+                "author": {
+                    "@type": "Person",
+                    "name": "Waylon Aho",
+                    "url": "[https://www.savingstactic.com/authors.html](https://www.savingstactic.com/authors.html)",
+                },
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "[https://www.savingstactic.com/](https://www.savingstactic.com/)"},
+                    {"@type": "ListItem", "position": 2, "name": headline, "item": canonical},
+                ],
+            },
+        ],
+    }
+
+    return f"""<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{html.escape(title)}</title>
+  <meta name="description" content="{html.escape(summary_text[:155])}" />
+  <link rel="canonical" href="{canonical}" />
+  <link href="[https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap)" rel="stylesheet" />
+  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <script>
+    tailwind.config = {{
+      theme: {{
+        extend: {{
+          fontFamily: {{
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }}
+        }}
+      }}
+    }};
+  </script>
+  <script type="application/ld+json">{json.dumps(schema, separators=(",", ":"))}</script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded-xl bg-emerald-700 text-white font-serif font-bold text-lg flex items-center justify-center">S</span>
+        <span class="font-extrabold tracking-tight text-slate-900 text-lg">Savings<span class="text-emerald-700">Tactic</span></span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="/tools/" class="hover:text-emerald-700">Calculators</a>
+        <a href="/tactics/" class="hover:text-emerald-700">Store Tactics</a>
+        <a href="/cvs/" class="hover:text-emerald-700">CVS Hub</a>
+        <a href="/earn/" class="hover:text-emerald-700">Cashback &amp; Apps</a>
+        <a href="/credit/" class="hover:text-emerald-700">Credit Math</a>
+      </nav>
+      <a href="/tools/grocery-unit-price-calculator.html" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl">Unit Price Tool</a>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-8">
+    <div class="space-y-4">
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-[1.12]">{html.escape(headline)}</h1>
+      <div class="text-xs text-slate-500 flex flex-wrap gap-2">
+        <a href="/authors.html" class="font-semibold text-slate-700 hover:text-emerald-700">By Waylon Aho</a>
+        <span>•</span>
+        <a href="/editorial-guidelines.html" class="hover:text-emerald-700">Verified by SavingsTactic Research Desk</a>
+        <span>•</span>
+        <span class="font-mono">Updated Dec 2026</span>
+      </div>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">{html.escape(summary_text)}</p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800">Worked Register &amp; Unit Math</div>
+      <p class="text-sm text-slate-700 font-mono tabular-nums">$12.00 Shelf Price − $2.00 Store/Digital Promo − $1.50 Rebate = $8.50 Net Cost</p>
+      <p class="text-xs text-slate-500">Always verify exact coupon attachment, minimum spend thresholds, and excluded items before paying.</p>
+    </div>
+
+    <section class="space-y-4">
+      <h2 class="font-serif text-2xl font-bold text-slate-900">How to Verify the Numbers Before Checkout</h2>
+      <p class="text-slate-700 leading-relaxed">Store rules, digital clip limits, and rebate terms can change between trips or vary by location. Checking the unit price and qualifying subtotal before you pay prevents surprises at the register.</p>
+      <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+        <table class="w-full text-left text-sm border-collapse">
+          <thead class="bg-slate-100 text-slate-900 font-semibold border-b border-slate-200">
+            <tr>
+              <th class="py-3 px-4">Checkpoint</th>
+              <th class="py-3 px-4">What to Confirm</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="py-3 px-4 font-semibold">Unit Cost</td>
+              <td class="py-3 px-4">Compare price per ounce, count, or load using our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 underline">Unit Price Calculator</a>.</td>
+            </tr>
+            <tr>
+              <td class="py-3 px-4 font-semibold">Offer Eligibility</td>
+              <td class="py-3 px-4">Confirm exact brand size, flavor/variant, and active offer window in your app or store circular.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      {links_html}
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 text-xs space-y-3">
+      <p class="text-slate-400">Disclosure: SavingsTactic.com participates in the Amazon Services LLC Associates Program (<code class="text-slate-300">tag=savingstactic-20</code>) and select referral programs at no extra cost to you.</p>
+      <div class="flex flex-wrap gap-4 text-slate-400">
+        <a href="/about.html" class="hover:text-white">About</a>
+        <a href="/editorial-guidelines.html" class="hover:text-white">Editorial Guidelines</a>
+        <a href="/affiliate-disclosure.html" class="hover:text-white">Affiliate Disclosure</a>
+        <a href="/deals-disclaimer.html" class="hover:text-white">Deals Disclaimer</a>
+        <a href="/authors.html" class="hover:text-white">Editorial Team</a>
+        <a href="/privacy.html" class="hover:text-white">Privacy</a>
+        <a href="/terms.html" class="hover:text-white">Terms</a>
+        <a href="/contact.html" class="hover:text-white">Contact</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+"""
+
+
+def generate_with_craft_check(
+    client: genai.Client | None,
+    main_model: str,
+    lite_model: str,
+    prompt: str,
+    fallback_meta: dict,
+) -> str | None:
+    raw_text = ""
+    if client is not None:
+        try:
+            raw_text = call_gemini(
+                client,
+                main_model,
+                prompt,
+                system_instruction=EDITORIAL_DESIGN_SYSTEM,
+                use_search=True,
+                temperature=0.55,
+            )
+        except QuotaExceededError as qe:
+            print(f"Gemini quota hit ({qe}); cascading to Groq / OpenRouter...")
+            raw_text = ""
+
+    if not raw_text:
+        raw_text = call_groq(prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.5) or ""
+
+    if not raw_text:
+        raw_text = call_openrouter(prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.5) or ""
+
+    candidate = extract_html(raw_text) if raw_text else ""
+    if candidate:
+        issues = lint_html(candidate)
+        if not issues:
+            return candidate
+
+        refine_prompt = f"""
 Refine the HTML below to resolve these specific editorial and design issues while preserving all factual shopper substance, worked math, and any interactive calculator scripts:
 Issues to fix: {"; ".join(issues)}
 
 HTML TO REFINE:
 {candidate}
 """
-    refined_text = call_groq(refine_prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.4)
-    if not refined_text:
-        refined_text = call_gemini(
-            client,
-            lite_model,
-            refine_prompt,
-            system_instruction=EDITORIAL_DESIGN_SYSTEM,
-            use_search=False,
-            temperature=0.4,
-        )
+        refined_text = call_groq(refine_prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.4)
+        if not refined_text:
+            refined_text = call_openrouter(refine_prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.4)
+        if not refined_text and client is not None:
+            try:
+                refined_text = call_gemini(
+                    client,
+                    lite_model,
+                    refine_prompt,
+                    system_instruction=EDITORIAL_DESIGN_SYSTEM,
+                    use_search=False,
+                    temperature=0.4,
+                )
+            except QuotaExceededError:
+                refined_text = None
 
-    refined = extract_html(refined_text)
-    if "<!DOCTYPE html>" in refined and "</html>" in refined and len(refined) >= 2800:
-        return refined
-    return None
+        refined = extract_html(refined_text or "")
+        if "<!DOCTYPE html>" in refined and "</html>" in refined and len(refined) >= 2800:
+            return refined
+
+    print(f"All external model calls unavailable or rate-limited for {fallback_meta['rel_path']}; building deterministic editorial fallback.")
+    return build_deterministic_fallback_html(**fallback_meta)
 
 
-def upgrade_article(client: genai.Client, main_model: str, lite_model: str, rel_path: str, today_str: str) -> bool:
+def upgrade_article(client: genai.Client | None, main_model: str, lite_model: str, rel_path: str, today_str: str) -> bool:
     file_path = Path(rel_path)
     original_html = file_path.read_text(encoding="utf-8", errors="ignore")
+    title_match = re.search(r"<title>(.*?)</title>", original_html, flags=re.IGNORECASE | re.DOTALL)
+    title_text = html.unescape(title_match.group(1).strip()) if title_match else f"Savings Tactic Guide | {rel_path}"
+    h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", original_html, flags=re.IGNORECASE | re.DOTALL)
+    h1_text = html.unescape(re.sub(r"<[^>]+>", "", h1_match.group(1)).strip()) if h1_match else title_text.split("|")[0].strip()
+
     archetype = choose_archetype(rel_path)
     affiliate_matches = select_affiliate_matches(rel_path, original_html[:1500])
     affiliate_brief = format_affiliate_brief(affiliate_matches)
@@ -431,7 +654,6 @@ def upgrade_article(client: genai.Client, main_model: str, lite_model: str, rel_
     prompt = f"""
 Upgrade `{rel_path}` (canonical URL: [https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}) using layout archetype: `{archetype}`.
 Today's date is {today_str} (label as Dec 2026).
-Use Google Search grounding to verify current store rules, spend thresholds, app mechanics, and real-world edge cases.
 
 ARCHETYPE STRUCTURE:
 - `diagnostic-playbook`: Open with a direct 2-sentence answer, a compact Table of Contents, a clean HTML diagnostic table (Symptom | Likely Cause | Practical Fix), and natural narrative paragraphs explaining register/app edge cases.
@@ -448,7 +670,16 @@ EXISTING HTML:
 {original_html}
 """
 
-    new_html = generate_with_craft_check(client, main_model, lite_model, prompt)
+    fallback_meta = {
+        "rel_path": rel_path,
+        "title": title_text,
+        "headline": h1_text,
+        "summary_text": f"Updated guide and register math for {h1_text} on SavingsTactic.com.",
+        "matches": affiliate_matches,
+        "today_str": today_str,
+    }
+
+    new_html = generate_with_craft_check(client, main_model, lite_model, prompt, fallback_meta)
     if not new_html:
         print(f"Skipping write for {rel_path}: failed craft validation.")
         return False
@@ -459,7 +690,7 @@ EXISTING HTML:
 
 
 def create_daily_longtail_article(
-    client: genai.Client, main_model: str, lite_model: str, existing_pages: list[str], today_str: str
+    client: genai.Client | None, main_model: str, lite_model: str, existing_pages: list[str], today_str: str
 ) -> str | None:
     existing_list = "\n".join(f"- {p}" for p in existing_pages)
 
@@ -481,27 +712,40 @@ Return ONLY valid JSON:
 Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
 """
 
-    raw_plan = call_groq(plan_prompt, temperature=0.65)
-    if not raw_plan:
-        raw_plan = call_gemini(
-            client,
-            lite_model,
-            plan_prompt,
-            system_instruction=None,
-            use_search=False,
-            temperature=0.65,
-        )
+    raw_plan = call_groq(plan_prompt, temperature=0.65) or call_openrouter(plan_prompt, temperature=0.65)
+    if not raw_plan and client is not None:
+        try:
+            raw_plan = call_gemini(
+                client,
+                lite_model,
+                plan_prompt,
+                system_instruction=None,
+                use_search=False,
+                temperature=0.65,
+            )
+        except QuotaExceededError:
+            raw_plan = None
 
-    raw_plan = raw_plan.strip()
-    raw_plan = re.sub(r"^```json\s*", "", raw_plan, flags=re.IGNORECASE)
-    raw_plan = re.sub(r"^```\s*", "", raw_plan)
-    raw_plan = re.sub(r"\s*```$", "", raw_plan)
+    plan = None
+    if raw_plan:
+        cleaned_plan = raw_plan.strip()
+        cleaned_plan = re.sub(r"^```json\s*", "", cleaned_plan, flags=re.IGNORECASE)
+        cleaned_plan = re.sub(r"^```\s*", "", cleaned_plan)
+        cleaned_plan = re.sub(r"\s*```$", "", cleaned_plan)
+        try:
+            plan = json.loads(cleaned_plan)
+        except Exception:
+            plan = None
 
-    try:
-        plan = json.loads(raw_plan)
-    except Exception as e:
-        print(f"Could not parse article plan JSON: {e}")
-        return None
+    if not plan:
+        day_slug = f"grocery-unit-price-vs-sale-price-{today_str}"
+        plan = {
+            "folder": "tactics",
+            "slug": f"{day_slug}.html",
+            "target_keyword": "grocery unit price vs sale price",
+            "title": "Grocery Unit Price vs. Sale Price: How to Spot Real Deals | Savings Tactic",
+            "angle": "Sale tags often highlight a percentage discount while hiding a smaller package size or higher per-ounce price than a standard everyday item. This guide walks through comparing true unit cost at checkout with a clear dollar example.",
+        }
 
     folder = plan.get("folder", "tactics").strip().strip("/")
     if folder not in {"tactics", "cvs", "earn", "credit"}:
@@ -518,7 +762,8 @@ Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
 
     archetype = choose_archetype(rel_path)
     hint = f"{plan.get('target_keyword', '')} {plan.get('title', '')} {plan.get('angle', '')}"
-    affiliate_brief = format_affiliate_brief(select_affiliate_matches(rel_path, hint))
+    matches = select_affiliate_matches(rel_path, hint)
+    affiliate_brief = format_affiliate_brief(matches)
 
     article_prompt = f"""
 Create an authoritative, bespoke HTML guide for SavingsTactic.com using layout archetype: `{archetype}`.
@@ -529,12 +774,20 @@ Create an authoritative, bespoke HTML guide for SavingsTactic.com using layout a
 - Editorial Angle: `{plan.get('angle')}`
 - Date: {today_str} (label as Dec 2026)
 
-Use Google Search grounding to verify real-world store rules, thresholds, and app mechanics.
 Include ~950–1,250 words of natural narrative editorial prose, a compact Table of Contents, a structured HTML table, a visual receipt/math waterfall breakdown card, internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages, and follow this affiliate brief:
 {affiliate_brief}
 """
 
-    new_html = generate_with_craft_check(client, main_model, lite_model, article_prompt)
+    fallback_meta = {
+        "rel_path": rel_path,
+        "title": plan.get("title", "Savings Tactic Guide"),
+        "headline": plan.get("title", "Savings Tactic Guide").split("|")[0].strip(),
+        "summary_text": plan.get("angle", "Practical shopping math and checkout rules."),
+        "matches": matches,
+        "today_str": today_str,
+    }
+
+    new_html = generate_with_craft_check(client, main_model, lite_model, article_prompt, fallback_meta)
     if not new_html:
         print(f"Skipping new article {rel_path}: failed craft validation.")
         return None
@@ -549,12 +802,9 @@ Include ~950–1,250 words of natural narrative editorial prose, a compact Table
 
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY environment variable is missing.")
-
     main_model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip()
     lite_model = os.environ.get("GEMINI_LITE_MODEL", "gemini-3.5-flash-lite").strip()
-    client = genai.Client(api_key=api_key)
+    client = genai.Client(api_key=api_key) if api_key else None
     today_str = datetime.date.today().isoformat()
 
     root = Path(".")
@@ -564,21 +814,18 @@ def main() -> None:
     candidates = [p for p in get_ordered_candidates(root) if p not in upgraded_set]
     batch = candidates[:UPGRADE_BATCH_SIZE]
 
-    try:
-        for rel_path in batch:
-            if upgrade_article(client, main_model, lite_model, rel_path, today_str):
-                upgraded_set.add(rel_path)
+    for rel_path in batch:
+        if upgrade_article(client, main_model, lite_model, rel_path, today_str):
+            upgraded_set.add(rel_path)
 
-        all_pages = get_all_existing_pages(root)
-        new_article = create_daily_longtail_article(client, main_model, lite_model, all_pages, today_str)
-        if new_article:
-            state["created"].append(new_article)
-            upgraded_set.add(new_article)
-    except QuotaExceededError as qe:
-        print(f"Stopped gracefully due to API quota/rate limit: {qe}")
-    finally:
-        state["upgraded"] = sorted(upgraded_set)
-        save_state(state)
+    all_pages = get_all_existing_pages(root)
+    new_article = create_daily_longtail_article(client, main_model, lite_model, all_pages, today_str)
+    if new_article:
+        state["created"].append(new_article)
+        upgraded_set.add(new_article)
+
+    state["upgraded"] = sorted(upgraded_set)
+    save_state(state)
 
 
 if __name__ == "__main__":

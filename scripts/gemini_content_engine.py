@@ -107,7 +107,7 @@ BESPOKE DESIGN & PAGE ARCHITECTURE:
 - Output ONLY complete, valid HTML starting with <!DOCTYPE html> and ending with </html> (no markdown fences).
 - Load Google Fonts: Newsreader (serif display/H1/H2), Plus Jakarta Sans (body/UI), and JetBrains Mono (tabular prices, codes, dates), plus <script src="https://cdn.tailwindcss.com"></script> configured with fontFamily serif/sans/mono.
 - Palette: bg-slate-50 text-slate-800 canvas, white header/surfaces, emerald-700 primary accents/links, emerald-950 dark Shopper Toolkit block. Never use bg-blue-600 or bg-gray-50.
-- Header: Sticky top bar linking to /tools/, /tactics/, /cvs/, /earn/, /credit/, and CTA button to /tools/grocery-unit-price-calculator.html.
+- Header: Sticky top bar linking to /tools/, /tactics/, /rewards/, /earn/, /credit/, and CTA button to /tools/grocery-unit-price-calculator.html.
 - Author & Verification Byline under H1: Link to /authors.html ("By Waylon Aho") and /editorial-guidelines.html ("Verified by SavingsTactic Research Desk • Updated Dec 2026").
 - Include a compact "On This Page" jump-link Table of Contents (<nav aria-label="Table of Contents">) linking to the main H2 section IDs.
 - Include at least one clean HTML <table> AND one custom CSS/HTML visual math breakdown (e.g., a 3- or 4-step receipt stacking or threshold waterfall bar using tabular monospace numbers).
@@ -500,7 +500,7 @@ def build_deterministic_fallback_html(
       <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
         <a href="/tools/" class="hover:text-emerald-700">Calculators</a>
         <a href="/tactics/" class="hover:text-emerald-700">Store Tactics</a>
-        <a href="/cvs/" class="hover:text-emerald-700">CVS Hub</a>
+        <a href="/rewards/" class="hover:text-emerald-700">CVS Hub</a>
         <a href="/earn/" class="hover:text-emerald-700">Cashback &amp; Apps</a>
         <a href="/credit/" class="hover:text-emerald-700">Credit Math</a>
       </nav>
@@ -663,7 +663,7 @@ ARCHETYPE STRUCTURE:
 
 AFFILIATE & INTERNAL LINKING PLAN:
 {affiliate_brief}
-- Include 2–3 natural internal links to relevant SavingsTactic pages (/tools/grocery-unit-price-calculator.html, /cvs/, /earn/, /tactics/, /credit/, /editorial-guidelines.html).
+- Include 2–3 natural internal links to relevant SavingsTactic pages (/tools/grocery-unit-price-calculator.html, /rewards/, /earn/, /tactics/, /credit/, /editorial-guidelines.html).
 - Aim for ~900–1,200 words of authoritative, human-sounding editorial prose.
 
 EXISTING HTML:

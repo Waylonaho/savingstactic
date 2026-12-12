@@ -1,4 +1,3 @@
-cat << 'EOF' > scripts/sync_rewards_hub.py
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -67,5 +66,3 @@ if rewards_index.exists():
     if r_updated != r_raw:
         rewards_index.write_text(r_updated, encoding="utf-8")
         print("Updated rewards/index.html")
-EOF
-python3 scripts/sync_rewards_hub.py

@@ -14,7 +14,7 @@ def generate_sitemap():
         ("/credit/", "0.90", "weekly"),
         ("/tools/", "0.95", "weekly"),
         ("/tactics/", "0.90", "weekly"),
-        ("/cvs/", "0.90", "weekly"),
+        ("/rewards/", "0.90", "weekly"),
         ("/earn/", "0.90", "weekly"),
         ("/blog/", "0.85", "weekly"),
         ("/about.html", "0.70", "monthly"),

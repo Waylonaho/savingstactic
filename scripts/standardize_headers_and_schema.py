@@ -32,7 +32,7 @@ STANDARD_HEADER = """<header class="sticky top-0 z-40 bg-white/95 backdrop-blur 
     <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
       <a href="/tools/" class="hover:text-emerald-700 transition">Tools</a>
       <a href="/tactics/" class="hover:text-emerald-700 transition">Tactics</a>
-      <a href="/cvs/" class="hover:text-emerald-700 transition">CVS</a>
+      <a href="/rewards/" class="hover:text-emerald-700 transition">CVS</a>
       <a href="/earn/" class="hover:text-emerald-700 transition">Earn</a>
       <a href="/blog/" class="hover:text-emerald-700 transition">Guides</a>
     </nav>

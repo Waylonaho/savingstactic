@@ -41,6 +41,7 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "feat(content): daily editorial upgrade + new long-tail guide"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit"

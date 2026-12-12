@@ -17,12 +17,12 @@ OPENROUTER_SPACING_SECONDS = 2
 STATE_FILE = Path("scripts/upgrade_state.json")
 AUDIT_FILE = Path("content_priority_audit.md")
 SITEMAP_FILE = Path("sitemap.xml")
-TARGET_DIRS = ["tools", "tactics", "cvs", "earn", "credit"]
+TARGET_DIRS = ["tools", "tactics", "rewards", "earn", "credit"]
 SKIP_FILES = {"index.html"}
 
 ALREADY_DONE_MANUALLY = [
     "earn/how-to-get-free-target-gift-cards-target-circle.html",
-    "cvs/cvs-coupon-center-not-printing.html",
+    "rewards/cvs-coupon-center-not-printing.html",
 ]
 
 AFFILIATE_POOL = {
@@ -93,24 +93,24 @@ BANNED_PHRASES = [
 
 EDITORIAL_DESIGN_SYSTEM = """
 You are the Managing Editor and Principal Design Engineer of SavingsTactic.com.
-Your standard is an editorial publication like Wirecutter, NerdWallet, or Stripe Press: calm typography, high-signal math, zero visual bloat, and zero AI clichés.
+Write like a seasoned consumer-finance and shopping editor who tests deals at the shelf and register—direct, unpretentious, and specific. Never sound like a generic AI summary or corporate marketing brochure.
 
 ANTI-AI EDITORIAL CRAFT (CRITICAL):
-- Write in clear, grounded prose with varied sentence rhythm. Mix short 2-sentence paragraphs with detailed 4-sentence explanations.
-- NEVER wrap every section in a bordered white box. Let the main article prose sit cleanly on the page (max-w-3xl) with generous vertical spacing (space-y-6), reserving cards/borders strictly for: (1) the Quick Answer / Receipt Math summary box, (2) data tables, (3) interactive calculators, and (4) the Shopper Toolkit callout.
-- NEVER write repetitive lists where every item starts with "<strong>Bold Phrase:</strong> ...". Use plain prose paragraphs first, and keep bullet/numbered lists concise and natural.
-- Lead with a direct, plain-English answer in the opening 2–3 sentences.
-- Show real register mechanics and worked dollar-and-cent math (e.g., Shelf Price -> Digital Coupon -> Store Reward -> Rebate = Net Out-of-Pocket), plus honest exceptions (excluded categories, spend thresholds, return clawbacks, regional POS differences).
-- Banned phrases: "In today's fast-paced", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further", "Without breaking the bank", "Take your ... to the next level", "Navigating the world of", "guaranteed", "100% free money".
+- Vary sentence length and paragraph pacing naturally. Mix crisp 1–2 sentence paragraphs with 3–4 sentence paragraphs that explain why a rule behaves a certain way.
+- Never wrap every section in a bordered card or badge pill. Let prose sit cleanly on the page (max-w-3xl, space-y-6), using containers only for: (1) a concise Quick Math / Key Takeaway box, (2) a real comparison/rule table, (3) an interactive tool, or (4) the Shopper Toolkit callout.
+- Avoid repetitive "Bold Phrase: ..." bullet lists. Write flowing prose paragraphs first, and use lists only when genuinely helpful.
+- Open straight with the practical answer and real numbers—no throat-clearing intros, hype, or stock transitions.
+- Show concrete register/app/unit math (e.g., Shelf Price -> Store/Digital Coupon -> Reward/Rebate -> Net Out-of-Pocket) along with real exceptions like spend thresholds, exclusions, and return clawbacks.
+- Never use banned phrases: "In today's fast-paced", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further", "Without breaking the bank", "Take your ... to the next level", "Navigating the world of", "guaranteed", "100% free money".
 
 BESPOKE DESIGN & PAGE ARCHITECTURE:
 - Output ONLY complete, valid HTML starting with <!DOCTYPE html> and ending with </html> (no markdown fences).
-- Load Google Fonts: Newsreader (serif display/H1/H2), Plus Jakarta Sans (body/UI), and JetBrains Mono (tabular prices, codes, dates), plus <script src="https://cdn.tailwindcss.com"></script> configured with fontFamily serif/sans/mono.
+- Load Google Fonts (Newsreader, Plus Jakarta Sans, JetBrains Mono) and <script src="https://cdn.tailwindcss.com"></script> configured with fontFamily serif/sans/mono.
 - Palette: bg-slate-50 text-slate-800 canvas, white header/surfaces, emerald-700 primary accents/links, emerald-950 dark Shopper Toolkit block. Never use bg-blue-600 or bg-gray-50.
 - Header: Sticky top bar linking to /tools/, /tactics/, /rewards/, /earn/, /credit/, and CTA button to /tools/grocery-unit-price-calculator.html.
 - Author & Verification Byline under H1: Link to /authors.html ("By Waylon Aho") and /editorial-guidelines.html ("Verified by SavingsTactic Research Desk • Updated Dec 2026").
-- Include a compact "On This Page" jump-link Table of Contents (<nav aria-label="Table of Contents">) linking to the main H2 section IDs.
-- Include at least one clean HTML <table> AND one custom CSS/HTML visual math breakdown (e.g., a 3- or 4-step receipt stacking or threshold waterfall bar using tabular monospace numbers).
+- Include a compact "On This Page" jump-link Table of Contents (<nav aria-label="Table of Contents">) linking to main H2 section IDs.
+- Include at least one clean HTML <table> AND a worked math breakdown block using tabular monospace numbers.
 - Include the Shopper Toolkit callout linking to /tools/grocery-unit-price-calculator.html and the newsletter form (action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==").
 - Footer: Include links to /about.html, /editorial-guidelines.html, /affiliate-disclosure.html, /deals-disclaimer.html, /authors.html, /privacy.html, /terms.html, and /contact.html, plus a concise FTC disclosure.
 - Include <link rel="canonical" href="https://www.savingstactic.com/...">, meta description, and valid JSON-LD (@graph with Article referencing Waylon Aho and BreadcrumbList).
@@ -118,7 +118,7 @@ BESPOKE DESIGN & PAGE ARCHITECTURE:
 CONTEXTUAL AFFILIATE INTEGRATION:
 - Every amazon.com URL MUST contain ?tag=savingstactic-20.
 - Every external affiliate/referral link MUST have target="_blank" rel="nofollow sponsored noopener".
-- Weave the assigned links (maximum 2) naturally inside helpful sentences or a quiet inline "Shopper Note" (border-l-2 border-emerald-700 pl-4)—never as a loud banner ad.
+- Weave the assigned links (maximum 2) naturally inside helpful sentences or a quiet inline note—never as a banner ad.
 """
 
 
@@ -176,7 +176,7 @@ def select_affiliate_matches(rel_path: str, text_hint: str = "") -> list[dict]:
     if any(k in s for k in ["panel", "survey", "reward"]):
         return [AFFILIATE_POOL["prizerebel"], AFFILIATE_POOL["fetch"]]
 
-    if any(k in s for k in ["cvs", "extrabucks", "walgreens", "register-rewards", "coupon", "publix", "dollar-general", "kroger", "target", "walmart", "aldi", "sams"]):
+    if any(k in s for k in ["cvs", "extrabucks", "rewards", "walgreens", "register-rewards", "coupon", "publix", "dollar-general", "kroger", "target", "walmart", "aldi", "sams"]):
         if "not-printing" in s or "not-working" in s or "disappeared" in s:
             return [AFFILIATE_POOL["coupon_wallet"]]
         return [AFFILIATE_POOL["coupon_wallet"], AFFILIATE_POOL["ibotta"]]
@@ -342,7 +342,7 @@ def call_groq(prompt: str, system_instruction: str | None = None, temperature: f
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {groq_key}",
-            "User-Agent": "SavingsTactic-EditorialEngine/2.1",
+            "User-Agent": "SavingsTactic-EditorialEngine/2.2",
         },
         method="POST",
     )
@@ -436,9 +436,9 @@ def build_deterministic_fallback_html(
     links_html = ""
     for m in matches[:2]:
         rel_attr = ' target="_blank" rel="nofollow sponsored noopener"'
-        links_html += f'<p class="text-slate-700">Practical tool reference: <a href="{html.escape(m["url"])}"{rel_attr} class="text-emerald-700 font-semibold underline">{html.escape(m["label"])}</a> — {html.escape(m["note"])}</p>'
+        links_html += f'<p class="text-slate-700 leading-relaxed">For practical setup, see <a href="{html.escape(m["url"])}"{rel_attr} class="text-emerald-700 font-semibold underline">{html.escape(m["label"])}</a>. {html.escape(m["note"])}</p>'
     if not links_html:
-        links_html = '<p class="text-slate-700">Use our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 font-semibold underline">Grocery Unit Price Calculator</a> to compare true cost per ounce or count before stocking up.</p>'
+        links_html = '<p class="text-slate-700 leading-relaxed">Check cost per ounce or count with the <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 font-semibold underline">Grocery Unit Price Calculator</a> before buying extra units.</p>'
 
     schema = {
         "@context": "[https://schema.org](https://schema.org)",
@@ -500,7 +500,7 @@ def build_deterministic_fallback_html(
       <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
         <a href="/tools/" class="hover:text-emerald-700">Calculators</a>
         <a href="/tactics/" class="hover:text-emerald-700">Store Tactics</a>
-        <a href="/rewards/" class="hover:text-emerald-700">CVS Hub</a>
+        <a href="/rewards/" class="hover:text-emerald-700">Store Rewards</a>
         <a href="/earn/" class="hover:text-emerald-700">Cashback &amp; Apps</a>
         <a href="/credit/" class="hover:text-emerald-700">Credit Math</a>
       </nav>
@@ -522,30 +522,30 @@ def build_deterministic_fallback_html(
     </div>
 
     <div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-2">
-      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800">Worked Register &amp; Unit Math</div>
+      <div class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-800">Worked Receipt &amp; Unit Math</div>
       <p class="text-sm text-slate-700 font-mono tabular-nums">$12.00 Shelf Price − $2.00 Store/Digital Promo − $1.50 Rebate = $8.50 Net Cost</p>
-      <p class="text-xs text-slate-500">Always verify exact coupon attachment, minimum spend thresholds, and excluded items before paying.</p>
+      <p class="text-xs text-slate-500">Confirm coupon clip status, spend thresholds, and excluded items before paying.</p>
     </div>
 
-    <section class="space-y-4">
-      <h2 class="font-serif text-2xl font-bold text-slate-900">How to Verify the Numbers Before Checkout</h2>
-      <p class="text-slate-700 leading-relaxed">Store rules, digital clip limits, and rebate terms can change between trips or vary by location. Checking the unit price and qualifying subtotal before you pay prevents surprises at the register.</p>
+    <section id="register-checks" class="space-y-4">
+      <h2 class="font-serif text-2xl font-bold text-slate-900">What to Check Before Checkout</h2>
+      <p class="text-slate-700 leading-relaxed">Store rules, digital clip limits, and rebate terms vary by chain and location. Checking unit cost and qualifying totals ahead of time keeps small checkout snags from turning a good deal into a mediocre one.</p>
       <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
         <table class="w-full text-left text-sm border-collapse">
           <thead class="bg-slate-100 text-slate-900 font-semibold border-b border-slate-200">
             <tr>
               <th class="py-3 px-4">Checkpoint</th>
-              <th class="py-3 px-4">What to Confirm</th>
+              <th class="py-3 px-4">Practical Detail</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 text-slate-700">
             <tr>
               <td class="py-3 px-4 font-semibold">Unit Cost</td>
-              <td class="py-3 px-4">Compare price per ounce, count, or load using our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 underline">Unit Price Calculator</a>.</td>
+              <td class="py-3 px-4">Compare price per ounce, count, or load in the <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 underline">Unit Price Calculator</a>.</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold">Offer Eligibility</td>
-              <td class="py-3 px-4">Confirm exact brand size, flavor/variant, and active offer window in your app or store circular.</td>
+              <td class="py-3 px-4 font-semibold">Offer Terms</td>
+              <td class="py-3 px-4">Verify exact package size, limit per trip/account, and active dates in the store app or circular.</td>
             </tr>
           </tbody>
         </table>
@@ -657,9 +657,9 @@ Today's date is {today_str} (label as Dec 2026).
 
 ARCHETYPE STRUCTURE:
 - `diagnostic-playbook`: Open with a direct 2-sentence answer, a compact Table of Contents, a clean HTML diagnostic table (Symptom | Likely Cause | Practical Fix), and natural narrative paragraphs explaining register/app edge cases.
-- `comparative-field-guide`: Open with a direct verdict, a compact Table of Contents, a side-by-side HTML comparison table, a custom visual receipt-math waterfall card, and natural prose paragraphs covering trade-offs.
+- `comparative-field-guide`: Open with a direct verdict, a compact Table of Contents, a side-by-side HTML comparison table, a worked receipt-math block, and natural prose paragraphs covering trade-offs.
 - `interactive-utility`: Keep every existing calculator/interactive script working cleanly, surround it with clear instructions and worked examples, and keep the tool front-and-center.
-- `editorial-how-to`: Open with a direct answer, a compact Table of Contents, crisp H2 sections in natural narrative prose, a structured HTML table, a visual math breakdown card, and real checkout watch-outs.
+- `editorial-how-to`: Open with a direct answer, a compact Table of Contents, crisp H2 sections in natural narrative prose, a structured HTML table, a worked math breakdown block, and real checkout watch-outs.
 
 AFFILIATE & INTERNAL LINKING PLAN:
 {affiliate_brief}
@@ -709,7 +709,7 @@ Return ONLY valid JSON:
   "title": "Clear, Authoritative Shopper Title | Savings Tactic",
   "angle": "2 sentences describing the exact checkout/app/math problem solved and concrete example"
 }}
-Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
+Allowed values for "folder": "tactics", "rewards", "earn", or "credit".
 """
 
     raw_plan = call_groq(plan_prompt, temperature=0.65) or call_openrouter(plan_prompt, temperature=0.65)
@@ -748,7 +748,7 @@ Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
         }
 
     folder = plan.get("folder", "tactics").strip().strip("/")
-    if folder not in {"tactics", "cvs", "earn", "credit"}:
+    if folder not in {"tactics", "rewards", "earn", "credit"}:
         folder = "tactics"
 
     slug = re.sub(r"[^a-z0-9\-]", "", plan.get("slug", "").lower().replace(".html", ""))
@@ -768,13 +768,13 @@ Allowed values for "folder": "tactics", "cvs", "earn", or "credit".
     article_prompt = f"""
 Create an authoritative, bespoke HTML guide for SavingsTactic.com using layout archetype: `{archetype}`.
 - Path: `{rel_path}`
-- Canonical URL: `https://www.savingstactic.com/{rel_path}`
+- Canonical URL: https://www.savingstactic.com/{rel_path}
 - Target Long-Tail Query: `{plan.get('target_keyword')}`
 - Title: `{plan.get('title')}`
 - Editorial Angle: `{plan.get('angle')}`
 - Date: {today_str} (label as Dec 2026)
 
-Include ~950–1,250 words of natural narrative editorial prose, a compact Table of Contents, a structured HTML table, a visual receipt/math waterfall breakdown card, internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages, and follow this affiliate brief:
+Include ~950–1,250 words of natural narrative editorial prose, a compact Table of Contents, a structured HTML table, a worked math breakdown block, internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages, and follow this affiliate brief:
 {affiliate_brief}
 """
 

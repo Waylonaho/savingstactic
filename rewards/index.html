@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Store Rewards, ExtraBucks &amp; 98% Rule Guides | Savings Tactic</title>
+    <title>Store Rewards, ExtraBucks &amp; 98% Rule — Savings Tactic</title>
     <meta name="description" content="Practical notes on store rewards, CVS ExtraBucks spend deals, the 98% rule, rolling rewards, coupon glitches, and returns, plus the 98% Rule Calculator.">
     <link rel="canonical" href="https://www.savingstactic.com/rewards/">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        serif: ['Fraunces', 'Georgia', 'serif'],
                         sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
                     }
@@ -73,233 +73,252 @@
 }
 </script>
 </head>
-<body class="bg-[#FAF9F6] text-stone-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-[#F7F5F0] text-[#1C1B18] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#143628] selection:text-[#F7F5F0]">
 
-    <header class="bg-[#FAF9F6]/95 backdrop-blur border-b border-stone-200 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex justify-between items-center gap-4">
-            <a href="/" class="flex items-baseline gap-2 shrink-0">
-                <span class="font-serif text-xl font-bold tracking-tight text-stone-950">Savings Tactic</span>
-                <span class="font-mono text-[11px] uppercase tracking-wider text-stone-500 hidden sm:inline">/rewards</span>
-            </a>
-            <nav aria-label="Primary Navigation" class="flex items-center gap-4 sm:gap-5 text-xs font-semibold text-stone-600">
-                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="text-emerald-800 hover:text-emerald-900 font-bold">98% Calculator</a>
-                <a href="/tactics/" class="hover:text-emerald-800 hidden sm:inline">Store Tactics</a>
-                <a href="/earn/" class="hover:text-emerald-800 hidden sm:inline">Cashback Apps</a>
-                <a href="/blog/" class="hover:text-emerald-800 hidden md:inline">Archive</a>
-                <a href="/" class="border border-stone-300 hover:bg-stone-100 text-stone-800 px-3 py-1.5 rounded-lg">Home</a>
+    <header class="bg-[#F7F5F0]/95 backdrop-blur border-b border-[#1C1B18]/15 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="/" class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#143628]">Savings Tactic</a>
+                <span class="text-[#1C1B18]/30">/</span>
+                <span class="font-mono text-xs uppercase tracking-wider text-[#5C584F]">rewards</span>
+            </div>
+
+            <nav aria-label="Primary Navigation" class="flex items-center gap-5 text-xs font-medium text-[#4A4740]">
+                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="font-semibold text-[#143628] hover:underline">98% Calculator</a>
+                <a href="/tactics/" class="hover:text-[#143628] hidden sm:inline">Store Tactics</a>
+                <a href="/earn/" class="hover:text-[#143628] hidden sm:inline">Cashback</a>
+                <a href="/blog/" class="hover:text-[#143628] hidden md:inline">Archive</a>
+                <a href="/" class="border border-[#1C1B18]/20 hover:bg-[#EAE6DC] text-[#1C1B18] px-3 py-1.5 rounded-full">Home</a>
             </nav>
         </div>
     </header>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14 flex-grow w-full space-y-10">
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 flex-grow w-full space-y-14">
 
-        <!-- Hub Header + Calculator Callout -->
-        <section class="grid lg:grid-cols-12 gap-8 items-start border-b border-stone-200 pb-10">
-            <div class="lg:col-span-8 space-y-4">
-                <div class="font-mono text-xs uppercase tracking-widest text-emerald-800">Store Rewards Hub &bull; Updated Dec 2026</div>
-                <h1 class="font-serif text-3xl sm:text-5xl font-bold text-stone-950 tracking-tight leading-[1.12]">
-                    Store rewards, ExtraBucks spend math, and register edge cases.
+        <!-- Title + Interactive 98% Quick Check -->
+        <section class="grid lg:grid-cols-12 gap-10 items-start border-b border-[#1C1B18]/15 pb-12">
+            <div class="lg:col-span-7 space-y-4">
+                <div class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#5C584F]">Store Rewards Desk &bull; Updated Dec 2026</div>
+                <h1 class="font-serif text-3xl sm:text-5xl font-medium text-[#143628] tracking-[-0.02em] leading-[1.08]">
+                    Spend thresholds, rolled rewards, and register edge cases.
                 </h1>
-                <p class="text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
-                    Reward currencies look simple until a store CRT lowers your spend subtotal, a manufacturer coupon doesn't count the way you expected, or a partial return claws back points. Start with the 98% Rule Calculator if you are checking a spend deal, or browse the guides and related store reward notes below.
+                <p class="text-sm sm:text-base text-[#3E3B35] leading-relaxed max-w-2xl">
+                    Store reward programs break down in predictable places: a store coupon trims qualifying spend below a threshold, a manufacturer coupon or reward payment behaves differently than expected, or a partial return claws back points. Use the quick threshold check on the right or open the full <a href="/rewards/cvs-98-percent-rule-calculator.html" class="underline font-medium text-[#143628]">98% Rule Calculator</a>.
                 </p>
             </div>
 
-            <div class="lg:col-span-4 bg-white border border-stone-200 rounded-xl p-5 space-y-3">
-                <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-800">Spend-Deal Check</div>
-                <h2 class="font-serif text-xl font-bold text-stone-950">98% Rule Calculator</h2>
-                <p class="text-xs text-stone-600 leading-relaxed">
-                    Check qualifying spend after store coupons before relying on a 98% register threshold (such as <span class="font-mono">$29.40</span> on a <span class="font-mono">$30.00</span> spend deal).
+            <!-- Quick 98% Check -->
+            <div class="lg:col-span-5 bg-white border border-[#1C1B18]/15 rounded-2xl p-6 space-y-4">
+                <div class="flex items-baseline justify-between">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5C584F]">Quick 98% Threshold Check</span>
+                    <a href="/rewards/cvs-98-percent-rule-calculator.html" class="font-mono text-[11px] text-[#143628] underline">Full tool &rarr;</a>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-xs">
+                    <div>
+                        <label for="quick-goal" class="block font-medium text-[#3E3B35] mb-1">Spend Goal ($)</label>
+                        <input id="quick-goal" type="number" step="0.01" min="1" value="30.00" class="w-full font-mono bg-[#F7F5F0] border border-[#1C1B18]/20 rounded-lg px-3 py-2 text-[#1C1B18]">
+                    </div>
+                    <div>
+                        <label for="quick-crt" class="block font-medium text-[#3E3B35] mb-1">Store CRT ($)</label>
+                        <input id="quick-crt" type="number" step="0.01" min="0" value="0.00" class="w-full font-mono bg-[#F7F5F0] border border-[#1C1B18]/20 rounded-lg px-3 py-2 text-[#1C1B18]">
+                    </div>
+                </div>
+                <div class="pt-3 border-t border-[#1C1B18]/10 flex items-baseline justify-between font-mono text-xs">
+                    <span class="text-[#5C584F]">98% trigger after CRT:</span>
+                    <span id="quick-98-out" class="text-base font-semibold text-[#143628]">$29.40</span>
+                </div>
+                <p id="quick-target-note" class="text-xs text-[#5C584F]">
+                    Full $30.00 target needed to stay safe: <span id="quick-full-out" class="font-mono text-[#1C1B18]">$30.00</span>.
                 </p>
-                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="inline-block w-full text-center bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition">
-                    Open 98% Calculator &rarr;
-                </a>
             </div>
         </section>
 
-        <!-- Rules Table + Checkout Notes -->
-        <section class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Policy Notes + Cross-Store Context -->
+        <section class="grid lg:grid-cols-12 gap-10 items-start border-b border-[#1C1B18]/15 pb-12">
             <div class="lg:col-span-7 space-y-4">
-                <h2 class="font-serif text-2xl font-bold text-stone-950">How Spend &amp; Reward Rules Behave</h2>
-                <div class="overflow-x-auto bg-white border border-stone-200 rounded-xl">
+                <h2 class="font-serif text-2xl font-medium text-[#143628]">Register Rules in Plain Sight</h2>
+                <div class="overflow-x-auto bg-white border border-[#1C1B18]/15 rounded-xl">
                     <table class="w-full text-left text-xs sm:text-sm border-collapse">
-                        <thead class="bg-stone-100 text-stone-900 font-semibold border-b border-stone-200">
+                        <thead class="border-b border-[#1C1B18]/15 font-mono text-[11px] uppercase tracking-wider text-[#5C584F] bg-[#F2EFE9]">
                             <tr>
-                                <th class="py-3 px-4">Rule</th>
-                                <th class="py-3 px-4">Practical Effect</th>
+                                <th class="py-3 px-4">Mechanic</th>
+                                <th class="py-3 px-4">How It Plays Out</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-stone-200 text-stone-700">
+                        <tbody class="divide-y divide-[#1C1B18]/10 text-[#3E3B35]">
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-stone-950 whitespace-nowrap">98% Spend Buffer</td>
-                                <td class="py-3 px-4">Many spend deals trigger around 98% of target spend, but building a small cushion protects against excluded SKUs or CRT deductions.</td>
+                                <td class="py-3.5 px-4 font-semibold text-[#1C1B18] whitespace-nowrap">98% Rule</td>
+                                <td class="py-3.5 px-4">Many spend deals trigger around 98% of target spend, but adding a small buffer avoids surprises on excluded items.</td>
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-stone-950 whitespace-nowrap">Store vs. Mfg. Coupons</td>
-                                <td class="py-3 px-4">Store CRTs typically reduce qualifying spend; manufacturer coupons and ExtraBucks applied at checkout usually do not reduce spend credit.</td>
+                                <td class="py-3.5 px-4 font-semibold text-[#1C1B18] whitespace-nowrap">Store vs. Mfg. Coupons</td>
+                                <td class="py-3.5 px-4">Store CRTs generally reduce qualifying spend; manufacturer coupons and ExtraBucks applied at checkout typically do not.</td>
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-stone-950 whitespace-nowrap">Rolling Rewards</td>
-                                <td class="py-3 px-4">ExtraBucks can roll into a second offer, provided your per-card weekly deal limit has not already been reached.</td>
+                                <td class="py-3.5 px-4 font-semibold text-[#1C1B18] whitespace-nowrap">Rolling Rewards</td>
+                                <td class="py-3.5 px-4">ExtraBucks can roll into another qualifying offer as long as you haven't hit the weekly card limit for that deal.</td>
                             </tr>
                             <tr>
-                                <td class="py-3 px-4 font-semibold text-stone-950 whitespace-nowrap">Common Exclusions</td>
-                                <td class="py-3 px-4">Gift cards, prescriptions, alcohol, milk, lottery tickets, and postage are routinely excluded from reward earning or redemption.</td>
+                                <td class="py-3.5 px-4 font-semibold text-[#1C1B18] whitespace-nowrap">Exclusions</td>
+                                <td class="py-3.5 px-4">Gift cards, prescriptions, alcohol, milk, lottery tickets, and postage are commonly excluded from reward use or earning.</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <div class="lg:col-span-5 bg-white border border-stone-200 rounded-xl p-6 space-y-4">
-                <h2 class="font-serif text-2xl font-bold text-stone-950">Before You Check Out</h2>
-                <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                    Subtract store coupons first when estimating spend deals, check weekly card limits before rolling rewards, and keep receipts if you might return part of a bundle. For non-CVS drugstore and grocery reward programs, see our <a href="/tactics/" class="text-emerald-800 font-semibold underline">Store Tactics</a> and <a href="/earn/" class="text-emerald-800 font-semibold underline">Cashback Apps</a> guides.
+            <div class="lg:col-span-5 space-y-5">
+                <h2 class="font-serif text-2xl font-medium text-[#143628]">Beyond a Single Chain</h2>
+                <p class="text-sm text-[#3E3B35] leading-relaxed">
+                    Reward math gets trickier when you compare drugstores against grocery and target-style loyalty programs. These notes cover how rolling rewards and bonus gift-card offers compare across chains:
                 </p>
-                <div class="border-t border-stone-200 pt-4 text-xs space-y-2">
-                    <div class="font-mono uppercase tracking-wider text-stone-500">Cross-Store Comparisons</div>
-                    <p><a href="/tactics/how-to-roll-walgreens-register-rewards.html" class="text-emerald-800 hover:underline font-medium">Rolling Walgreens Register Rewards &rarr;</a></p>
-                    <p><a href="/earn/how-to-get-free-target-gift-cards-target-circle.html" class="text-emerald-800 hover:underline font-medium">Target Circle Bonus &amp; Gift Card Rules &rarr;</a></p>
-                </div>
+                <ul class="divide-y divide-[#1C1B18]/10 border-t border-b border-[#1C1B18]/15 text-sm">
+                    <li class="py-3">
+                        <a href="/rewards/cvs-extracare-vs-walgreens-rewards.html" class="flex justify-between items-baseline hover:text-[#143628]">
+                            <span>ExtraCare vs. Walgreens Rewards</span>
+                            <span class="font-mono text-xs text-[#5C584F]">&rarr;</span>
+                        </a>
+                    </li>
+                    <li class="py-3">
+                        <a href="/tactics/how-to-roll-walgreens-register-rewards.html" class="flex justify-between items-baseline hover:text-[#143628]">
+                            <span>Rolling Walgreens Register Rewards</span>
+                            <span class="font-mono text-xs text-[#5C584F]">&rarr;</span>
+                        </a>
+                    </li>
+                    <li class="py-3">
+                        <a href="/earn/how-to-get-free-target-gift-cards-target-circle.html" class="flex justify-between items-baseline hover:text-[#143628]">
+                            <span>Target Circle Bonus &amp; Gift Card Rules</span>
+                            <span class="font-mono text-xs text-[#5C584F]">&rarr;</span>
+                        </a>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <!-- Guides & Calculators Directory -->
-        <section class="space-y-5 border-t border-stone-200 pt-10">
+        <!-- Ruled Guide Index -->
+        <section class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                 <div>
-                    <div class="font-mono text-xs uppercase tracking-wider text-stone-500">Guides &amp; Calculators</div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-950 mt-1">ExtraBucks, Coupons, Returns &amp; Unit Math</h2>
+                    <div class="font-mono text-[11px] uppercase tracking-[0.14em] text-[#5C584F]">All Guides in /rewards</div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-medium text-[#143628] mt-1">ExtraBucks, Coupons, Returns &amp; Clearance</h2>
                 </div>
-                <a href="/tools/grocery-unit-price-calculator.html" class="text-xs font-bold text-emerald-800 hover:underline">Unit Price Calculator &rarr;</a>
+                <a href="/tools/grocery-unit-price-calculator.html" class="font-mono text-xs text-[#143628] hover:underline">Unit Price Calculator &rarr;</a>
             </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-emerald-800">Calculator</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">CVS 98% Rule &amp; Spend-Threshold Calculator</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Model store CRTs, percentage discounts, and manufacturer coupons against a spend target.</p>
+            <div class="divide-y divide-[#1C1B18]/15 border-t border-b border-[#1C1B18]/15">
+                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#143628] mr-3">CALCULATOR</span>
+                        <span class="font-serif text-lg font-medium text-[#143628] group-hover:underline">CVS 98% Rule &amp; Spend-Threshold Calculator</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Open calculator &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Open &rarr;</span>
                 </a>
 
-                <a href="/rewards/cvs-extrabucks-hacks.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Rolling Rewards</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Rolling CVS ExtraBucks Across Transactions</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Chain ExtraBucks from one offer into another while respecting weekly card limits.</p>
+                <a href="/rewards/cvs-extrabucks-hacks.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">ROLLING</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">How to Roll CVS ExtraBucks Across Transactions</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
 
-                <a href="/rewards/do-cvs-coupons-count-toward-extrabucks-spend-deals.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Spend Rules</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Do Coupons Count Toward ExtraBucks Spend Deals?</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">See which discounts reduce qualifying spend and which ones leave your spend total intact.</p>
+                <a href="/rewards/do-cvs-coupons-count-toward-extrabucks-spend-deals.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">SPEND RULES</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">Do CVS Coupons Count Toward ExtraBucks Spend Deals?</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
 
-                <a href="/rewards/cvs-extracare-vs-walgreens-rewards.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Comparison</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">CVS ExtraCare vs. Walgreens Rewards</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Compare earning structure, expiration windows, and register quirks between the two drugstores.</p>
+                <a href="/rewards/can-you-use-cvs-extrabucks-on-gift-cards.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">EXCLUSIONS</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">Can You Use ExtraBucks on Gift Cards?</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
 
-                <a href="/rewards/can-you-use-cvs-extrabucks-on-gift-cards.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Exclusions</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Using ExtraBucks on Gift Cards &amp; Excluded Items</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Where ExtraBucks hit register blocks and how to put rewards toward everyday items instead.</p>
+                <a href="/rewards/cvs-returns-extrabucks-reversed.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">RETURNS</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">What Happens to ExtraBucks When You Return an Item?</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
 
-                <a href="/rewards/cvs-returns-extrabucks-reversed.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Returns</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">What Happens to ExtraBucks When You Return?</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">How returning an item affects earned rewards and ExtraBucks spent on the original receipt.</p>
+                <a href="/rewards/how-to-get-cvs-extrabucks-back-after-refund.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">REFUNDS</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">Getting ExtraBucks Back After a Refund</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
 
-                <a href="/rewards/how-to-get-cvs-extrabucks-back-after-refund.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Refunds</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Getting ExtraBucks Back After a Refund</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">What to check on your refund receipt and how partial returns play out on deal bundles.</p>
+                <a href="/rewards/cvs-extrabucks-expired-what-to-do.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">EXPIRATION</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">Expired ExtraBucks: What to Check First</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
 
-                <a href="/rewards/cvs-extrabucks-expired-what-to-do.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Expiration</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Expired ExtraBucks: App Glitch vs. True Expiry</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Check actual expiration dates versus app display lags before contacting support.</p>
+                <a href="/rewards/cvs-digital-coupon-not-working.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">TROUBLESHOOTING</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">Digital Coupon Not Working at Checkout</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
 
-                <a href="/rewards/cvs-digital-coupon-not-working.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Troubleshooting</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Digital Coupon Not Working at Checkout</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Common reasons a clipped coupon fails to attach on size, brand variant, or limit rules.</p>
+                <a href="/rewards/cvs-clearance-markdown-schedule.html" class="group py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hover:bg-white/60 px-2 -mx-2 rounded-lg transition">
+                    <div>
+                        <span class="font-mono text-[11px] text-[#5C584F] mr-3">CLEARANCE</span>
+                        <span class="font-serif text-lg font-medium text-[#1C1B18] group-hover:underline">Clearance Markdown Cycles &amp; Price Checks</span>
                     </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
-                </a>
-
-                <a href="/rewards/cvs-clearance-markdown-schedule.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Clearance</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Clearance Markdown Cycles &amp; Price Checks</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Track seasonal markdown drops and confirm real shelf or scanner pricing before buying.</p>
-                    </div>
-                    <span class="text-xs font-bold text-emerald-800">Read guide &rarr;</span>
-                </a>
-
-                <a href="/tools/grocery-unit-price-calculator.html" class="group bg-white border border-stone-200 hover:border-emerald-800 rounded-xl p-5 transition flex flex-col justify-between space-y-3">
-                    <div class="space-y-1.5">
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-stone-500">Unit Price Tool</div>
-                        <h3 class="font-serif text-lg font-bold text-stone-950 group-hover:text-emerald-800 transition">Grocery &amp; Household Unit Price Calculator</h3>
-                        <p class="text-xs text-stone-600 leading-relaxed">Check whether a store reward deal still beats standard bulk pricing per ounce or count.</p>
-                    </div>
-                    <span class="text-xs font-bold text-emerald-800">Open calculator &rarr;</span>
+                    <span class="font-mono text-xs text-[#5C584F] shrink-0">Read &rarr;</span>
                 </a>
             </div>
         </section>
 
     </main>
 
-    <footer class="bg-white border-t border-stone-200 mt-12 py-8">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-3">
-            <p class="text-xs text-stone-500 max-w-3xl mx-auto leading-relaxed">
-                <strong>Editorial &amp; Affiliate Disclosure:</strong> SavingsTactic.com is an independent consumer shopping reference. Store coupon rules, spend thresholds, and item exclusions can vary by store and register software.
+    <footer class="border-t border-[#1C1B18]/15 bg-[#F2EFE9] py-9 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-8 space-y-4 text-xs text-[#5C584F]">
+            <p class="max-w-3xl leading-relaxed">
+                SavingsTactic.com is an independent consumer shopping reference. Some partner, referral, and Amazon Associates links earn a commission at no extra cost to you. See our <a href="/affiliate-disclosure.html" class="underline text-[#1C1B18] hover:text-[#143628]">Affiliate Disclosure</a> and <a href="/editorial-guidelines.html" class="underline text-[#1C1B18] hover:text-[#143628]">Editorial Guidelines</a>.
             </p>
-            <div class="flex flex-wrap justify-center gap-5 text-xs text-stone-500 font-semibold">
-                <a href="/" class="hover:text-emerald-800">Home</a>
-                <span>&bull;</span>
-                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="hover:text-emerald-800">98% Rule Calculator</a>
-                <span>&bull;</span>
-                <a href="/tactics/" class="hover:text-emerald-800">Store Tactics</a>
-                <span>&bull;</span>
-                <a href="/earn/" class="hover:text-emerald-800">Cashback Apps</a>
-                <span>&bull;</span>
-                <a href="/about.html" class="hover:text-stone-900">About</a>
-                <span>&bull;</span>
-                <a href="/privacy.html" class="hover:text-stone-900">Privacy</a>
-                <span>&bull;</span>
-                <a href="/terms.html" class="hover:text-stone-900">Terms</a>
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-[#3E3B35]">
+                <a href="/" class="hover:text-[#143628]">Home</a>
+                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="hover:text-[#143628]">98% Calculator</a>
+                <a href="/tactics/" class="hover:text-[#143628]">Store Tactics</a>
+                <a href="/earn/" class="hover:text-[#143628]">Cashback</a>
+                <a href="/about.html" class="hover:text-[#143628]">About</a>
+                <a href="/privacy.html" class="hover:text-[#143628]">Privacy</a>
+                <a href="/terms.html" class="hover:text-[#143628]">Terms</a>
             </div>
-            <p class="text-xs text-stone-400 font-mono">&copy; 2026 SavingsTactic.com</p>
+            <p class="font-mono text-[11px] text-[#78746A]">&copy; 2026 SavingsTactic.com</p>
         </div>
     </footer>
+
+    <script>
+        const goalInput = document.getElementById('quick-goal');
+        const crtInput = document.getElementById('quick-crt');
+        const out98 = document.getElementById('quick-98-out');
+        const outFull = document.getElementById('quick-full-out');
+
+        function updateQuick98() {
+            const goal = Math.max(0, parseFloat(goalInput.value) || 0);
+            const crt = Math.max(0, parseFloat(crtInput.value) || 0);
+            const adjustedGoal = Math.max(0, goal - crt);
+            out98.textContent = '$' + (adjustedGoal * 0.98).toFixed(2);
+            outFull.textContent = '$' + adjustedGoal.toFixed(2);
+        }
+
+        if (goalInput && crtInput && out98 && outFull) {
+            goalInput.addEventListener('input', updateQuick98);
+            crtInput.addEventListener('input', updateQuick98);
+            updateQuick98();
+        }
+    </script>
 </body>
 </html>

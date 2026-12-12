@@ -23,8 +23,22 @@
   "dateModified": "2026-11-28"
 }
 </script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      }
+    }
+  }
+};
+</script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-[#FAF9F6] text-stone-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
     <!-- Unified Header Navigation -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-2xs">
@@ -35,8 +49,8 @@
             </a>
             <nav aria-label="Archive Navigation" class="flex items-center gap-4 sm:gap-5 text-xs font-bold text-slate-600">
                 <a href="/tools/grocery-unit-price-calculator.html" class="hover:text-blue-600 transition hidden sm:inline">Unit Calculator</a>
-                <a href="/earn/" class="hover:text-emerald-700 transition hidden sm:inline">Earn Hub</a>
-                <a href="/rewards/" class="text-rose-600 hover:underline">CVS Hub</a>
+                <a href="/earn/" class="hover:text-emerald-800 transition hidden sm:inline">Earn Hub</a>
+                <a href="/rewards/" class="text-rose-600 hover:underline">Store Rewards</a>
                 <a href="/" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">&larr; Home</a>
             </nav>
         </div>
@@ -111,7 +125,7 @@
                         <h3 class="text-base font-bold text-slate-900">How to Stack Receipt-Scanning Apps Without Violating Terms (2026)</h3>
                         <p class="text-xs text-slate-600">Safe receipt-app stacking rules, monthly payout estimator, and deduplication guardrails.</p>
                     </div>
-                    <span class="text-xs font-bold text-emerald-700 pt-1">Read Stacking Guide &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-800 pt-1">Read Stacking Guide &rarr;</span>
                 </a>
             </div>
         </section>
@@ -137,7 +151,7 @@
                         <h3 class="text-base font-extrabold text-slate-900">How to Get GTA 6 Cheaper at Launch (2026): Gift Card Stacking &amp; Cashback Hacks</h3>
                         <p class="text-xs text-slate-600">Net-cost calculator and 4-step blueprint to save 10%&ndash;18% on the $79.99 Standard or $99.99 Ultimate Edition.</p>
                     </div>
-                    <span class="text-xs font-bold text-emerald-700 pt-1">View Stacking Blueprint &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-800 pt-1">View Stacking Blueprint &rarr;</span>
                 </a>
             </div>
         </section>
@@ -154,7 +168,7 @@
                         <h3 class="text-base font-bold text-slate-900">Grocery Unit Price Calculator</h3>
                         <p class="text-xs text-slate-600">Compare true unit costs across fluid ounces, pounds, paper towel sheets, and detergent loads.</p>
                     </div>
-                    <span class="text-xs font-bold text-emerald-700 pt-1">Open Calculator &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-800 pt-1">Open Calculator &rarr;</span>
                 </a>
                 <a href="/tools/grocery-rebate-and-savings-ledger.html" class="archive-item bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-2xs transition flex flex-col justify-between space-y-2">
                     <div class="space-y-1.5">
@@ -162,7 +176,7 @@
                         <h3 class="text-base font-bold text-slate-900">Out-of-Pocket Savings Ledger</h3>
                         <p class="text-xs text-slate-600">Separate instant register discounts from pending Ibotta, Fetch, and Walmart Cash rebates.</p>
                     </div>
-                    <span class="text-xs font-bold text-emerald-700 pt-1">Open Ledger &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-800 pt-1">Open Ledger &rarr;</span>
                 </a>
                 <a href="/tactics/pickup-vs-in-store-digital-coupon-rules.html" class="archive-item bg-white p-5 rounded-2xl border border-slate-200 hover:border-blue-500 shadow-2xs transition flex flex-col justify-between space-y-2">
                     <div class="space-y-1.5">
@@ -253,7 +267,7 @@
                         <h3 class="text-base font-bold text-slate-900">Stretch Your Grocery Budget Using Discounted Gift Cards &amp; Rebates</h3>
                         <p class="text-xs text-slate-600">Combine warehouse gift card discounts, Ibotta rebates, and supermarket loyalty coupons.</p>
                     </div>
-                    <span class="text-xs font-bold text-emerald-700 pt-1">Learn Stacking Math &rarr;</span>
+                    <span class="text-xs font-bold text-emerald-800 pt-1">Learn Stacking Math &rarr;</span>
                 </a>
                 <a href="/earn/walmart-cash-vs-ibotta-stacking-rules.html" class="archive-item bg-white p-5 rounded-2xl border border-slate-200 hover:border-purple-400 shadow-2xs transition flex flex-col justify-between space-y-2">
                     <div class="space-y-1.5">
@@ -308,7 +322,7 @@
                 <span>&bull;</span>
                 <a href="/earn/" class="hover:text-blue-600">Earn Hub</a>
                 <span>&bull;</span>
-                <a href="/rewards/" class="hover:text-blue-600">CVS Hub</a>
+                <a href="/rewards/" class="hover:text-blue-600">Store Rewards</a>
                 <span>&bull;</span>
                 <a href="/privacy.html" class="hover:text-blue-600">Privacy Policy</a>
                 <span>&bull;</span>

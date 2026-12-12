@@ -8,6 +8,20 @@
     <link rel="canonical" href="https://www.savingstactic.com/tools/">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif: ['Newsreader', 'Georgia', 'serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'monospace'],
+      }
+    }
+  }
+};
+</script>
 </head>
 <body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
     <header class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm">
@@ -19,7 +33,7 @@
             <nav class="flex flex-wrap items-center gap-4 text-xs font-bold text-gray-600">
                 <a href="/tools/" class="hover:text-emerald-600 transition">Calculators &amp; Tools</a>
                 <a href="/tactics/" class="hover:text-blue-600 transition">Money-Saving Tactics</a>
-                <a href="/rewards/" class="hover:text-rose-600 transition">CVS Hub</a>
+                <a href="/rewards/" class="hover:text-rose-600 transition">Store Rewards</a>
                 <a href="/earn/" class="hover:text-purple-600 transition">Cashback &amp; Rewards</a>
                 <a href="/blog/" class="bg-gray-900 text-white px-3 py-1.5 rounded-lg hover:bg-gray-800 transition">All Guides</a>
             </nav>

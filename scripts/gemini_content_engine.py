@@ -5,6 +5,7 @@ import os
 import re
 import time
 import urllib.request
+from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from google import genai
@@ -319,6 +320,11 @@ def append_to_sitemap(rel_path: str, lastmod: str) -> None:
 
     ET.indent(tree, space="  ")
     tree.write(SITEMAP_FILE, encoding="utf-8", xml_declaration=True)
+
+
+def _is_valid_http_url(url: str) -> bool:
+    parsed = urlparse(url.strip())
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
 
 
 def call_groq(prompt: str, system_instruction: str | None = None, temperature: float = 0.5) -> str | None:

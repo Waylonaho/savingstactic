@@ -76,7 +76,7 @@
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-9">
+  <main class="max-w-3xl mx-auto px-4 sm:px-6 py-10 space-y-10">
     <nav aria-label="Breadcrumb" class="text-xs font-mono text-[#1C1B18]/65 flex items-center gap-2">
       <a href="/" class="hover:underline">Home</a>
       <span>/</span>
@@ -86,7 +86,7 @@
     </nav>
 
     <header class="space-y-4 border-b border-[#1C1B18]/15 pb-6">
-      <p class="font-mono text-xs uppercase tracking-wider text-[#143628]">Outage Power &bull; Dec 2026</p>
+      <p class="text-xs font-medium text-[#143628]">Outage Power &bull; Dec 2026</p>
       <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight text-[#143628]">
         Will a Budget Solar Generator Keep Your Fridge Cold?
       </h1>
@@ -103,42 +103,34 @@
     <section class="space-y-4">
       <h2 class="font-serif text-2xl font-bold text-[#143628]">Run Your Actual Outage Hours</h2>
       <p class="text-sm sm:text-base leading-relaxed text-[#1C1B18]/85">
-        Set the hours each load runs per day. The numbers below divide AC watt-hours by <span class="font-mono">0.85</span> for roughly 15% inverter loss and estimate panel wattage using about 4.2 peak sun hours a day.
+        Change the daily hours below to see what your setup actually needs. AC output divides raw watt-hours by <span class="font-mono">0.85</span> for roughly 15% inverter loss and assumes about 4.2 peak sun hours a day.
       </p>
 
-      <div class="bg-white border border-[#1C1B18]/15 rounded-lg p-4 sm:p-6 space-y-5">
+      <div class="border-y border-[#1C1B18]/15 py-5 space-y-5">
         <div class="w-full overflow-x-auto">
-          <table class="min-w-[560px] w-full text-left border-collapse text-sm">
+          <table class="min-w-[540px] w-full text-left border-collapse text-sm">
             <thead>
-              <tr class="border-b border-[#1C1B18]/20 font-mono text-xs uppercase text-[#1C1B18]/65">
-                <th class="py-2.5 pr-4 whitespace-nowrap">Item</th>
-                <th class="py-2.5 px-3 whitespace-nowrap">Run / Surge</th>
-                <th class="py-2.5 px-3 whitespace-nowrap">Hours / Day</th>
-                <th class="py-2.5 pl-3 text-right whitespace-nowrap">Daily Wh</th>
+              <tr class="border-b border-[#1C1B18]/20 text-xs font-semibold text-[#1C1B18]/70">
+                <th class="py-2 pr-4 whitespace-nowrap">Load</th>
+                <th class="py-2 px-3 whitespace-nowrap">Run / Surge</th>
+                <th class="py-2 px-3 whitespace-nowrap">Hours / Day</th>
+                <th class="py-2 pl-3 text-right whitespace-nowrap">Daily Wh</th>
               </tr>
             </thead>
             <tbody id="calc-rows" class="divide-y divide-[#1C1B18]/10"></tbody>
           </table>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-[#1C1B18]/15">
-          <div class="p-3.5 rounded bg-[#F7F5F0] border border-[#1C1B18]/10">
-            <div class="font-mono text-xs uppercase text-[#1C1B18]/65">Adjusted Daily Draw</div>
-            <div id="out-wh" class="font-mono text-xl font-semibold text-[#143628] mt-1">0 Wh</div>
-          </div>
-          <div class="p-3.5 rounded bg-[#F7F5F0] border border-[#1C1B18]/10">
-            <div class="font-mono text-xs uppercase text-[#1C1B18]/65">Inverter / Solar</div>
-            <div id="out-solar" class="font-mono text-xl font-semibold text-[#143628] mt-1">0W / 0W</div>
-          </div>
-          <div class="p-4 rounded bg-[#143628] text-[#F7F5F0]">
-            <div class="font-mono text-xs uppercase text-[#F7F5F0]/80">Battery Class</div>
-            <div id="out-tier" class="font-serif text-lg font-bold text-white mt-1">1,024Wh Class</div>
-          </div>
+        <div class="pt-3 border-t border-[#1C1B18]/15 space-y-2 text-sm">
+          <p class="leading-relaxed text-[#1C1B18]">
+            Estimated draw after inverter loss: <strong id="out-wh" class="font-mono text-[#143628]">0 Wh</strong> &bull;
+            Suggested battery size: <strong id="out-tier" class="text-[#143628]">1,024Wh class</strong> &bull;
+            Min inverter / solar target: <strong id="out-solar" class="font-mono text-[#143628]">0W / 0W</strong>
+          </p>
+          <p class="text-xs sm:text-sm text-[#1C1B18]/80">
+            Browse <a href="https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener" class="text-[#143628] font-semibold underline underline-offset-4">portable solar power stations on Amazon</a> or run unit-cost math in our <a href="/tools/grocery-unit-price-calculator.html" class="text-[#143628] font-semibold underline underline-offset-4">Unit Price Calculator</a>.
+          </p>
         </div>
-
-        <p class="text-xs sm:text-sm text-[#1C1B18]/80 pt-1">
-          Browse <a href="https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener" class="text-[#143628] font-semibold underline underline-offset-4">portable solar power stations on Amazon</a> or run unit-cost math in our <a href="/tools/grocery-unit-price-calculator.html" class="text-[#143628] font-semibold underline underline-offset-4">Unit Price Calculator</a>.
-        </p>
       </div>
     </section>
 
@@ -148,51 +140,51 @@
         Stick with LiFePO4 cells if you want 3,000+ cycles instead of buying a replacement pack in two years. Check surge ratings alongside capacity so a compressor kick does not trip the inverter.
       </p>
 
-      <div class="w-full overflow-x-auto bg-white border border-[#1C1B18]/15 rounded-lg">
+      <div class="w-full overflow-x-auto border-y border-[#1C1B18]/15 py-2">
         <table class="min-w-[660px] w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="border-b border-[#1C1B18]/20 bg-[#F2EFE9] font-mono text-xs uppercase text-[#1C1B18]/75">
-              <th class="py-3 px-4 whitespace-nowrap">Model</th>
-              <th class="py-3 px-4 whitespace-nowrap">Capacity</th>
-              <th class="py-3 px-4 whitespace-nowrap">AC / Surge</th>
-              <th class="py-3 px-4 whitespace-nowrap">Max Solar</th>
-              <th class="py-3 px-4">Best For</th>
+            <tr class="border-b border-[#1C1B18]/20 text-xs font-semibold text-[#1C1B18]/70">
+              <th class="py-2.5 pr-4 whitespace-nowrap">Model</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Capacity</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">AC / Surge</th>
+              <th class="py-2.5 px-3 whitespace-nowrap">Max Solar</th>
+              <th class="py-2.5 pl-3">Best For</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#1C1B18]/10">
             <tr>
-              <td class="py-3 px-4 font-semibold whitespace-nowrap">
+              <td class="py-3 pr-4 font-semibold whitespace-nowrap">
                 <a href="https://www.amazon.com/s?k=EcoFlow+DELTA+2+1024Wh&tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener" class="text-[#143628] underline underline-offset-4 hover:text-[#1e4d39]">EcoFlow DELTA 2</a>
               </td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">1,024Wh</td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">1,800W / 2,700W</td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">500W</td>
-              <td class="py-3 px-4 text-[#1C1B18]/85">Fridge part-time, CPAP, and fast wall charging</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">1,024Wh</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">1,800W / 2,700W</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">500W</td>
+              <td class="py-3 pl-3 text-[#1C1B18]/85">Fridge part-time, CPAP, and fast wall charging</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold whitespace-nowrap">
+              <td class="py-3 pr-4 font-semibold whitespace-nowrap">
                 <a href="https://www.amazon.com/s?k=BLUETTI+AC200L+power+station&tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener" class="text-[#143628] underline underline-offset-4 hover:text-[#1e4d39]">BLUETTI AC200L</a>
               </td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">2,048Wh</td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">2,400W / 3,600W</td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">1,200W</td>
-              <td class="py-3 px-4 text-[#1C1B18]/85">Multi-day outages and higher solar input</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">2,048Wh</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">2,400W / 3,600W</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">1,200W</td>
+              <td class="py-3 pl-3 text-[#1C1B18]/85">Multi-day outages and higher solar input</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold whitespace-nowrap">
+              <td class="py-3 pr-4 font-semibold whitespace-nowrap">
                 <a href="https://www.amazon.com/s?k=Jackery+Explorer+2000+Plus&tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener" class="text-[#143628] underline underline-offset-4 hover:text-[#1e4d39]">Jackery Explorer 2000 Plus</a>
               </td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">2,048Wh</td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">3,000W / 6,000W</td>
-              <td class="py-3 px-4 font-mono whitespace-nowrap">1,400W</td>
-              <td class="py-3 px-4 text-[#1C1B18]/85">Heavier startup surges and add-on batteries</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">2,048Wh</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">3,000W / 6,000W</td>
+              <td class="py-3 px-3 font-mono whitespace-nowrap">1,400W</td>
+              <td class="py-3 pl-3 text-[#1C1B18]/85">Heavier startup surges and add-on batteries</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="space-y-4 border-t border-[#1C1B18]/15 pt-7">
+    <section class="space-y-4">
       <p class="text-sm sm:text-base leading-relaxed text-[#1C1B18]/85">
         A standard fridge draws around 140W when the compressor is running. Even if it cycles on for 8 hours out of 24, that is 1,120Wh just for the fridge. Add 18W for a modem and router over 16 hours (288Wh) plus 25W for phones and lights over 4 hours (100Wh), and you are looking at 1,508Wh raw—about 1,774Wh per day once inverter loss is factored in.
       </p>
@@ -200,12 +192,12 @@
         Do not try to heat a room with a 1,500W space heater off a portable station. At roughly 1,765W drawn from the pack after conversion loss, a 1,024Wh battery empties in less than an hour. If winter heat matters when the power drops, use an indoor-safe catalytic propane heater with oxygen-depletion shutoff and a battery-powered CO detector instead of burning battery capacity on electric heat. Check <a href="https://www.rakuten.com/r/WAYLON40" target="_blank" rel="nofollow sponsored noopener" class="text-[#143628] font-semibold underline underline-offset-4">Rakuten</a> before ordering online too, and check return shipping fees since heavy units cost plenty to send back.
       </p>
 
-      <div class="bg-[#143628] text-[#F7F5F0] rounded-lg p-5 sm:p-6 space-y-3 mt-6">
-        <h2 class="font-serif text-xl font-bold text-white">Weekly Savings Notes</h2>
-        <p class="text-sm text-[#F7F5F0]/85">Short notes on unit math, store rewards, and when to hold off on a purchase.</p>
+      <div class="pt-6 border-t border-[#1C1B18]/15 space-y-3">
+        <h2 class="font-serif text-xl font-bold text-[#143628]">Weekly Savings Notes</h2>
+        <p class="text-sm text-[#1C1B18]/80">Short notes on unit math, store rewards, and when to hold off on a purchase.</p>
         <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="flex flex-col sm:flex-row gap-3 pt-1">
-          <input type="email" name="EMAIL" required placeholder="you@example.com" class="flex-1 px-3.5 py-2.5 rounded bg-white text-[#1C1B18] placeholder-[#1C1B18]/60 text-sm" />
-          <button type="submit" class="px-5 py-2.5 rounded bg-[#F7F5F0] text-[#143628] font-semibold text-sm hover:bg-white transition">
+          <input type="email" name="EMAIL" required placeholder="you@example.com" class="flex-1 px-3.5 py-2.5 rounded border border-[#1C1B18]/25 bg-white text-[#1C1B18] placeholder-[#1C1B18]/55 text-sm" />
+          <button type="submit" class="px-5 py-2.5 rounded bg-[#143628] text-[#F7F5F0] font-semibold text-sm hover:bg-[#1e4d39] transition">
             Subscribe
           </button>
         </form>
@@ -249,7 +241,7 @@
         <td class="py-2.5 px-3 font-mono text-xs text-[#1C1B18]/75 whitespace-nowrap">${item.watts}W / ${item.surge}W</td>
         <td class="py-2.5 px-3 whitespace-nowrap">
           <input type="number" min="0" max="24" step="0.5" value="${item.hours}" data-id="${item.id}"
-            class="hours-input w-20 px-2 py-1 rounded border border-[#1C1B18]/25 bg-[#F7F5F0] font-mono text-sm" />
+            class="hours-input w-20 px-2 py-1 rounded border border-[#1C1B18]/25 bg-white text-[#1C1B18] font-mono text-sm" />
         </td>
         <td id="wh-${item.id}" class="py-2.5 pl-3 text-right font-mono text-sm whitespace-nowrap">0 Wh</td>
       `;
@@ -274,9 +266,9 @@
       const solarW = adjWh > 0 ? Math.ceil((adjWh / 4.2) / 100) * 100 : 0;
       const inverterW = Math.ceil((maxSurge + 200) / 100) * 100;
 
-      let tier = "512Wh Class";
-      if (adjWh > 1500) tier = "2,048Wh+ Class";
-      else if (adjWh > 650) tier = "1,024Wh Class";
+      let tier = "512Wh class";
+      if (adjWh > 1500) tier = "2,048Wh+ class";
+      else if (adjWh > 650) tier = "1,024Wh class";
 
       document.getElementById("out-wh").textContent = `${adjWh.toLocaleString()} Wh`;
       document.getElementById("out-solar").textContent = `${inverterW}W / ${solarW}W`;

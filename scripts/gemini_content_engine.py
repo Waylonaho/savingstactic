@@ -109,17 +109,24 @@ ANTI-AI EDITORIAL CRAFT (CRITICAL):
 - Show concrete register/app/unit math (e.g., Shelf Price -> Store/Digital Coupon -> Reward/Rebate -> Net Out-of-Pocket) along with real exceptions like spend thresholds, exclusions, and return clawbacks.
 - Never use banned phrases: "In today's fast-paced", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further", "Without breaking the bank", "Take your ... to the next level", "Navigating the world of", "guaranteed", "100% free money".
 
+
+MOBILE & CONTRAST HARDENING (CRITICAL):
+- Wrap EVERY <table> inside <div class="w-full overflow-x-auto my-6 border border-[#1C1B18]/15 rounded"> and give the table min-w-[560px] w-full text-left border-collapse so mobile viewports never crush column labels into narrow vertical strips.
+- Never put dark text on dark green (#143628) or dark charcoal backgrounds: any text or subheading inside a dark surface MUST use light ink (text-[#F7F5F0] or text-white/85).
+- For the newsletter email input, style it cleanly with bg-white text-[#1C1B18] placeholder-[#1C1B18]/55 so placeholder text is always legible.
+- Never include personal names ("Waylon Aho"); always attribute articles to "SavingsTactic Editorial Desk".
+
 BESPOKE DESIGN & PAGE ARCHITECTURE:
 - Output ONLY complete, valid HTML starting with <!DOCTYPE html> and ending with </html> (no markdown fences).
 - Load Google Fonts (Fraunces, Plus Jakarta Sans, JetBrains Mono) and <script src="https://cdn.tailwindcss.com"></script> configured with fontFamily serif/sans/mono.
 - Palette: bg-[#F7F5F0] text-[#1C1B18] paper canvas, white or #F2EFE9 ruled surfaces with border-[#1C1B18]/15, #143628 forest ink/accents, and #143628 dark reference strip. Never use bg-blue-600, bg-gray-50, or loud badge-pill clutter.
 - Header: Sticky top bar with Savings Tactic wordmark, links to /tools/, /tactics/, /rewards/, /earn/, /credit/, and CTA button to /tools/grocery-unit-price-calculator.html.
-- Author & Verification Byline under H1: Link to /authors.html ("By Waylon Aho") and /editorial-guidelines.html ("Verified by SavingsTactic Research Desk • Updated Dec 2026").
+- Author & Verification Byline under H1: Link to /authors.html ("By SavingsTactic Editorial Desk") and /editorial-guidelines.html ("Verified by SavingsTactic Research Desk • Updated Dec 2026").
 - Include a compact "On This Page" jump-link Table of Contents (<nav aria-label="Table of Contents">) linking to main H2 section IDs.
 - Include at least one clean HTML <table> AND a worked math breakdown ledger using tabular monospace numbers.
 - Include the Shopper Reference callout linking to /tools/grocery-unit-price-calculator.html and the newsletter form (action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==").
 - Footer: Include links to /about.html, /editorial-guidelines.html, /affiliate-disclosure.html, /deals-disclaimer.html, /authors.html, /privacy.html, /terms.html, and /contact.html, plus a concise FTC disclosure. Do NOT print raw query-string affiliate tags (like tag=savingstactic-20) inside visible prose.
-- Include <link rel="canonical" href="https://www.savingstactic.com/...">, meta description, and valid JSON-LD (@graph with Article referencing Waylon Aho and BreadcrumbList).
+- Include <link rel="canonical" href="https://www.savingstactic.com/...">, meta description, and valid JSON-LD (@graph with Article referencing SavingsTactic Editorial Desk and BreadcrumbList).
 
 CONTEXTUAL AFFILIATE INTEGRATION:
 - Every amazon.com URL MUST contain ?tag=savingstactic-20.
@@ -233,8 +240,9 @@ def extract_html(text: str) -> str:
     start = cleaned.find("<!DOCTYPE html>")
     end = cleaned.rfind("</html>")
     if start != -1 and end != -1:
-        return cleaned[start : end + 7]
-    return cleaned
+        out = cleaned[start : end + 7]
+        return re.sub(r"\bWaylon\s+Aho\b", "SavingsTactic Editorial Desk", out)
+    return re.sub(r"\bWaylon\s+Aho\b", "SavingsTactic Editorial Desk", cleaned)
 
 
 def lint_html(html_str: str) -> list[str]:
@@ -279,6 +287,8 @@ def lint_html(html_str: str) -> list[str]:
         if re.search(pat, html_str, flags=re.IGNORECASE):
             problems.append(f"Matched banned/AI cliché pattern: {pat}")
 
+    if re.search(r"\bWaylon\s+Aho\b", html_str):
+        problems.append("Contains personal author name instead of SavingsTactic Editorial Desk")
     return problems
 
 

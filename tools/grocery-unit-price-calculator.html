@@ -1,115 +1,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grocery Unit Price Calculator &amp; Free Price-Book Tracker (2026)</title>
-    <meta name="description" content="Free grocery unit price calculator with built-in browser Price-Book tracker. Compare price per ounce, pound, load, or 100 paper sheets after instant coupons—and share results via link.">
-    <link rel="canonical" href="https://www.savingstactic.com/tools/grocery-unit-price-calculator.html">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563eb">
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Savings Tactic">
-    <meta property="og:title" content="Grocery Unit Price Calculator &amp; Free Price-Book Tracker">
-    <meta property="og:description" content="Compare package sizes across oz, lb, fl oz, loads, and paper sheets after coupons, save target prices in your browser Price-Book, and share comparisons by URL.">
-    <meta property="og:url" content="https://www.savingstactic.com/tools/grocery-unit-price-calculator.html">
-    <meta name="twitter:card" content="summary">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-  html { scroll-behavior: smooth; }
-  body { font-family: Arial, Helvetica, sans-serif; }
-  .font-sans { font-family: Arial, Helvetica, sans-serif; }
-  .font-heading, h1, h2, h3, h4, h5, h6 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
-  .font-mono, .tabular-nums { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
-</style>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebApplication",
-      "@id": "https://www.savingstactic.com/tools/grocery-unit-price-calculator.html#app",
-      "url": "https://www.savingstactic.com/tools/grocery-unit-price-calculator.html",
-      "name": "Grocery Unit Price Calculator & Personal Price-Book Tracker",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "All",
-      "browserRequirements": "Requires JavaScript",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deal Math Tool: Grocery Unit Price &amp; Price-Book | SavingsTactic</title>
+  <meta name="description" content="Compare two grocery package sizes by true unit cost after coupons and rebates, and save your target stock-up prices." />
+  <link rel="canonical" href="https://www.savingstactic.com/tools/grocery-unit-price-calculator.html" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+            sans: ["Arial", "Helvetica", "sans-serif"],
+            mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "monospace"],
+          },
+        },
       },
-      "description": "Compare grocery unit prices across ounces, pounds, grams, fluid ounces, quarts, gallons, milliliters, detergent loads, and per 100 paper sheets while saving target stock-up prices locally in your browser.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "SavingsTactic Editorial Desk",
-        "url": "https://www.savingstactic.com/"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.savingstactic.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Guides & Calculators",
-          "item": "https://www.savingstactic.com/blog/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Grocery Unit Price Calculator & Price-Book",
-          "item": "https://www.savingstactic.com/tools/grocery-unit-price-calculator.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://www.savingstactic.com/tools/grocery-unit-price-calculator.html#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I calculate paper towel or toilet paper cost per 100 sheets?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Divide the net checkout price by the total number of sheets in the multi-pack, then multiply by 100. For example, a 12-roll pack with 1,020 total sheets at $13.99 costs $1.372 per 100 sheets."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I compare laundry detergent cost per load accurately?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use the Count / Loads tab and enter the number of standard loads printed on the bottle or pod tub rather than fluid ounces, since concentrated detergents require less liquid per wash."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the browser Price-Book save my target grocery prices?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Your saved items are stored locally in your web browser storage (localStorage) with no account or login required, and you can export or back up your list as a JSON file anytime."
-          }
-        }
-      ]
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: Arial, Helvetica, sans-serif; }
+    .font-heading, h1, h2, h3, h4, h5, h6 {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     }
-  ]
-}
-</script>
+    .font-mono, .tabular-nums {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col justify-between">
-
-    <!-- Unified Header -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-    <a href="/" class="flex items-center gap-2.5 font-extrabold text-slate-900 tracking-tight text-lg">
+<body class="bg-white text-[#111827] font-sans antialiased min-h-screen flex flex-col justify-between">
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 text-[#0F3D68] font-heading font-bold text-xl tracking-tight shrink-0">
         <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
           <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -117,791 +42,684 @@
         </svg>
         <span>SavingsTactic</span>
       </a>
-    <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-700">
-      <a href="/tools/" class="hover:text-emerald-700 transition">Tools</a>
-      <a href="/tactics/" class="hover:text-emerald-700 transition">Tactics</a>
-      <a href="/rewards/" class="hover:text-emerald-700 transition">CVS</a>
-      <a href="/earn/" class="hover:text-emerald-700 transition">Earn</a>
-      <a href="/blog/" class="hover:text-emerald-700 transition">Guides</a>
-    </nav>
-    <a href="/tools/grocery-unit-price-calculator.html" class="inline-flex items-center px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">Deal Math Tool</a>
-  </div>
-</header>
-
-    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full space-y-10">
-
-        <!-- Breadcrumb -->
-        <nav aria-label="Breadcrumb" class="text-xs font-medium text-slate-500 flex items-center gap-2">
-            <a href="/" class="hover:text-blue-600">
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
-          <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="23" cy="11" r="2" fill="#F59E0B" />
-        </svg>
-        Home</a>
-            <span>/</span>
-            <a href="/blog/" class="hover:text-blue-600">Guides &amp; Calculators</a>
-            <span>/</span>
-            <span class="text-slate-900 font-semibold">Unit Price Calculator &amp; Price-Book</span>
-        </nav>
-
-        <!-- Page Header -->
-        <div class="space-y-2.5">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider text-[11px]">Offline-Ready Web App</span>
-                <span class="text-slate-500">&bull; Zero login required &bull; Saves locally in your browser</span>
-            </div>
-            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Grocery Unit Price Calculator &amp; Personal Price-Book
-            </h1>
-            <p class="text-slate-600 text-sm leading-relaxed max-w-3xl">
-                Compare two package sizes across weight, liquid volume, detergent loads, or 100 paper sheets. Separate <strong>immediate checkout cost</strong> from <strong>pending app rebates</strong>, share your math via link, and save winning prices to your personal Price-Book.
-            </p>
-        </div>
-
-        <!-- Interactive Calculator Card -->
-        <section aria-label="Unit Price Comparison Calculator" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm space-y-6">
-            
-            <!-- Category Tabs & High-Intent Presets -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-5">
-                <div role="tablist" aria-label="Measurement Category" class="inline-flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
-                    <button type="button" id="type-weight" onclick="setUnitType('weight')" class="px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm transition">Weight (oz, lb, g)</button>
-                    <button type="button" id="type-volume" onclick="setUnitType('volume')" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Volume (fl oz, qt, gal)</button>
-                    <button type="button" id="type-count" onclick="setUnitType('count')" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Loads / Count (ct)</button>
-                    <button type="button" id="type-paper" onclick="setUnitType('paper')" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Paper (Per 100 Sheets)</button>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-2 text-xs">
-                    <span class="text-slate-400 font-semibold">Presets:</span>
-                    <button type="button" onclick="loadSample('pasta')" class="text-emerald-700 hover:underline font-bold">Pasta (oz vs lb)</button>
-                    
-                    <button type="button" onclick="loadSample('oliveoil')" class="text-emerald-700 hover:underline font-bold">Olive Oil</button>
-                    
-                    <button type="button" onclick="loadSample('detergent')" class="text-emerald-700 hover:underline font-bold">Detergent Loads</button>
-                    
-                    <button type="button" onclick="loadSample('paper')" class="text-emerald-700 hover:underline font-bold">Paper Towels</button>
-                    
-                    <button type="button" onclick="resetCalculator()" class="text-slate-500 hover:text-rose-600 font-semibold">Clear</button>
-                </div>
-            </div>
-
-            <!-- Optional Item Label for Price-Book & Sharing -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex-grow">
-                    <label for="item-label" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Item / Product Name (Optional — for Price-Book &amp; Sharing)</label>
-                    <input type="text" id="item-label" placeholder="e.g., Extra Virgin Olive Oil, Bounty Paper Towels, Tide Pods..." oninput="syncShareState()" class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500 outline-none">
-                </div>
-                <div class="flex items-center gap-2 self-end">
-                    <button type="button" onclick="copyShareUrl()" id="share-btn" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs px-3.5 py-2 rounded-lg transition whitespace-nowrap">
-                        Copy Share Link
-                    </button>
-                </div>
-            </div>
-
-            <!-- Side-by-Side Inputs -->
-            <div class="grid md:grid-cols-2 gap-6">
-                
-                <!-- Option A -->
-                <div id="card-a" class="bg-slate-50/70 border border-slate-200 rounded-2xl p-5 space-y-4 transition">
-                    <div class="flex justify-between items-center border-b border-slate-200 pb-2.5">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Option A (Item 1)</span>
-                        <span class="text-[11px] font-semibold text-slate-500" id="a-base-label">Base: Ounces (oz)</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="a-price" class="block text-xs font-bold text-slate-700 mb-1">Shelf Price ($)</label>
-                            <input type="number" id="a-price" placeholder="1.99" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                        </div>
-                        <div>
-                            <label for="a-size" class="block text-xs font-bold text-slate-700 mb-1">Package Size</label>
-                            <input type="number" id="a-size" placeholder="16" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="a-unit" class="block text-xs font-bold text-slate-700 mb-1">Unit of Measure</label>
-                        <select id="a-unit" onchange="runComparison()" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <option value="oz">Ounces (oz)</option>
-                            <option value="lb">Pounds (lb = 16 oz)</option>
-                            <option value="g">Grams (g = 0.03527 oz)</option>
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 pt-1">
-                        <div>
-                            <label for="a-coupon" class="block text-[11px] font-bold text-emerald-800 mb-1">Instant Coupon ($)</label>
-                            <input type="number" id="a-coupon" placeholder="0.00" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-emerald-300 rounded-xl p-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <span class="text-[10px] text-slate-400 block mt-0.5">Deducted at register</span>
-                        </div>
-                        <div>
-                            <label for="a-rebate" class="block text-[11px] font-bold text-amber-800 mb-1">Pending Rebate ($)</label>
-                            <input type="number" id="a-rebate" placeholder="0.00" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-amber-300 rounded-xl p-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
-                            <span class="text-[10px] text-slate-400 block mt-0.5">App cashback later</span>
-                        </div>
-                    </div>
-
-                    <div id="a-warning" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2"></div>
-
-                    <div class="pt-3 border-t border-slate-200 space-y-2 text-xs">
-                        <div class="flex justify-between items-center text-slate-600">
-                            <span>Shelf Unit Price:</span>
-                            <span id="a-shelf-unit" class="font-mono font-bold text-slate-800">$0.000 / oz</span>
-                        </div>
-                        <div class="flex justify-between items-center bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-                            <span class="font-bold text-emerald-950">Checkout Unit Price:</span>
-                            <span id="a-instant-unit" class="font-mono text-base font-black text-emerald-700">$0.000 / oz</span>
-                        </div>
-                        <div class="flex justify-between items-center text-amber-900 bg-amber-50/70 border border-amber-200/70 rounded-lg px-2.5 py-1.5">
-                            <span>If Rebate Clears*:</span>
-                            <span id="a-rebate-unit" class="font-mono font-bold">$0.000 / oz</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Option B -->
-                <div id="card-b" class="bg-slate-50/70 border border-slate-200 rounded-2xl p-5 space-y-4 transition">
-                    <div class="flex justify-between items-center border-b border-slate-200 pb-2.5">
-                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-900">Option B (Item 2)</span>
-                        <span class="text-[11px] font-semibold text-slate-500" id="b-base-label">Base: Ounces (oz)</span>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="b-price" class="block text-xs font-bold text-slate-700 mb-1">Shelf Price ($)</label>
-                            <input type="number" id="b-price" placeholder="3.48" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                        </div>
-                        <div>
-                            <label for="b-size" class="block text-xs font-bold text-slate-700 mb-1">Package Size</label>
-                            <input type="number" id="b-size" placeholder="2" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="b-unit" class="block text-xs font-bold text-slate-700 mb-1">Unit of Measure</label>
-                        <select id="b-unit" onchange="runComparison()" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <option value="oz">Ounces (oz)</option>
-                            <option value="lb" selected>Pounds (lb = 16 oz)</option>
-                            <option value="g">Grams (g = 0.03527 oz)</option>
-                        </select>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3 pt-1">
-                        <div>
-                            <label for="b-coupon" class="block text-[11px] font-bold text-emerald-800 mb-1">Instant Coupon ($)</label>
-                            <input type="number" id="b-coupon" placeholder="0.00" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-emerald-300 rounded-xl p-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-emerald-500 outline-none">
-                            <span class="text-[10px] text-slate-400 block mt-0.5">Deducted at register</span>
-                        </div>
-                        <div>
-                            <label for="b-rebate" class="block text-[11px] font-bold text-amber-800 mb-1">Pending Rebate ($)</label>
-                            <input type="number" id="b-rebate" placeholder="0.00" min="0" step="0.01" inputmode="decimal" oninput="runComparison()" class="w-full bg-white border border-amber-300 rounded-xl p-2 text-xs font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500 outline-none">
-                            <span class="text-[10px] text-slate-400 block mt-0.5">App cashback later</span>
-                        </div>
-                    </div>
-
-                    <div id="b-warning" class="hidden text-[11px] font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg p-2"></div>
-
-                    <div class="pt-3 border-t border-slate-200 space-y-2 text-xs">
-                        <div class="flex justify-between items-center text-slate-600">
-                            <span>Shelf Unit Price:</span>
-                            <span id="b-shelf-unit" class="font-mono font-bold text-slate-800">$0.000 / oz</span>
-                        </div>
-                        <div class="flex justify-between items-center bg-emerald-50 border border-emerald-200 rounded-xl p-2.5">
-                            <span class="font-bold text-emerald-950">Checkout Unit Price:</span>
-                            <span id="b-instant-unit" class="font-mono text-base font-black text-emerald-700">$0.000 / oz</span>
-                        </div>
-                        <div class="flex justify-between items-center text-amber-900 bg-amber-50/70 border border-amber-200/70 rounded-lg px-2.5 py-1.5">
-                            <span>If Rebate Clears*:</span>
-                            <span id="b-rebate-unit" class="font-mono font-bold">$0.000 / oz</span>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Result Verdict + 1-Click Price-Book Save -->
-            <div id="verdict-banner" role="status" aria-live="polite" class="hidden p-5 rounded-2xl text-center border-2 fade-in space-y-3">
-                <div>
-                    <span id="verdict-tag" class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full mb-1.5 inline-block">Lowest Checkout Unit Price</span>
-                    <h2 id="verdict-title" class="text-lg sm:text-xl font-black text-slate-900">Option A wins at checkout</h2>
-                    <p id="verdict-text" class="text-xs text-slate-700 mt-1 max-w-xl mx-auto"></p>
-                    <p id="verdict-rebate-note" class="text-[11px] text-amber-900 font-semibold mt-2"></p>
-                </div>
-                <div class="flex flex-wrap justify-center gap-2.5 pt-1">
-                    <button type="button" onclick="saveWinnerToPriceBook()" id="save-pb-btn" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-4 py-2 rounded-xl transition">
-                        + Save Winning Unit Price to My Price-Book
-                    </button>
-                    <button type="button" onclick="copyShareUrl()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-bold text-xs px-4 py-2 rounded-xl transition">
-                        Share This Result Link
-                    </button>
-                </div>
-            </div>
-
-            <p class="text-[11px] text-slate-400 text-center">
-                *Verdict compares immediate register out-of-pocket cost (shelf price minus instant coupons). Post-purchase app rebates are tracked separately.
-            </p>
-        </section>
-
-        <!-- Persistent Browser Price-Book Tracker (Drives Weekly Repeat Visits) -->
-        <section id="price-book-section" aria-label="Personal Browser Price-Book" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
-                <div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">Saved Locally in Your Browser</span>
-                    <h2 class="text-xl font-extrabold text-slate-900">My Personal Grocery Price-Book</h2>
-                    <p class="text-xs text-slate-600 mt-0.5">Save your best target unit prices above so you know immediately in the store aisle whether a sale is actually a stock-up deal.</p>
-                </div>
-                <div class="flex flex-wrap gap-2 text-xs">
-                    <button type="button" onclick="exportPriceBook()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-3 py-1.5 rounded-lg transition">Export Backup</button>
-                    <button type="button" onclick="clearPriceBook()" class="text-rose-600 hover:underline font-semibold px-2 py-1.5">Clear All</button>
-                </div>
-            </div>
-
-            <div id="pb-empty" class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-6 text-center text-xs text-slate-500 space-y-1">
-                <p class="font-bold text-slate-700">Your Price-Book is currently empty.</p>
-                <p>Enter any two items in the calculator above and click <strong>"+ Save Winning Unit Price to My Price-Book"</strong> to build your personal benchmark list.</p>
-            </div>
-
-            <div id="pb-table-wrap" class="hidden w-full overflow-x-auto border border-slate-200 rounded-xl">
-                <table class="min-w-full text-left text-xs">
-                    <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b border-slate-200">
-                        <tr>
-                            <th class="py-2.5 px-3.5">Staple / Item</th>
-                            <th class="py-2.5 px-3.5">Target Unit Price</th>
-                            <th class="py-2.5 px-3.5">Total Checkout</th>
-                            <th class="py-2.5 px-3.5">Saved Date</th>
-                            <th class="py-2.5 px-3.5 text-right">Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="pb-tbody" class="divide-y divide-slate-200 text-slate-700"></tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Educational Breakdown & Worked Reference Table -->
-        <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-10 space-y-8 text-sm text-slate-700 leading-relaxed">
-            <section class="space-y-4">
-                <h2 class="text-xl font-extrabold text-slate-900">2026 Household Unit-Price Quick Reference</h2>
-                <p>
-                    Grocery shelf tags frequently mix units—displaying one package per <strong>ounce</strong>, the neighbor per <strong>pound</strong>, and paper goods per <strong>roll</strong> instead of per <strong>100 sheets</strong>. Use these conversion rules to spot hidden shrinkflation:
-                </p>
-
-                <div class="w-full overflow-x-auto border border-slate-200 rounded-xl">
-                    <table class="min-w-full bg-white text-left text-xs">
-                        <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b border-slate-200">
-                            <tr>
-                                <th class="py-2.5 px-3.5">Product Category</th>
-                                <th class="py-2.5 px-3.5">Best Comparison Unit</th>
-                                <th class="py-2.5 px-3.5">Common Trap to Avoid</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-slate-700">
-                            <tr>
-                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Paper Towels &amp; Bath Tissue</td>
-                                <td class="py-2.5 px-3.5 font-mono text-emerald-800">Cost per 100 Sheets</td>
-                                <td class="py-2.5 px-3.5">"Mega Roll" labels vary wildly in sheet count between brands.</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Laundry Detergent &amp; Pods</td>
-                                <td class="py-2.5 px-3.5 font-mono text-emerald-800">Cost per Load (ct)</td>
-                                <td class="py-2.5 px-3.5">2X/4X concentrated jugs have fewer fluid ounces but more loads.</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Cooking Oils &amp; Beverages</td>
-                                <td class="py-2.5 px-3.5 font-mono text-emerald-800">Cost per Fluid Ounce (fl oz)</td>
-                                <td class="py-2.5 px-3.5">500 mL (16.9 fl oz) vs. 16 fl oz bottles look identical on the shelf.</td>
-                            </tr>
-                            <tr>
-                                <td class="py-2.5 px-3.5 font-bold text-slate-900">Pantry Staples, Coffee &amp; Meat</td>
-                                <td class="py-2.5 px-3.5 font-mono text-emerald-800">Cost per Ounce (oz)</td>
-                                <td class="py-2.5 px-3.5">Coffee bags shrunk from 16 oz to 12 oz or 10.5 oz while keeping similar bag heights.</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- Related Internal Guides -->
-            <section class="border-t border-slate-100 pt-6 space-y-3">
-                <h2 class="text-lg font-extrabold text-slate-900">More Free Calculators &amp; Smart Money Guides</h2>
-                <div class="grid sm:grid-cols-3 gap-3 text-xs">
-                    <a href="/tactics/how-to-calculate-shrinkflation.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 transition block">
-                        <span class="font-bold text-slate-900 block">How to Calculate Shrinkflation</span>
-                        <span class="text-slate-500 mt-1 block">Measure hidden package weight cuts on recurring groceries.</span>
-                    </a>
-                    <a href="/tools/grocery-rebate-and-savings-ledger.html" class="p-3.5 rounded-xl border border-slate-200 hover:border-emerald-400 transition block">
-                        <span class="font-bold text-slate-900 block">Out-of-Pocket Savings Ledger</span>
-                        <span class="text-slate-500 mt-1 block">Separate register spend from pending Ibotta &amp; Fetch payouts.</span>
-                    </a>
-                    <a href="/earn/" class="p-3.5 rounded-xl border border-slate-200 hover:border-emerald-400 transition block">
-                        <span class="font-bold text-slate-900 block">Vetted Cashback Directory</span>
-                        <span class="text-slate-500 mt-1 block">Compare payout minimums for Ibotta, Fetch, Rakuten &amp; more.</span>
-                    </a>
-                </div>
-            </section>
-
-            <!-- Single Clean Lead Magnet -->
-            <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 space-y-4">
-                <div class="space-y-1.5 max-w-xl">
-                    <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Free Printable Reference</span>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-white">Want an easier way to compare grocery prices?</h2>
-                    <p class="text-xs text-slate-300 leading-relaxed">
-                        Get our 2-page printable conversion chart and stock-up target guide. Want the full editable Google Sheets &amp; Excel household workbook? <a href="https://davidboyd13.gumroad.com/l/hcwfl" target="_blank" rel="nofollow sponsored noopener" class="text-emerald-300 underline font-bold">Get the 2026 Household System ($24) &rarr;</a>
-                    </p>
-                </div>
-                <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="flex flex-col sm:flex-row gap-2.5">
-                    <input type="email" name="EMAIL" placeholder="Enter your email for instant PDF access..." required class="bg-white text-slate-900 placeholder-slate-400 text-xs font-semibold px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400 flex-grow">
-                    <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-5 py-3 rounded-xl transition whitespace-nowrap">
-                        Email me the guide &rarr;
-                    </button>
-                </form>
-            </section>
-
-            <!-- Disclosed Amazon Associates Tools -->
-            <section class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3" aria-label="Recommended Pantry Tools">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h2 class="text-sm font-extrabold text-slate-900">Helpful Pantry Tools for Bulk Unit Savings</h2>
-                    <span class="text-[10px] font-semibold text-slate-400 uppercase">Affiliate Links</span>
-                </div>
-                <div class="grid sm:grid-cols-2 gap-3 text-xs">
-                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between gap-2">
-                        <div>
-                            <strong class="text-slate-900 block">Digital Kitchen Food Scale (11 lb / 5 kg)</strong>
-                            <span class="text-slate-600 mt-1 block">Weigh bulk produce, meats, and portioned staples accurately to verify net package weights.</span>
-                        </div>
-                        <a href="https://www.amazon.com/s?k=digital+kitchen+scale&amp;tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener" class="text-blue-600 hover:underline font-bold">Compare on Amazon &rarr;
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm text-slate-700">
+        <a href="/tools/" class="hover:text-[#0F3D68]">Tools</a>
+        <a href="/tactics/" class="hover:text-[#0F3D68]">Tactics</a>
+        <a href="/rewards/" class="hover:text-[#0F3D68]">Rewards</a>
+        <a href="/earn/" class="hover:text-[#0F3D68]">Earn</a>
+        <a href="/credit/" class="hover:text-[#0F3D68]">Credit</a>
+      </nav>
+      <a href="/tools/grocery-unit-price-calculator.html" class="px-3.5 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition shrink-0">
+        Deal Math Tool
       </a>
-                    </div>
-                    <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between gap-2">
-                        <div>
-                            <strong class="text-slate-900 block">Airtight Pantry Storage Container Set</strong>
-                            <span class="text-slate-600 mt-1 block">Seal bulk flour, rice, oats, and pasta against humidity so bulk discounts don't go to waste.</span>
-                        </div>
-                        <a href="https://www.amazon.com/s?k=airtight+food+storage+containers+set&amp;tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener" class="text-blue-600 hover:underline font-bold">Compare on Amazon &rarr;</a>
-                    </div>
-                </div>
-            </section>
-        </article>
-    </main>
+    </div>
+  </header>
 
-    <!-- Unified Footer -->
-    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
-        <div class="max-w-5xl mx-auto px-4 text-center space-y-3">
-            <p class="text-xs text-slate-500 max-w-3xl mx-auto leading-relaxed">
-                <strong>Editorial &amp; Affiliate Disclosure:</strong> SavingsTactic.com is an independent consumer finance and smart-shopping resource. Calculator outputs reflect user-entered figures and do not guarantee local store pricing. As an Amazon Associate, SavingsTactic earns from qualifying purchases.
-            </p>
-            <div class="flex flex-wrap justify-center gap-5 text-xs text-slate-500 font-semibold">
-                <a href="/" class="hover:text-blue-600">Home</a>
-                <span>&bull;</span>
-                <a href="/earn/" class="hover:text-blue-600">Earn &amp; Cashback</a>
-                <span>&bull;</span>
-                <a href="/blog/" class="hover:text-blue-600">Guides</a>
-                <span>&bull;</span>
-                <a href="/about.html" class="hover:text-blue-600">Editorial Standards</a>
-                <span>&bull;</span>
-                <a href="/contact.html" class="hover:text-blue-600">Contact</a>
-                <span>&bull;</span>
-                <a href="/privacy.html" class="hover:text-blue-600">Privacy</a>
-            </div>
-            <p class="text-xs text-slate-400">&copy; 2026 SavingsTactic.com &mdash; All Rights Reserved.</p>
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 py-10 space-y-10">
+    <!-- Intro -->
+    <section class="border-b border-slate-200 pb-8 space-y-4">
+      <nav aria-label="Breadcrumb" class="text-xs text-slate-500 flex flex-wrap gap-1.5">
+        <a href="/" class="hover:text-[#0F3D68]">Home</a>
+        <span>/</span>
+        <a href="/tools/" class="hover:text-[#0F3D68]">Tools</a>
+        <span>/</span>
+        <span class="text-slate-700">Deal Math Tool</span>
+      </nav>
+
+      <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Unit Price &amp; Stock-Up Check</p>
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold leading-tight text-[#111827]">
+        Compare Two Package Sizes Before You Buy
+      </h1>
+      <p class="text-base leading-relaxed text-slate-700">
+        Pick a measurement type, enter the shelf price and size for Option A and Option B, and include any instant store coupon or app rebate. Checkout unit price shows what you pay right away; rebate unit price shows what it drops to if the app credit clears.
+      </p>
+      <p class="text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-md px-4 py-3">
+        <strong>How to use it:</strong> Start with a preset below or type your own numbers. Only items you subtract at the register lower your immediate checkout cost.
+      </p>
+    </section>
+
+    <!-- Mode & Presets -->
+    <section class="space-y-4">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="group" aria-label="Measurement category">
+        <button type="button" id="mode-weight" onclick="setMode('weight')" class="px-3 py-2.5 rounded border text-xs sm:text-sm font-bold bg-[#0F3D68] text-white border-[#0F3D68] text-left">
+          Weight (oz, lb, g)
+        </button>
+        <button type="button" id="mode-volume" onclick="setMode('volume')" class="px-3 py-2.5 rounded border text-xs sm:text-sm font-bold bg-white text-slate-700 border-slate-300 hover:border-[#0F3D68] text-left">
+          Liquid (fl oz, qt, gal)
+        </button>
+        <button type="button" id="mode-count" onclick="setMode('count')" class="px-3 py-2.5 rounded border text-xs sm:text-sm font-bold bg-white text-slate-700 border-slate-300 hover:border-[#0F3D68] text-left">
+          Loads / Count (ct)
+        </button>
+        <button type="button" id="mode-paper" onclick="setMode('paper')" class="px-3 py-2.5 rounded border text-xs sm:text-sm font-bold bg-white text-slate-700 border-slate-300 hover:border-[#0F3D68] text-left">
+          Paper (Per 100 Sheets)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-600">
+        <span class="font-bold text-slate-700">Quick examples:</span>
+        <button type="button" onclick="applyPreset('pasta')" class="underline text-[#0F3D68] hover:text-[#174f85]">Pasta (16 oz vs 2 lb)</button>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" onclick="applyPreset('oil')" class="underline text-[#0F3D68] hover:text-[#174f85]">Olive Oil (16.9 fl oz vs 33.8 fl oz)</button>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" onclick="applyPreset('detergent')" class="underline text-[#0F3D68] hover:text-[#174f85]">Detergent (64 vs 120 loads)</button>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" onclick="applyPreset('paper')" class="underline text-[#0F3D68] hover:text-[#174f85]">Bath Tissue (rolls &amp; sheets)</button>
+        <span aria-hidden="true">&middot;</span>
+        <button type="button" onclick="clearInputs()" class="underline text-[#B45309]">Reset</button>
+      </div>
+
+      <div class="pt-1">
+        <label for="item-label" class="block text-xs font-bold text-slate-700 mb-1">Item name (optional, for saving to your price book)</label>
+        <input id="item-label" type="text" placeholder="Example: Whole wheat pasta or laundry pods" class="w-full px-3.5 py-2 rounded border border-slate-300 bg-white text-sm text-[#111827] focus:outline-none focus:border-[#0F3D68]" />
+      </div>
+    </section>
+
+    <!-- Option A & Option B -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Option A -->
+      <div class="border border-slate-200 rounded-md p-5 bg-slate-50/60 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h2 class="font-heading text-lg font-bold text-[#0F3D68]">Option A</h2>
+          <span id="a-base-label" class="text-xs font-mono text-slate-500">Base: oz</span>
         </div>
-    </footer>
 
-    <script>
-        let currentUnitType = 'weight';
-        let lastWinner = null;
-        const PB_STORAGE_KEY = 'savingstactic_price_book_v1';
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-slate-700">Shelf Price ($)</span>
+            <input id="a-price" type="number" step="0.01" min="0" value="1.99" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-slate-700">Package Size</span>
+            <input id="a-size" type="number" step="any" min="0" value="16" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+        </div>
 
-        const unitConfigs = {
-            weight: {
-                baseName: 'oz',
-                baseLabel: 'Base: Ounces (oz)',
-                options: [
-                    { value: 'oz', label: 'Ounces (oz)', factor: 1 },
-                    { value: 'lb', label: 'Pounds (lb = 16 oz)', factor: 16 },
-                    { value: 'g', label: 'Grams (g = 0.03527 oz)', factor: 0.03527396 }
-                ]
-            },
-            volume: {
-                baseName: 'fl oz',
-                baseLabel: 'Base: Fluid Ounces (fl oz)',
-                options: [
-                    { value: 'floz', label: 'Fluid Ounces (fl oz)', factor: 1 },
-                    { value: 'qt', label: 'Quarts (qt = 32 fl oz)', factor: 32 },
-                    { value: 'gal', label: 'Gallons (gal = 128 fl oz)', factor: 128 },
-                    { value: 'ml', label: 'Milliliters (mL = 0.0338 fl oz)', factor: 0.033814 }
-                ]
-            },
-            count: {
-                baseName: 'load / ct',
-                baseLabel: 'Base: Per Load / Item (ct)',
-                options: [
-                    { value: 'ct', label: 'Loads / Single Count (ct)', factor: 1 },
-                    { value: 'doz', label: 'Dozen (12 ct)', factor: 12 }
-                ]
-            },
-            paper: {
-                baseName: '100 sheets',
-                baseLabel: 'Base: Per 100 Sheets / Sq Ft',
-                options: [
-                    { value: 'sheets', label: 'Total Sheets (per 100)', factor: 0.01 },
-                    { value: 'sqft', label: 'Total Sq Ft (per 100)', factor: 0.01 }
-                ]
-            }
-        };
+        <label class="block space-y-1">
+          <span class="block text-xs font-bold text-slate-700">Unit</span>
+          <select id="a-unit" onchange="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white text-sm"></select>
+        </label>
 
-        function setUnitType(type, skipCalc = false) {
-            currentUnitType = type;
-            const cfg = unitConfigs[type];
-            ['weight', 'volume', 'count', 'paper'].forEach(b => {
-                const btnEl = document.getElementById(`type-${b}`);
-                btnEl.className = b === type
-                    ? "px-3.5 py-2 rounded-lg bg-emerald-600 text-white shadow-sm transition"
-                    : "px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
-            });
+        <div id="a-extra-wrap" class="hidden space-y-1">
+          <label id="a-extra-label" for="a-extra" class="block text-xs font-bold text-slate-700">Sheets per roll</label>
+          <input id="a-extra" type="number" step="any" min="0" value="250" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+        </div>
 
-            document.getElementById('a-base-label').innerText = cfg.baseLabel;
-            document.getElementById('b-base-label').innerText = cfg.baseLabel;
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-[#0F3D68]">Store Coupon ($)</span>
+            <input id="a-coupon" type="number" step="0.01" min="0" value="0.00" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-[#B45309]">App Rebate ($)</span>
+            <input id="a-rebate" type="number" step="0.01" min="0" value="0.00" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+        </div>
 
-            const htmlOpts = cfg.options.map(o => `<option value="${o.value}">${o.label}</option>`).join('');
-            document.getElementById('a-unit').innerHTML = htmlOpts;
-            const bSelect = document.getElementById('b-unit');
-            bSelect.innerHTML = htmlOpts;
-            if (type === 'weight' && cfg.options.length > 1) {
-                bSelect.value = 'lb';
-            }
-            if (!skipCalc) runComparison();
+        <div class="pt-3 border-t border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Shelf: <strong id="a-shelf-unit" class="font-mono text-[#111827]">$0.000 / oz</strong>
+          &middot; Checkout: <strong id="a-instant-unit" class="font-mono text-[#0F3D68]">$0.000 / oz</strong>
+          &middot; After rebate: <strong id="a-rebate-unit" class="font-mono text-[#B45309]">$0.000 / oz</strong>
+        </div>
+      </div>
+
+      <!-- Option B -->
+      <div class="border border-slate-200 rounded-md p-5 bg-slate-50/60 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+          <h2 class="font-heading text-lg font-bold text-[#0F3D68]">Option B</h2>
+          <span id="b-base-label" class="text-xs font-mono text-slate-500">Base: oz</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-slate-700">Shelf Price ($)</span>
+            <input id="b-price" type="number" step="0.01" min="0" value="3.48" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-slate-700">Package Size</span>
+            <input id="b-size" type="number" step="any" min="0" value="2" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+        </div>
+
+        <label class="block space-y-1">
+          <span class="block text-xs font-bold text-slate-700">Unit</span>
+          <select id="b-unit" onchange="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white text-sm"></select>
+        </label>
+
+        <div id="b-extra-wrap" class="hidden space-y-1">
+          <label id="b-extra-label" for="b-extra" class="block text-xs font-bold text-slate-700">Sheets per roll</label>
+          <input id="b-extra" type="number" step="any" min="0" value="250" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-[#0F3D68]">Store Coupon ($)</span>
+            <input id="b-coupon" type="number" step="0.01" min="0" value="0.00" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+          <label class="space-y-1">
+            <span class="block text-xs font-bold text-[#B45309]">App Rebate ($)</span>
+            <input id="b-rebate" type="number" step="0.01" min="0" value="0.00" oninput="calculate()" class="w-full px-3 py-2 rounded border border-slate-300 bg-white font-mono text-sm" />
+          </label>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+          Shelf: <strong id="b-shelf-unit" class="font-mono text-[#111827]">$0.000 / oz</strong>
+          &middot; Checkout: <strong id="b-instant-unit" class="font-mono text-[#0F3D68]">$0.000 / oz</strong>
+          &middot; After rebate: <strong id="b-rebate-unit" class="font-mono text-[#B45309]">$0.000 / oz</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Verdict & Actions -->
+    <section class="border border-slate-200 rounded-md p-5 sm:p-6 bg-white space-y-4">
+      <p id="verdict-badge" class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Comparison Result</p>
+      <h2 id="verdict-title" class="font-heading text-2xl font-bold text-[#111827]">Checking prices...</h2>
+      <p id="verdict-detail" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
+      <p id="verdict-rebate-note" class="text-xs text-slate-500"></p>
+
+      <div class="flex flex-wrap gap-3 pt-2">
+        <button type="button" id="save-winner-btn" onclick="saveWinningToPriceBook()" class="px-4 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition">
+          + Save Lowest Unit Price
+        </button>
+        <button type="button" id="copy-share-btn" onclick="copyShareLink()" class="px-4 py-2 rounded border border-slate-300 text-slate-800 text-xs sm:text-sm font-bold hover:border-[#0F3D68] transition">
+          Copy Link to This Math
+        </button>
+        <span id="share-feedback" class="text-xs font-bold text-[#0F3D68] self-center"></span>
+      </div>
+    </section>
+
+    <!-- Personal Price Book -->
+    <section class="border-t border-slate-200 pt-8 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="font-heading text-xl font-bold text-[#111827]">My Saved Price Targets</h2>
+          <p class="text-sm text-slate-600">Stored in this browser so you know what a good price looks like while shopping.</p>
+        </div>
+        <div class="flex gap-3 text-xs font-bold">
+          <button type="button" onclick="exportPriceBookCSV()" class="px-3 py-1.5 rounded border border-slate-300 text-slate-800 hover:border-[#0F3D68]">Export CSV</button>
+          <button type="button" onclick="clearPriceBook()" class="px-3 py-1.5 rounded border border-slate-300 text-[#B45309]">Clear List</button>
+        </div>
+      </div>
+
+      <div id="pb-empty" class="border border-dashed border-slate-300 rounded-md p-6 text-center text-sm text-slate-600">
+        No saved targets yet. Enter two items above and click <strong>+ Save Lowest Unit Price</strong>.
+      </div>
+
+      <div id="pb-table-wrap" class="hidden w-full overflow-x-auto border border-slate-200 rounded-md">
+        <table class="w-full min-w-[40rem] text-left text-xs sm:text-sm border-collapse">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+            <tr>
+              <th class="py-2.5 px-3.5 whitespace-nowrap">Item</th>
+              <th class="py-2.5 px-3.5 whitespace-nowrap">Unit Price</th>
+              <th class="py-2.5 px-3.5 whitespace-nowrap">Checkout Cost</th>
+              <th class="py-2.5 px-3.5 whitespace-nowrap">Saved</th>
+              <th class="py-2.5 px-3.5 text-right whitespace-nowrap">Action</th>
+            </tr>
+          </thead>
+          <tbody id="pb-tbody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Quick Unit Reference Table -->
+    <section class="border-t border-slate-200 pt-8 space-y-4">
+      <h2 class="font-heading text-xl font-bold text-[#111827]">Common Unit Rules</h2>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        Stores often mix units on neighboring shelf tags—one label shows price per ounce, another shows price per pound, and paper products may list price per roll instead of per 100 sheets.
+      </p>
+      <div class="w-full overflow-x-auto border border-slate-200 rounded-md">
+        <table class="w-full min-w-[40rem] text-left text-xs sm:text-sm border-collapse">
+          <thead class="bg-slate-50 border-b border-slate-200 text-slate-700">
+            <tr>
+              <th class="py-2.5 px-3.5 whitespace-nowrap">Category</th>
+              <th class="py-2.5 px-3.5 whitespace-nowrap">Compare By</th>
+              <th class="py-2.5 px-3.5">Watch Out For</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr>
+              <td class="py-2.5 px-3.5 font-bold text-[#111827] whitespace-nowrap">Paper Towels &amp; Bath Tissue</td>
+              <td class="py-2.5 px-3.5 font-mono text-[#0F3D68] whitespace-nowrap">Cost / 100 sheets</td>
+              <td class="py-2.5 px-3.5">Roll names like "Mega" or "Double" do not guarantee equal sheet counts.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3.5 font-bold text-[#111827] whitespace-nowrap">Laundry Detergent &amp; Pods</td>
+              <td class="py-2.5 px-3.5 font-mono text-[#0F3D68] whitespace-nowrap">Cost / load</td>
+              <td class="py-2.5 px-3.5">Concentrated bottles can hold fewer fluid ounces while rating for more loads.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3.5 font-bold text-[#111827] whitespace-nowrap">Cooking Oils &amp; Drinks</td>
+              <td class="py-2.5 px-3.5 font-mono text-[#0F3D68] whitespace-nowrap">Cost / fl oz</td>
+              <td class="py-2.5 px-3.5">500 mL (16.9 fl oz) and 16 fl oz bottles look similar on the shelf.</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3.5 font-bold text-[#111827] whitespace-nowrap">Pantry, Coffee &amp; Meat</td>
+              <td class="py-2.5 px-3.5 font-mono text-[#0F3D68] whitespace-nowrap">Cost / oz or lb</td>
+              <td class="py-2.5 px-3.5">Shrunk bag weights (such as 12 oz instead of 16 oz) keep similar shelf heights.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Humanized Newsletter -->
+    <section class="bg-slate-50 border border-slate-200 rounded-md p-6 sm:p-7 space-y-3">
+      <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Grocery &amp; Deal Notes</p>
+      <h2 class="font-heading text-2xl font-bold text-[#111827]">Want the ounce &amp; stock-up cheat sheet?</h2>
+      <p class="text-sm text-slate-700 max-w-xl leading-relaxed">
+        Drop your email and I'll send over the quick conversion sheet we use to check per-ounce prices and stock-up targets—plus occasional notes when store rules or deals shift.
+      </p>
+      <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="flex flex-col sm:flex-row gap-3 pt-1 max-w-lg">
+        <input type="email" name="EMAIL" required placeholder="name@example.com" class="flex-1 px-3.5 py-2.5 rounded border border-slate-300 bg-white text-[#111827] placeholder-slate-400 text-sm" />
+        <button type="submit" class="px-5 py-2.5 rounded bg-[#0F3D68] text-white font-bold text-sm hover:bg-[#174f85] transition">
+          Send it over
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-slate-50 py-8 px-4 sm:px-6 text-xs text-slate-600">
+    <div class="max-w-5xl mx-auto space-y-4">
+      <p>
+        SavingsTactic.com is an independent consumer shopping reference. Some partner, referral, and Amazon Associates links earn a commission at no extra cost to you. See our <a href="/affiliate-disclosure.html" class="underline">Affiliate Disclosure</a> and <a href="/editorial-guidelines.html" class="underline">Editorial Guidelines</a>.
+      </p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2">
+        <a href="/about.html" class="hover:underline">About</a>
+        <a href="/editorial-guidelines.html" class="hover:underline">Editorial Guidelines</a>
+        <a href="/affiliate-disclosure.html" class="hover:underline">Affiliate Disclosure</a>
+        <a href="/deals-disclaimer.html" class="hover:underline">Deals Disclaimer</a>
+        <a href="/authors.html" class="hover:underline">Editorial Desk</a>
+        <a href="/privacy.html" class="hover:underline">Privacy</a>
+        <a href="/terms.html" class="hover:underline">Terms</a>
+        <a href="/contact.html" class="hover:underline">Contact</a>
+      </div>
+      <p class="text-[11px] text-slate-500">&copy; 2026 Savings Tactic</p>
+    </div>
+  </footer>
+
+  <script>
+    const MODE_CONFIG = {
+      weight: {
+        baseLabel: "Base: oz",
+        unitLabel: "oz",
+        units: [
+          { value: "oz", label: "Ounces (oz)", factor: 1 },
+          { value: "lb", label: "Pounds (lb = 16 oz)", factor: 16 },
+          { value: "g", label: "Grams (g = 0.035274 oz)", factor: 0.0352739619 }
+        ]
+      },
+      volume: {
+        baseLabel: "Base: fl oz",
+        unitLabel: "fl oz",
+        units: [
+          { value: "floz", label: "Fluid Ounces (fl oz)", factor: 1 },
+          { value: "qt", label: "Quarts (qt = 32 fl oz)", factor: 32 },
+          { value: "gal", label: "Gallons (gal = 128 fl oz)", factor: 128 },
+          { value: "ml", label: "Milliliters (ml = 0.033814 fl oz)", factor: 0.0338140227 }
+        ]
+      },
+      count: {
+        baseLabel: "Base: load/ct",
+        unitLabel: "load",
+        units: [
+          { value: "ct", label: "Loads / Count (ct)", factor: 1 }
+        ]
+      },
+      paper: {
+        baseLabel: "Base: 100 sheets",
+        unitLabel: "100 sheets",
+        units: [
+          { value: "sheets100", label: "Total Sheets (per 100)", factor: 0.01 },
+          { value: "rolls", label: "Rolls x Sheets/Roll", factor: 1, needsExtra: true, extraLabel: "Sheets per roll" }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "savingstactic_price_book_v1";
+    let currentMode = "weight";
+    let lastComparison = null;
+
+    function populateUnits(mode, aUnitVal, bUnitVal) {
+      const cfg = MODE_CONFIG[mode];
+      const aSel = document.getElementById("a-unit");
+      const bSel = document.getElementById("b-unit");
+      aSel.innerHTML = "";
+      bSel.innerHTML = "";
+      cfg.units.forEach((u) => {
+        const optA = document.createElement("option");
+        optA.value = u.value;
+        optA.textContent = u.label;
+        aSel.appendChild(optA);
+
+        const optB = document.createElement("option");
+        optB.value = u.value;
+        optB.textContent = u.label;
+        bSel.appendChild(optB);
+      });
+      if (aUnitVal && cfg.units.some((u) => u.value === aUnitVal)) aSel.value = aUnitVal;
+      if (bUnitVal && cfg.units.some((u) => u.value === bUnitVal)) bSel.value = bUnitVal;
+      document.getElementById("a-base-label").textContent = cfg.baseLabel;
+      document.getElementById("b-base-label").textContent = cfg.baseLabel;
+    }
+
+    function setMode(mode, keepValues = false) {
+      if (!MODE_CONFIG[mode]) mode = "weight";
+      currentMode = mode;
+      ["weight", "volume", "count", "paper"].forEach((m) => {
+        const btn = document.getElementById("mode-" + m);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = "px-3 py-2.5 rounded border text-xs sm:text-sm font-bold bg-[#0F3D68] text-white border-[#0F3D68] text-left";
+        } else {
+          btn.className = "px-3 py-2.5 rounded border text-xs sm:text-sm font-bold bg-white text-slate-700 border-slate-300 hover:border-[#0F3D68] text-left";
         }
+      });
 
-        function getConversionFactor(type, unitVal) {
-            const found = unitConfigs[type].options.find(o => o.value === unitVal);
-            return found ? found.factor : 1;
-        }
+      const defaultA = mode === "weight" ? "oz" : mode === "volume" ? "floz" : mode === "paper" ? "rolls" : "ct";
+      const defaultB = mode === "weight" ? "lb" : mode === "volume" ? "floz" : mode === "paper" ? "sheets100" : "ct";
+      populateUnits(mode, keepValues ? null : defaultA, keepValues ? null : defaultB);
+      if (!keepValues && mode === "paper") {
+        document.getElementById("a-price").value = "14.99";
+        document.getElementById("a-size").value = "12";
+        document.getElementById("a-extra").value = "250";
+        document.getElementById("b-price").value = "19.99";
+        document.getElementById("b-size").value = "4000";
+      }
+      calculate();
+    }
 
-        function evaluateSide(prefix) {
-            const rawPrice = document.getElementById(`${prefix}-price`).value;
-            const rawSize = document.getElementById(`${prefix}-size`).value;
-            const coupon = Math.max(0, parseFloat(document.getElementById(`${prefix}-coupon`).value) || 0);
-            const rebate = Math.max(0, parseFloat(document.getElementById(`${prefix}-rebate`).value) || 0);
-            const unitVal = document.getElementById(`${prefix}-unit`).value;
+    function applyPreset(name) {
+      if (name === "pasta") {
+        setMode("weight");
+        document.getElementById("item-label").value = "Pantry Pasta";
+        document.getElementById("a-price").value = "1.99";
+        document.getElementById("a-size").value = "16";
+        document.getElementById("a-unit").value = "oz";
+        document.getElementById("a-coupon").value = "0.00";
+        document.getElementById("a-rebate").value = "0.00";
+        document.getElementById("b-price").value = "3.48";
+        document.getElementById("b-size").value = "2";
+        document.getElementById("b-unit").value = "lb";
+        document.getElementById("b-coupon").value = "0.00";
+        document.getElementById("b-rebate").value = "0.00";
+      } else if (name === "oil") {
+        setMode("volume");
+        document.getElementById("item-label").value = "Cooking Oil";
+        document.getElementById("a-price").value = "8.99";
+        document.getElementById("a-size").value = "16.9";
+        document.getElementById("a-unit").value = "floz";
+        document.getElementById("a-coupon").value = "1.00";
+        document.getElementById("a-rebate").value = "0.00";
+        document.getElementById("b-price").value = "15.49";
+        document.getElementById("b-size").value = "33.8";
+        document.getElementById("b-unit").value = "floz";
+        document.getElementById("b-coupon").value = "0.00";
+        document.getElementById("b-rebate").value = "2.00";
+      } else if (name === "detergent") {
+        setMode("count");
+        document.getElementById("item-label").value = "Laundry Detergent";
+        document.getElementById("a-price").value = "11.99";
+        document.getElementById("a-size").value = "64";
+        document.getElementById("a-coupon").value = "2.00";
+        document.getElementById("a-rebate").value = "0.00";
+        document.getElementById("b-price").value = "18.99";
+        document.getElementById("b-size").value = "120";
+        document.getElementById("b-coupon").value = "0.00";
+        document.getElementById("b-rebate").value = "3.00";
+      } else if (name === "paper") {
+        setMode("paper");
+        document.getElementById("item-label").value = "Bath Tissue";
+        document.getElementById("a-price").value = "14.99";
+        document.getElementById("a-size").value = "12";
+        document.getElementById("a-unit").value = "rolls";
+        document.getElementById("a-extra").value = "250";
+        document.getElementById("b-price").value = "19.99";
+        document.getElementById("b-size").value = "4000";
+        document.getElementById("b-unit").value = "sheets100";
+      }
+      calculate();
+    }
 
-            const price = parseFloat(rawPrice);
-            const size = parseFloat(rawSize);
-            const warnEl = document.getElementById(`${prefix}-warning`);
-            const baseName = unitConfigs[currentUnitType].baseName;
+    function clearInputs() {
+      document.getElementById("item-label").value = "";
+      ["a-price", "b-price", "a-coupon", "a-rebate", "b-coupon", "b-rebate"].forEach((id) => {
+        document.getElementById(id).value = "0.00";
+      });
+      document.getElementById("a-size").value = "1";
+      document.getElementById("b-size").value = "1";
+      calculate();
+    }
 
-            warnEl.classList.add('hidden');
-            warnEl.innerText = '';
+    function computeOption(prefix) {
+      const cfg = MODE_CONFIG[currentMode];
+      const price = Math.max(0, parseFloat(document.getElementById(prefix + "-price").value) || 0);
+      const size = Math.max(0, parseFloat(document.getElementById(prefix + "-size").value) || 0);
+      const unitVal = document.getElementById(prefix + "-unit").value;
+      const unitObj = cfg.units.find((u) => u.value === unitVal) || cfg.units[0];
+      const extraWrap = document.getElementById(prefix + "-extra-wrap");
+      const extraVal = Math.max(0, parseFloat(document.getElementById(prefix + "-extra").value) || 0);
 
-            if (isNaN(price) || isNaN(size) || rawPrice === '' || rawSize === '') {
-                document.getElementById(`${prefix}-shelf-unit`).innerText = `$0.000 / ${baseName}`;
-                document.getElementById(`${prefix}-instant-unit`).innerText = `$0.000 / ${baseName}`;
-                document.getElementById(`${prefix}-rebate-unit`).innerText = `$0.000 / ${baseName}`;
-                return null;
-            }
+      if (unitObj.needsExtra) {
+        extraWrap.classList.remove("hidden");
+        document.getElementById(prefix + "-extra-label").textContent = unitObj.extraLabel || "Multiplier";
+      } else {
+        extraWrap.classList.add("hidden");
+      }
 
-            if (size <= 0 || price < 0) {
-                warnEl.innerText = size <= 0 ? 'Package size must be greater than zero.' : 'Shelf price cannot be negative.';
-                warnEl.classList.remove('hidden');
-                return null;
-            }
+      const baseUnits = unitObj.needsExtra ? size * (extraVal / 100) : size * unitObj.factor;
+      const coupon = Math.max(0, parseFloat(document.getElementById(prefix + "-coupon").value) || 0);
+      const rebate = Math.max(0, parseFloat(document.getElementById(prefix + "-rebate").value) || 0);
+      const checkoutTotal = Math.max(0, price - coupon);
+      const netAfterRebate = Math.max(0, checkoutTotal - rebate);
 
-            const baseUnits = size * getConversionFactor(currentUnitType, unitVal);
-            const shelfUnit = price / baseUnits;
-            const netCheckoutPrice = Math.max(0, price - coupon);
-            const instantUnit = netCheckoutPrice / baseUnits;
-            const rebateUnit = Math.max(0, netCheckoutPrice - rebate) / baseUnits;
+      const shelfUnit = baseUnits > 0 ? price / baseUnits : 0;
+      const instantUnit = baseUnits > 0 ? checkoutTotal / baseUnits : 0;
+      const rebateUnit = baseUnits > 0 ? netAfterRebate / baseUnits : 0;
 
-            document.getElementById(`${prefix}-shelf-unit`).innerText = `$${shelfUnit.toFixed(3)} / ${baseName}`;
-            document.getElementById(`${prefix}-instant-unit`).innerText = `$${instantUnit.toFixed(3)} / ${baseName}`;
-            document.getElementById(`${prefix}-rebate-unit`).innerText = `$${rebateUnit.toFixed(3)} / ${baseName}`;
+      const uLabel = cfg.unitLabel;
+      document.getElementById(prefix + "-shelf-unit").textContent = "$" + shelfUnit.toFixed(3) + " / " + uLabel;
+      document.getElementById(prefix + "-instant-unit").textContent = "$" + instantUnit.toFixed(3) + " / " + uLabel;
+      document.getElementById(prefix + "-rebate-unit").textContent = "$" + rebateUnit.toFixed(3) + " / " + uLabel;
 
-            return { prefix, price, size, unitVal, coupon, rebate, baseUnits, baseName, shelfUnit, netCheckoutPrice, instantUnit, rebateUnit };
-        }
+      return { price, baseUnits, coupon, rebate, checkoutTotal, netAfterRebate, shelfUnit, instantUnit, rebateUnit, uLabel };
+    }
 
-        function syncShareState() {
-            const params = new URLSearchParams();
-            params.set('m', currentUnitType);
-            const label = document.getElementById('item-label').value.trim();
-            if (label) params.set('lbl', label);
-            ['a', 'b'].forEach(p => {
-                const pr = document.getElementById(`${p}-price`).value;
-                const sz = document.getElementById(`${p}-size`).value;
-                const un = document.getElementById(`${p}-unit`).value;
-                const cp = document.getElementById(`${p}-coupon`).value;
-                const rb = document.getElementById(`${p}-rebate`).value;
-                if (pr) params.set(`${p}p`, pr);
-                if (sz) params.set(`${p}s`, sz);
-                if (un) params.set(`${p}u`, un);
-                if (cp) params.set(`${p}c`, cp);
-                if (rb) params.set(`${p}r`, rb);
-            });
-            const newUrl = `${window.location.pathname}?${params.toString()}`;
-            window.history.replaceState({}, '', newUrl);
-        }
+    function calculate() {
+      const a = computeOption("a");
+      const b = computeOption("b");
+      const titleEl = document.getElementById("verdict-title");
+      const detailEl = document.getElementById("verdict-detail");
+      const rebateNoteEl = document.getElementById("verdict-rebate-note");
 
-        function copyShareUrl() {
-            syncShareState();
-            navigator.clipboard.writeText(window.location.href).then(() => {
-                const btn = document.getElementById('share-btn');
-                const orig = btn.innerText;
-                btn.innerText = 'Link Copied!';
-                setTimeout(() => { btn.innerText = orig; }, 2000);
-            });
-        }
+      if (a.baseUnits <= 0 && b.baseUnits <= 0) {
+        titleEl.textContent = "Enter a package size greater than zero";
+        detailEl.textContent = "Add the ounce, volume, count, or sheet count for at least one option to compare.";
+        rebateNoteEl.textContent = "";
+        lastComparison = null;
+        return;
+      }
 
-        function runComparison() {
-            syncShareState();
-            const a = evaluateSide('a');
-            const b = evaluateSide('b');
-            const banner = document.getElementById('verdict-banner');
-            const titleEl = document.getElementById('verdict-title');
-            const textEl = document.getElementById('verdict-text');
-            const rebateNoteEl = document.getElementById('verdict-rebate-note');
-            const tagEl = document.getElementById('verdict-tag');
-            const cardA = document.getElementById('card-a');
-            const cardB = document.getElementById('card-b');
+      const aValid = a.baseUnits > 0;
+      const bValid = b.baseUnits > 0;
+      let winner = "A";
+      if (aValid && bValid) {
+        winner = a.instantUnit <= b.instantUnit ? "A" : "B";
+      } else if (bValid) {
+        winner = "B";
+      }
 
-            cardA.className = "bg-slate-50/70 border border-slate-200 rounded-2xl p-5 space-y-4 transition";
-            cardB.className = "bg-slate-50/70 border border-slate-200 rounded-2xl p-5 space-y-4 transition";
-            lastWinner = null;
+      const winObj = winner === "A" ? a : b;
+      const otherObj = winner === "A" ? b : a;
+      const otherLabel = winner === "A" ? "Option B" : "Option A";
 
-            if (!a || !b) {
-                banner.classList.add('hidden');
-                return;
-            }
+      titleEl.textContent = "Option " + winner + " wins at checkout ($" + winObj.instantUnit.toFixed(3) + " / " + winObj.uLabel + ")";
+      if (aValid && bValid) {
+        const diff = Math.abs(a.instantUnit - b.instantUnit);
+        detailEl.textContent = "Option " + winner + " costs $" + diff.toFixed(3) + " less per " + winObj.uLabel + " at the register than " + otherLabel + " ($" + otherObj.instantUnit.toFixed(3) + " / " + otherObj.uLabel + ").";
+      } else {
+        detailEl.textContent = "Only Option " + winner + " has a valid size entered right now.";
+      }
 
-            banner.classList.remove('hidden');
-            const unitName = a.baseName;
-            const diff = Math.abs(a.instantUnit - b.instantUnit);
+      if (a.rebate > 0 || b.rebate > 0) {
+        rebateNoteEl.textContent = "If rebates clear later: Option A drops to $" + a.rebateUnit.toFixed(3) + " / " + a.uLabel + " and Option B drops to $" + b.rebateUnit.toFixed(3) + " / " + b.uLabel + ".";
+      } else {
+        rebateNoteEl.textContent = "Register checkout price compares shelf price minus instant store coupons.";
+      }
 
-            if (diff < 0.00001) {
-                banner.className = "p-5 rounded-2xl text-center border-2 border-slate-300 bg-slate-50 fade-in space-y-3";
-                tagEl.className = "text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full mb-1.5 inline-block bg-slate-700 text-white";
-                tagEl.innerText = "Tie at Checkout";
-                titleEl.innerText = `Both Options Cost $${a.instantUnit.toFixed(3)} per ${unitName}`;
-                textEl.innerText = `After instant coupons, Option A ($${a.netCheckoutPrice.toFixed(2)}) and Option B ($${b.netCheckoutPrice.toFixed(2)}) have identical unit costs.`;
-                lastWinner = a;
-            } else if (a.instantUnit < b.instantUnit) {
-                const pct = b.instantUnit > 0 ? (((b.instantUnit - a.instantUnit) / b.instantUnit) * 100).toFixed(1) : 0;
-                cardA.className = "bg-emerald-50/30 border-2 border-emerald-500 rounded-2xl p-5 space-y-4 transition";
-                banner.className = "p-5 rounded-2xl text-center border-2 border-emerald-500 bg-emerald-50 fade-in space-y-3";
-                tagEl.className = "text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full mb-1.5 inline-block bg-emerald-600 text-white";
-                tagEl.innerText = "Lowest Checkout Unit Price";
-                titleEl.innerText = `Option A Wins ($${a.instantUnit.toFixed(3)} / ${unitName} — ${pct}% Cheaper)`;
-                textEl.innerText = `At the register, Option A costs $${a.instantUnit.toFixed(3)} per ${unitName} ($${a.netCheckoutPrice.toFixed(2)} total) vs. Option B at $${b.instantUnit.toFixed(3)} per ${unitName} ($${b.netCheckoutPrice.toFixed(2)} total).`;
-                lastWinner = a;
-            } else {
-                const pct = a.instantUnit > 0 ? (((a.instantUnit - b.instantUnit) / a.instantUnit) * 100).toFixed(1) : 0;
-                cardB.className = "bg-emerald-50/30 border-2 border-emerald-500 rounded-2xl p-5 space-y-4 transition";
-                banner.className = "p-5 rounded-2xl text-center border-2 border-emerald-500 bg-emerald-50 fade-in space-y-3";
-                tagEl.className = "text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full mb-1.5 inline-block bg-emerald-600 text-white";
-                tagEl.innerText = "Lowest Checkout Unit Price";
-                titleEl.innerText = `Option B Wins ($${b.instantUnit.toFixed(3)} / ${unitName} — ${pct}% Cheaper)`;
-                textEl.innerText = `At the register, Option B costs $${b.instantUnit.toFixed(3)} per ${unitName} ($${b.netCheckoutPrice.toFixed(2)} total) vs. Option A at $${a.instantUnit.toFixed(3)} per ${unitName} ($${a.netCheckoutPrice.toFixed(2)} total).`;
-                lastWinner = b;
-            }
+      const customName = document.getElementById("item-label").value.trim();
+      lastComparison = {
+        name: customName || ("Option " + winner + " (" + currentMode + ")"),
+        unitPrice: "$" + winObj.instantUnit.toFixed(3) + " / " + winObj.uLabel,
+        checkoutTotal: "$" + winObj.checkoutTotal.toFixed(2),
+        date: new Date().toLocaleDateString()
+      };
+    }
 
-            if (a.rebate > 0 || b.rebate > 0) {
-                rebateNoteEl.innerText = `Separate Pending Rebate Estimate: If approved later, Option A drops to $${a.rebateUnit.toFixed(3)} / ${unitName} and Option B drops to $${b.rebateUnit.toFixed(3)} / ${unitName}.`;
-                rebateNoteEl.classList.remove('hidden');
-            } else {
-                rebateNoteEl.innerText = '';
-                rebateNoteEl.classList.add('hidden');
-            }
-        }
+    function loadPriceBook() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
 
-        // Price-Book Persistence Functions
-        function getPriceBook() {
-            try {
-                return JSON.parse(localStorage.getItem(PB_STORAGE_KEY) || '[]');
-            } catch (e) {
-                return [];
-            }
-        }
+    function savePriceBook(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
 
-        function saveWinnerToPriceBook() {
-            if (!lastWinner) return;
-            let name = document.getElementById('item-label').value.trim();
-            if (!name) {
-                name = prompt('Enter a product name for your Price-Book (e.g., Olive Oil, Paper Towels):');
-                if (!name) return;
-                document.getElementById('item-label').value = name.trim();
-            }
-            const book = getPriceBook();
-            book.unshift({
-                id: Date.now(),
-                name: name.trim(),
-                unitPrice: `$${lastWinner.instantUnit.toFixed(3)} / ${lastWinner.baseName}`,
-                checkoutTotal: `$${lastWinner.netCheckoutPrice.toFixed(2)} (${lastWinner.size} ${lastWinner.unitVal})`,
-                date: new Date().toLocaleDateString()
-            });
-            localStorage.setItem(PB_STORAGE_KEY, JSON.stringify(book.slice(0, 100)));
-            renderPriceBook();
-            const btn = document.getElementById('save-pb-btn');
-            btn.innerText = 'Saved to Price-Book!';
-            setTimeout(() => { btn.innerText = '+ Save Winning Unit Price to My Price-Book'; }, 2000);
-        }
+    function renderPriceBook() {
+      const book = loadPriceBook();
+      const emptyEl = document.getElementById("pb-empty");
+      const wrapEl = document.getElementById("pb-table-wrap");
+      const tbody = document.getElementById("pb-tbody");
 
-        function deletePriceBookItem(id) {
-            const book = getPriceBook().filter(item => item.id !== id);
-            localStorage.setItem(PB_STORAGE_KEY, JSON.stringify(book));
-            renderPriceBook();
-        }
+      const navPbCount = document.getElementById("nav-pb-count");
+      if (navPbCount) navPbCount.textContent = String(book.length);
 
-        function clearPriceBook() {
-            if (!confirm('Clear all saved items from your browser Price-Book?')) return;
-            localStorage.removeItem(PB_STORAGE_KEY);
-            renderPriceBook();
-        }
+      if (!book.length) {
+        emptyEl.classList.remove("hidden");
+        wrapEl.classList.add("hidden");
+        return;
+      }
 
-        function exportPriceBook() {
-            const book = getPriceBook();
-            const blob = new Blob([JSON.stringify(book, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'savingstactic-price-book.json';
-            a.click();
-            URL.revokeObjectURL(url);
-        }
+      emptyEl.classList.add("hidden");
+      wrapEl.classList.remove("hidden");
+      tbody.replaceChildren();
 
-        function renderPriceBook() {
-            const book = getPriceBook();
-            const navPbCount = document.getElementById('nav-pb-count');
-            if (navPbCount) navPbCount.innerText = book.length;
-            const emptyEl = document.getElementById('pb-empty');
-            const wrapEl = document.getElementById('pb-table-wrap');
-            const tbody = document.getElementById('pb-tbody');
-
-            if (book.length === 0) {
-                emptyEl.classList.remove('hidden');
-                wrapEl.classList.add('hidden');
-                return;
-            }
-
-            emptyEl.classList.add('hidden');
-            wrapEl.classList.remove('hidden');
-            tbody.replaceChildren();
-            book.forEach(row => {
-              const tr = document.createElement('tr');
-              const cols = [
-                [row.name, 'py-2.5 px-3.5 font-bold text-slate-900 whitespace-nowrap'],
-                [row.unitPrice, 'py-2.5 px-3.5 font-mono font-bold text-emerald-700 whitespace-nowrap'],
-                [row.checkoutTotal, 'py-2.5 px-3.5 whitespace-nowrap'],
-                [row.date, 'py-2.5 px-3.5 text-slate-500 whitespace-nowrap']
-              ];
-              cols.forEach(([val, cls]) => {
-                const td = document.createElement('td');
-                td.className = cls;
-                td.textContent = String(val ?? '');
-                tr.appendChild(td);
-              });
-              const act = document.createElement('td');
-              act.className = 'py-2.5 px-3.5 text-right whitespace-nowrap';
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = 'text-rose-600 hover:underline font-semibold';
-              btn.textContent = 'Remove';
-              btn.addEventListener('click', () => deletePriceBookItem(row.id));
-              act.appendChild(btn);
-              tr.appendChild(act);
-              tbody.appendChild(tr);
-            });
-        }
-
-        function loadSample(scenario) {
-            if (scenario === 'pasta') {
-                setUnitType('weight', true);
-                document.getElementById('item-label').value = 'Dried Pasta (16 oz vs 2 lb)';
-                document.getElementById('a-price').value = '1.99';
-                document.getElementById('a-size').value = '16';
-                document.getElementById('a-unit').value = 'oz';
-                document.getElementById('a-coupon').value = '0.50';
-                document.getElementById('a-rebate').value = '0.25';
-
-                document.getElementById('b-price').value = '3.48';
-                document.getElementById('b-size').value = '2';
-                document.getElementById('b-unit').value = 'lb';
-                document.getElementById('b-coupon').value = '0.00';
-                document.getElementById('b-rebate').value = '0.00';
-            } else if (scenario === 'oliveoil') {
-                setUnitType('volume', true);
-                document.getElementById('item-label').value = 'Extra Virgin Olive Oil';
-                document.getElementById('a-price').value = '9.99';
-                document.getElementById('a-size').value = '500';
-                document.getElementById('a-unit').value = 'ml';
-                document.getElementById('a-coupon').value = '1.00';
-                document.getElementById('a-rebate').value = '0.00';
-
-                document.getElementById('b-price').value = '16.49';
-                document.getElementById('b-size').value = '33.8';
-                document.getElementById('b-unit').value = 'floz';
-                document.getElementById('b-coupon').value = '0.00';
-                document.getElementById('b-rebate').value = '0.00';
-            } else if (scenario === 'detergent') {
-                setUnitType('count', true);
-                document.getElementById('item-label').value = 'Liquid Laundry Detergent (Per Load)';
-                document.getElementById('a-price').value = '12.99';
-                document.getElementById('a-size').value = '64';
-                document.getElementById('a-unit').value = 'ct';
-                document.getElementById('a-coupon').value = '2.00';
-                document.getElementById('a-rebate').value = '0.00';
-
-                document.getElementById('b-price').value = '19.99';
-                document.getElementById('b-size').value = '107';
-                document.getElementById('b-unit').value = 'ct';
-                document.getElementById('b-coupon').value = '0.00';
-                document.getElementById('b-rebate').value = '0.00';
-            } else if (scenario === 'paper') {
-                setUnitType('paper', true);
-                document.getElementById('item-label').value = 'Select-A-Size Paper Towels';
-                document.getElementById('a-price').value = '8.99';
-                document.getElementById('a-size').value = '720';
-                document.getElementById('a-unit').value = 'sheets';
-                document.getElementById('a-coupon').value = '1.00';
-                document.getElementById('a-rebate').value = '0.00';
-
-                document.getElementById('b-price').value = '13.99';
-                document.getElementById('b-size').value = '1020';
-                document.getElementById('b-unit').value = 'sheets';
-                document.getElementById('b-coupon').value = '0.00';
-                document.getElementById('b-rebate').value = '0.00';
-            }
-            runComparison();
-        }
-
-        function resetCalculator() {
-            document.getElementById('item-label').value = '';
-            ['a', 'b'].forEach(p => {
-                document.getElementById(`${p}-price`).value = '';
-                document.getElementById(`${p}-size`).value = '';
-                document.getElementById(`${p}-coupon`).value = '';
-                document.getElementById(`${p}-rebate`).value = '';
-            });
-            runComparison();
-        }
-
-        // Load URL parameters if shared link was opened
-        window.addEventListener('DOMContentLoaded', () => {
-            renderPriceBook();
-            const q = new URLSearchParams(window.location.search);
-            if (q.has('m')) {
-                const mode = q.get('m');
-                if (unitConfigs[mode]) setUnitType(mode, true);
-                if (q.has('lbl')) document.getElementById('item-label').value = q.get('lbl');
-                ['a', 'b'].forEach(p => {
-                    if (q.has(`${p}p`)) document.getElementById(`${p}-price`).value = q.get(`${p}p`);
-                    if (q.has(`${p}s`)) document.getElementById(`${p}-size`).value = q.get(`${p}s`);
-                    if (q.has(`${p}u`)) document.getElementById(`${p}-unit`).value = q.get(`${p}u`);
-                    if (q.has(`${p}c`)) document.getElementById(`${p}-coupon`).value = q.get(`${p}c`);
-                    if (q.has(`${p}r`)) document.getElementById(`${p}-rebate`).value = q.get(`${p}r`);
-                });
-                runComparison();
-            }
-            if ('serviceWorker' in navigator) {
-                navigator.serviceWorker.register('/sw.js').catch(() => {});
-            }
+      book.forEach((row) => {
+        const tr = document.createElement("tr");
+        const cells = [
+          [row.name, "py-2.5 px-3.5 font-bold text-[#111827] whitespace-nowrap"],
+          [row.unitPrice, "py-2.5 px-3.5 font-mono font-bold text-[#0F3D68] whitespace-nowrap"],
+          [row.checkoutTotal, "py-2.5 px-3.5 font-mono whitespace-nowrap"],
+          [row.date, "py-2.5 px-3.5 text-slate-500 whitespace-nowrap"]
+        ];
+        cells.forEach(([val, cls]) => {
+          const td = document.createElement("td");
+          td.className = cls;
+          td.textContent = String(val ?? "");
+          tr.appendChild(td);
         });
-    </script>
+        const act = document.createElement("td");
+        act.className = "py-2.5 px-3.5 text-right whitespace-nowrap";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "text-[#B45309] hover:underline font-bold";
+        btn.textContent = "Remove";
+        btn.addEventListener("click", () => deletePriceBookItem(row.id));
+        act.appendChild(btn);
+        tr.appendChild(act);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function saveWinningToPriceBook() {
+      calculate();
+      if (!lastComparison) return;
+      const book = loadPriceBook();
+      book.unshift({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), ...lastComparison });
+      savePriceBook(book);
+      renderPriceBook();
+    }
+
+    function deletePriceBookItem(id) {
+      const next = loadPriceBook().filter((item) => item.id !== id);
+      savePriceBook(next);
+      renderPriceBook();
+    }
+
+    function clearPriceBook() {
+      savePriceBook([]);
+      renderPriceBook();
+    }
+
+    function exportPriceBookCSV() {
+      const book = loadPriceBook();
+      const esc = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+      let csv = "Item,Unit Price,Checkout Total,Date\n";
+      book.forEach((r) => {
+        csv += [r.name, r.unitPrice, r.checkoutTotal, r.date].map(esc).join(",") + "\n";
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "savingstactic-price-book.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyShareLink() {
+      const params = new URLSearchParams({
+        mode: currentMode,
+        item: document.getElementById("item-label").value.trim(),
+        ap: document.getElementById("a-price").value,
+        as: document.getElementById("a-size").value,
+        au: document.getElementById("a-unit").value,
+        ac: document.getElementById("a-coupon").value,
+        ar: document.getElementById("a-rebate").value,
+        bp: document.getElementById("b-price").value,
+        bs: document.getElementById("b-size").value,
+        bu: document.getElementById("b-unit").value,
+        bc: document.getElementById("b-coupon").value,
+        br: document.getElementById("b-rebate").value
+      });
+      const shareUrl = window.location.origin + window.location.pathname + "?" + params.toString();
+      const fb = document.getElementById("share-feedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          fb.textContent = "Link copied.";
+          setTimeout(() => { fb.textContent = ""; }, 2500);
+        }).catch(() => {
+          fb.textContent = shareUrl;
+        });
+      } else {
+        fb.textContent = shareUrl;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPriceBook();
+      const q = new URLSearchParams(window.location.search);
+      const modeParam = q.get("mode");
+      setMode(MODE_CONFIG[modeParam] ? modeParam : "weight", Boolean(modeParam));
+      if (q.get("item")) document.getElementById("item-label").value = q.get("item");
+      const map = { ap: "a-price", as: "a-size", ac: "a-coupon", ar: "a-rebate", bp: "b-price", bs: "b-size", bc: "b-coupon", br: "b-rebate" };
+      Object.entries(map).forEach(([k, id]) => {
+        if (q.get(k) !== null) document.getElementById(id).value = q.get(k);
+      });
+      if (q.get("au")) document.getElementById("a-unit").value = q.get("au");
+      if (q.get("bu")) document.getElementById("b-unit").value = q.get("bu");
+      calculate();
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/sw.js").catch(() => {});
+      }
+    });
+  </script>
 </body>
 </html>

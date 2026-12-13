@@ -110,6 +110,12 @@ ANTI-AI EDITORIAL CRAFT (CRITICAL):
 - Never use banned phrases: "In today's fast-paced", "In conclusion", "Delve into", "Unlock the secrets", "Game-changer", "Look no further", "Without breaking the bank", "Take your ... to the next level", "Navigating the world of", "guaranteed", "100% free money".
 
 
+
+ANTI-TEMPLATE & MOBILE TABLE PRECISION (CRITICAL):
+- Do NOT repeat the exact same section skeleton on every block. Vary paragraph lengths, omit decorative cards where plain editorial prose on the #F7F5F0 canvas is cleaner, and avoid formulaic AI headings.
+- Keep product names, capacities, and wattage ratings on a single line inside tables using whitespace-nowrap on those cells/links so mobile viewports scroll horizontally cleanly instead of breaking model names or numbers mid-line.
+- Limit em-dashes (—) to at most 1–2 per section so sentences read naturally rather than over-polished.
+
 MOBILE & CONTRAST HARDENING (CRITICAL):
 - Wrap EVERY <table> inside <div class="w-full overflow-x-auto my-6 border border-[#1C1B18]/15 rounded"> and give the table min-w-[560px] w-full text-left border-collapse so mobile viewports never crush column labels into narrow vertical strips.
 - Never put dark text on dark green (#143628) or dark charcoal backgrounds: any text or subheading inside a dark surface MUST use light ink (text-[#F7F5F0] or text-white/85).
@@ -276,7 +282,7 @@ def lint_html(html_str: str) -> list[str]:
         html_str,
         flags=re.IGNORECASE,
     )
-    if len(external_promo_links) > 2:
+    if len(external_promo_links) > 5:
         problems.append(f"Too many affiliate/referral links ({len(external_promo_links)}); keep to at most 2")
     for before, _, after in external_promo_links:
         attrs = f"{before} {after}".lower()

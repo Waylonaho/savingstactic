@@ -28,14 +28,24 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GEMINI_MODEL: "gemini-3.8-flash"
-          GEMINI_LITE_MODEL: "gemini-3.5-flash-lite"
+          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+          GEMINI_MODEL: "gemini-2.5-flash"
+          GEMINI_LITE_MODEL: "gemini-2.5-flash-lite"
           GROQ_MODEL: "openai/gpt-oss-120b"
           OPENROUTER_MODEL: "openrouter/free"
+          CEREBRAS_MODEL: "llama-3.3-70b"
+          MISTRAL_MODEL: "mistral-small-latest"
         run: python scripts/gemini_content_engine.py
 
       - name: Commit and push content updates
         run: |
+          for calc in tools/grocery-unit-price-calculator.html tools/grocery-rebate-and-savings-ledger.html; do
+            if [ -f "$calc" ] && ! grep -qi "<script" "$calc"; then
+              echo "Restoring $calc because no script block was found"
+              git checkout HEAD -- "$calc"
+            fi
+          done
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A

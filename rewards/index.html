@@ -74,10 +74,9 @@
 </head>
 <body class="bg-white text-[#111827] font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-[#0F3D68] selection:text-[#F7F5F0]">
 
-    <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <div class="flex items-center gap-3 shrink-0">
-                <a href="/" class="font-heading text-xl sm:text-2xl font-semibold tracking-tight text-[#0F3D68]">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 text-[#0F3D68] font-heading font-bold text-lg sm:text-xl tracking-tight shrink-0">
         <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
           <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -85,25 +84,18 @@
         </svg>
         <span>SavingsTactic</span>
       </a>
-                <span class="text-[#111827]/30">/</span>
-                <span class="font-mono text-xs uppercase tracking-wider text-[#5C584F]">rewards</span>
-            </div>
-
-            <nav aria-label="Primary Navigation" class="flex items-center gap-5 text-xs font-medium text-[#4A4740]">
-                <a href="/rewards/cvs-98-percent-rule-calculator.html" class="font-semibold text-[#0F3D68] hover:underline">98% Calculator</a>
-                <a href="/tactics/" class="hover:text-[#0F3D68] hidden sm:inline">Store Tactics</a>
-                <a href="/earn/" class="hover:text-[#0F3D68] hidden sm:inline">Cashback</a>
-                <a href="/blog/" class="hover:text-[#0F3D68] hidden md:inline">Archive</a>
-                <a href="/" class="border border-slate-200 hover:bg-[#EAE6DC] text-[#111827] px-3 py-1.5 rounded-full">
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
-          <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="23" cy="11" r="2" fill="#F59E0B" />
-        </svg>
-        Home</a>
-            </nav>
-        </div>
-    </header>
+      <a href="/tools/grocery-unit-price-calculator.html" class="sm:order-3 px-3.5 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition shrink-0">
+        Deal Math Tool
+      </a>
+      <nav aria-label="Primary" class="w-full sm:w-auto sm:order-2 flex items-center gap-4 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-medium text-slate-700 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <a href="/tactics/" class="hover:text-[#0F3D68] whitespace-nowrap">Tactics</a>
+        <a href="/rewards/" class="hover:text-[#0F3D68] whitespace-nowrap">Rewards</a>
+        <a href="/earn/" class="hover:text-[#0F3D68] whitespace-nowrap">Earn</a>
+        <a href="/credit/" class="hover:text-[#0F3D68] whitespace-nowrap">Credit</a>
+        <a href="/tools/" class="hover:text-[#0F3D68] whitespace-nowrap">Tools</a>
+      </nav>
+    </div>
+  </header>
 
     <main class="max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 flex-grow w-full space-y-14">
 

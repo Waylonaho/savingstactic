@@ -832,7 +832,7 @@ Create an authoritative, bespoke HTML guide for SavingsTactic.com using layout a
 - Editorial Angle: `{plan.get('angle')}`
 - Date: {today_str} (label as Dec 2026)
 
-Include ~950–1,250 words of natural narrative editorial prose, a compact Table of Contents, a structured HTML table, a worked math breakdown block, internal links to /tools/grocery-unit-price-calculator.html and relevant hub pages, and follow this affiliate brief:
+Include ~950–1,250 words of natural narrative editorial prose, a compact Table of Contents, a structured HTML table, a worked math breakdown block, internal links to /tools/grocery-unit-price-calculator.html and relevant section pages, and follow this affiliate brief:
 {affiliate_brief}
 """
 

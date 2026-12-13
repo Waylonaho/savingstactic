@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SavingsTactic | Real Unit Math, Store Rewards &amp; Grocery Deals</title>
-  <meta name="description" content="Compare real per-ounce prices, stack store coupons with receipt rebates, and explore SavingsTactic hubs for tactics, store rewards, cashback apps, and credit." />
+  <meta name="description" content="Compare real per-ounce prices, stack store coupons with receipt rebates, and explore SavingsTactic sections for tactics, store rewards, cashback apps, and credit." />
   <link rel="canonical" href="https://www.savingstactic.com/" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -36,7 +36,7 @@
 </head>
 <body class="bg-white text-[#111827] font-sans antialiased">
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <a href="/" class="flex items-center gap-2.5 text-[#0F3D68] font-heading font-bold text-lg sm:text-xl tracking-tight shrink-0">
         <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
@@ -45,17 +45,16 @@
         </svg>
         <span>SavingsTactic</span>
       </a>
-      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-sm text-slate-700">
-        <a href="#hubs" class="hover:text-[#0F3D68]">Hubs</a>
-        <a href="/tactics/" class="hover:text-[#0F3D68]">Tactics</a>
-        <a href="/rewards/" class="hover:text-[#0F3D68]">Rewards</a>
-        <a href="/earn/" class="hover:text-[#0F3D68]">Earn</a>
-        <a href="/credit/" class="hover:text-[#0F3D68]">Credit</a>
-        <a href="/tools/" class="hover:text-[#0F3D68]">Tools</a>
-      </nav>
-      <a href="/tools/grocery-unit-price-calculator.html" class="px-3.5 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition shrink-0">
+      <a href="/tools/grocery-unit-price-calculator.html" class="sm:order-3 px-3.5 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition shrink-0">
         Deal Math Tool
       </a>
+      <nav aria-label="Primary" class="w-full sm:w-auto sm:order-2 flex items-center gap-4 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-medium text-slate-700 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <a href="/tactics/" class="hover:text-[#0F3D68] whitespace-nowrap">Tactics</a>
+        <a href="/rewards/" class="hover:text-[#0F3D68] whitespace-nowrap">Rewards</a>
+        <a href="/earn/" class="hover:text-[#0F3D68] whitespace-nowrap">Earn</a>
+        <a href="/credit/" class="hover:text-[#0F3D68] whitespace-nowrap">Credit</a>
+        <a href="/tools/" class="hover:text-[#0F3D68] whitespace-nowrap">Tools</a>
+      </nav>
     </div>
   </header>
 
@@ -68,13 +67,13 @@
           The shelf tag says sale. The unit math tells the truth.
         </h1>
         <p class="text-base leading-relaxed text-slate-700">
-          A 64 oz bottle at $7.49 marked "25% off" runs $0.117 per ounce, while a plain 100 oz jug at $10.99 runs $0.110—until a store coupon or receipt rebate flips the winner.
+          A 24 oz jar on sale for $3.60 costs $0.15 an ounce, while a 32 oz jar at $4.16 costs $0.13 an ounce. Factoring in package size, store coupons, and app rebates tells you which is actually cheaper.
         </p>
 
         <div class="pt-1 space-y-2">
-          <label for="site-search" class="sr-only">Search hubs, guides, and calculators</label>
+          <label for="site-search" class="sr-only">Search sections, guides, and calculators</label>
           <div class="flex items-center border border-slate-300 rounded-md overflow-hidden bg-white focus-within:border-[#0F3D68]">
-            <input id="site-search" type="search" placeholder="Search hubs, ExtraBucks, Ibotta, shrinkflation, credit..." class="flex-1 px-3.5 py-2.5 text-sm text-[#111827] placeholder-slate-400 focus:outline-none" />
+            <input id="site-search" type="search" placeholder="Search sections, ExtraBucks, Ibotta, shrinkflation, credit..." class="flex-1 px-3.5 py-2.5 text-sm text-[#111827] placeholder-slate-400 focus:outline-none" />
             <button type="button" id="clear-search" class="hidden px-3 py-2 text-xs font-bold text-slate-600 hover:text-[#0F3D68]">Clear</button>
             <span class="px-3.5 py-2.5 bg-slate-50 border-l border-slate-200 text-xs font-bold text-[#0F3D68] select-none">Search</span>
           </div>
@@ -112,35 +111,35 @@
       </div>
     </section>
 
-    <!-- Main Site Hubs -->
-    <section id="hubs" class="space-y-4">
+    <!-- Main Site Sections -->
+    <section id="sections" class="space-y-4">
       <div class="flex items-baseline justify-between">
-        <h2 class="font-heading text-xl font-bold text-[#111827]">Explore by Hub</h2>
+        <h2 class="font-heading text-xl font-bold text-[#111827]">Explore by Section</h2>
         <span class="text-xs text-slate-500">Jump straight to a topic</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <a href="/tactics/" class="searchable-card block border border-slate-200 rounded-md p-4 hover:border-[#0F3D68] transition space-y-1.5">
-          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Tactics Hub</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Tactics Section</p>
           <h3 class="font-heading text-base font-bold text-[#111827]">Coupon Stacking, Shrinkflation &amp; Store Rules</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">BOGO rules, curbside vs. in-store coupons, package-size math, and backup power guides.</p>
         </a>
         <a href="/rewards/" class="searchable-card block border border-slate-200 rounded-md p-4 hover:border-[#0F3D68] transition space-y-1.5">
-          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Rewards Hub</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Rewards Section</p>
           <h3 class="font-heading text-base font-bold text-[#111827]">ExtraBucks, Kiosks &amp; Store Loyalty</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Pharmacy reward thresholds, 98% rule mechanics, and fixing coupon-center print glitches.</p>
         </a>
         <a href="/earn/" class="searchable-card block border border-slate-200 rounded-md p-4 hover:border-[#0F3D68] transition space-y-1.5">
-          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Earn Hub</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Earn Section</p>
           <h3 class="font-heading text-base font-bold text-[#111827]">Cashback Apps, Receipts &amp; Gift Card Promos</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Stacking receipt apps, checking payout minimums, and evaluating gift card offers.</p>
         </a>
         <a href="/credit/" class="searchable-card block border border-slate-200 rounded-md p-4 hover:border-[#0F3D68] transition space-y-1.5">
-          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Credit Hub</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Credit Section</p>
           <h3 class="font-heading text-base font-bold text-[#111827]">Credit Building &amp; Card Basics</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Practical ways to build credit history without getting trapped in high fees or deposits.</p>
         </a>
         <a href="/tools/" class="searchable-card block border border-slate-200 rounded-md p-4 hover:border-[#0F3D68] transition space-y-1.5">
-          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Tools Hub</p>
+          <p class="text-xs font-bold uppercase tracking-wide text-[#B45309]">Tools Section</p>
           <h3 class="font-heading text-base font-bold text-[#111827]">Unit Price Calculator, Rebate Ledger &amp; Sheets</h3>
           <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Interactive math tools, out-of-pocket ledgers, price-book sheets, and ration estimators.</p>
         </a>
@@ -177,7 +176,7 @@
       </div>
     </section>
 
-    <!-- Featured Guides Across Hubs -->
+    <!-- Featured Guides Across Sections -->
     <section id="guide-list" class="space-y-4">
       <div class="flex items-baseline justify-between">
         <h2 class="font-heading text-xl font-bold text-[#111827]">Featured Guides by Topic</h2>
@@ -214,7 +213,7 @@
         </a>
       </div>
       <p id="no-search-results" class="hidden text-sm text-slate-600 py-3">
-        No matching hubs or guides found. Try <a href="/tactics/" class="underline text-[#0F3D68]">Tactics</a>, <a href="/rewards/" class="underline text-[#0F3D68]">Rewards</a>, <a href="/earn/" class="underline text-[#0F3D68]">Earn</a>, <a href="/credit/" class="underline text-[#0F3D68]">Credit</a>, or <a href="/tools/" class="underline text-[#0F3D68]">Tools</a>.
+        No matching sections or guides found. Try <a href="/tactics/" class="underline text-[#0F3D68]">Tactics</a>, <a href="/rewards/" class="underline text-[#0F3D68]">Rewards</a>, <a href="/earn/" class="underline text-[#0F3D68]">Earn</a>, <a href="/credit/" class="underline text-[#0F3D68]">Credit</a>, or <a href="/tools/" class="underline text-[#0F3D68]">Tools</a>.
       </p>
     </section>
 
@@ -280,7 +279,7 @@
       });
 
       if (statusEl) {
-        statusEl.textContent = q ? `${visibleCount} matching hub${visibleCount === 1 ? "" : "s"} or guides for "${searchInput.value.trim()}"` : "";
+        statusEl.textContent = q ? `${visibleCount} matching section${visibleCount === 1 ? "" : "s"} or guides for "${searchInput.value.trim()}"` : "";
       }
       if (noResultsEl) {
         noResultsEl.classList.toggle("hidden", !q || visibleCount > 0);

@@ -40,24 +40,28 @@ tailwind.config = {
 <body class="bg-[#FAF9F6] text-stone-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
     <!-- Unified Header Navigation -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-2xs">
-        <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center gap-4">
-            <a href="/" class="flex items-center space-x-2.5 shrink-0">
-                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 text-[#0F3D68] font-heading font-bold text-lg sm:text-xl tracking-tight shrink-0">
+        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
           <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
           <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
           <circle cx="23" cy="11" r="2" fill="#F59E0B" />
         </svg>
-                <span class="text-lg font-extrabold tracking-tight text-slate-900">Savings<span class="text-blue-600">Tactic</span></span>
-            </a>
-            <nav aria-label="Archive Navigation" class="flex items-center gap-4 sm:gap-5 text-xs font-bold text-slate-600">
-                <a href="/tools/grocery-unit-price-calculator.html" class="hover:text-blue-600 transition hidden sm:inline">Deal Math Tool</a>
-                <a href="/earn/" class="hover:text-emerald-800 transition hidden sm:inline">Earn Hub</a>
-                <a href="/rewards/" class="text-rose-600 hover:underline">Store Rewards</a>
-                <a href="/" class="bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-lg transition">&larr; Home</a>
-            </nav>
-        </div>
-    </header>
+        <span>SavingsTactic</span>
+      </a>
+      <a href="/tools/grocery-unit-price-calculator.html" class="sm:order-3 px-3.5 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition shrink-0">
+        Deal Math Tool
+      </a>
+      <nav aria-label="Primary" class="w-full sm:w-auto sm:order-2 flex items-center gap-4 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-medium text-slate-700 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <a href="/tactics/" class="hover:text-[#0F3D68] whitespace-nowrap">Tactics</a>
+        <a href="/rewards/" class="hover:text-[#0F3D68] whitespace-nowrap">Rewards</a>
+        <a href="/earn/" class="hover:text-[#0F3D68] whitespace-nowrap">Earn</a>
+        <a href="/credit/" class="hover:text-[#0F3D68] whitespace-nowrap">Credit</a>
+        <a href="/tools/" class="hover:text-[#0F3D68] whitespace-nowrap">Tools</a>
+      </nav>
+    </div>
+  </header>
 
     <!-- Main Archive Content -->
     <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full space-y-8">
@@ -196,7 +200,7 @@ tailwind.config = {
         <section id="cvs" data-section="cvs" class="archive-section space-y-4">
             <div class="border-b border-slate-200 pb-2 flex items-center justify-between">
                 <h2 class="text-xl font-black text-slate-900">CVS ExtraCare &amp; ExtraBucks Guides</h2>
-                <a href="/rewards/" class="text-xs font-bold text-rose-600 hover:underline">Open Dedicated CVS Hub &rarr;</a>
+                <a href="/rewards/" class="text-xs font-bold text-rose-600 hover:underline">Open Dedicated CVS Section &rarr;</a>
             </div>
             <div class="grid md:grid-cols-3 gap-4">
                 <a href="/rewards/cvs-extrabucks-hacks.html" class="archive-item bg-white p-5 rounded-2xl border border-slate-200 hover:border-rose-400 shadow-2xs transition flex flex-col justify-between space-y-2">
@@ -288,7 +292,7 @@ tailwind.config = {
         <section id="credit" data-section="credit" class="archive-section space-y-4">
             <div class="border-b border-slate-200 pb-2 flex items-center justify-between">
                 <h2 class="text-xl font-black text-slate-900">Free Credit Building &amp; Utilization</h2>
-                <a href="/credit/" class="text-xs font-bold text-indigo-700 hover:underline">Open Credit Hub &rarr;</a>
+                <a href="/credit/" class="text-xs font-bold text-indigo-700 hover:underline">Open Credit Section &rarr;</a>
             </div>
             <div class="grid md:grid-cols-2 gap-4">
                 <a href="/credit/how-to-build-credit-for-free-without-security-deposit.html" class="archive-item bg-white p-5 rounded-2xl border border-slate-200 hover:border-indigo-500 shadow-2xs transition flex flex-col justify-between space-y-2">
@@ -323,7 +327,7 @@ tailwind.config = {
                 <span>&bull;</span>
                 <a href="/blog/" class="hover:text-blue-600">All Guides</a>
                 <span>&bull;</span>
-                <a href="/earn/" class="hover:text-blue-600">Earn Hub</a>
+                <a href="/earn/" class="hover:text-blue-600">Earn Section</a>
                 <span>&bull;</span>
                 <a href="/rewards/" class="hover:text-blue-600">Store Rewards</a>
                 <span>&bull;</span>

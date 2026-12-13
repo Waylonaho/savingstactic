@@ -30,8 +30,8 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
           MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
-          GEMINI_MODEL: "gemini-2.5-flash"
-          GEMINI_LITE_MODEL: "gemini-2.5-flash-lite"
+          GEMINI_MODEL: "gemini-3.6-flash"
+          GEMINI_LITE_MODEL: "gemini-3.5-flash-lite"
           GROQ_MODEL: "openai/gpt-oss-120b"
           OPENROUTER_MODEL: "openrouter/free"
           CEREBRAS_MODEL: "llama-3.3-70b"

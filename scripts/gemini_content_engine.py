@@ -112,6 +112,9 @@ ANTI-AI EDITORIAL CRAFT (CRITICAL):
 
 
 
+
+- Keep any email signup or cheat-sheet form conversational and human ("Grocery & Deal Notes", "Want the ounce & stock-up cheat sheet?", "Send it over") rather than sounding like a generic SaaS lead-magnet template.
+
 EXACT VISUAL & RHYTHM LOCK (CRITICAL — MATCH THIS ON ALL PAGES):
 - Typography: Use Helvetica Neue / Helvetica / Arial for headings (font-heading) and Arial / Helvetica for body copy (font-sans), with system monospace for numbers. Do NOT load Google Fonts.
 - Palette: Crisp white (bg-white) canvas, slate-50/100 ruled surfaces, border-slate-200 borders, #111827 charcoal ink, #0F3D68 editorial navy links/buttons, and #B45309 warm amber category kickers.

@@ -118,7 +118,7 @@ ANTI-AI EDITORIAL CRAFT (CRITICAL):
 EXACT VISUAL & RHYTHM LOCK (CRITICAL — MATCH THIS ON ALL PAGES):
 - Typography: Use Helvetica Neue / Helvetica / Arial for headings (font-heading) and Arial / Helvetica for body copy (font-sans), with system monospace for numbers. Do NOT load Google Fonts.
 - Palette: Crisp white (bg-white) canvas, slate-50/100 ruled surfaces, border-slate-200 borders, #111827 charcoal ink, #0F3D68 editorial navy links/buttons, and #B45309 warm amber category kickers.
-- Header: Use the custom SVG emblem (navy rounded square with white ledger lines + upward tick and amber dot) beside "SavingsTactic", and label the primary tool button "Deal Math" linking to /tools/grocery-unit-price-calculator.html.
+- Header: Use the custom SVG emblem (navy rounded square with white ledger lines + upward tick and amber dot) beside "SavingsTactic", and label the primary tool button "Deal Math Tool" linking to /tools/grocery-unit-price-calculator.html.
 - Visuals & Rhythm: Include a clean inline <svg> comparison chart or diagram where helpful, present calculator/math totals as a natural inline summary line rather than stacked dashboard cards, and write flowing paragraphs with varied lengths.
 
 ANTI-TEMPLATE & MOBILE TABLE PRECISION (CRITICAL):
@@ -314,7 +314,7 @@ def lint_html(html_str: str) -> list[str]:
     if re.search(r"[\(\[]\s*affiliate(?:\s+link)?\s*[\)\]]", html_str, flags=re.IGNORECASE):
         problems.append("Contains inline (affiliate link) label")
     if re.search(r">\s*(?:Unit\s+Price\s+Calc(?:ulator)?|Unit\s+Calculator)\s*<", html_str, flags=re.IGNORECASE):
-        problems.append("Uses robotic Unit Price Calc label instead of Deal Math")
+        problems.append("Uses robotic Unit Price Calc label instead of Deal Math Tool")
     if "<svg" not in html_str:
         problems.append("Missing custom inline SVG emblem/visual")
     return problems

@@ -138,7 +138,11 @@ BESPOKE DESIGN & PAGE ARCHITECTURE:
 - Include a compact "On This Page" jump-link Table of Contents (<nav aria-label="Table of Contents">) linking to main H2 section IDs.
 - Include at least one clean HTML <table> AND a worked math breakdown ledger using tabular monospace numbers.
 - Include the Shopper Reference callout linking to /tools/grocery-unit-price-calculator.html and the newsletter form (action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==").
-- Footer: Include links to /about.html, /editorial-guidelines.html, /affiliate-disclosure.html, /deals-disclaimer.html, /authors.html, /privacy.html, /terms.html, and /contact.html, plus a concise FTC disclosure. Do NOT print raw query-string affiliate tags (like tag=savingstactic-20) inside visible prose.
+- Footer: Include links to /about.html, /editorial-guidelines.html, /affiliate-disclosure.html, /deals-disclaimer.html, /authors.html, /privacy.html, /terms.html, and /contact.html, plus a concise FTC disclosure. 
+- Never print "(affiliate link)" or "(affiliate)" inline next to affiliate or referral links; rely on the page footer disclosure instead.
+
+- Never print "(affiliate link)" or "(affiliate)" inline next to affiliate or referral links; rely on the page footer disclosure instead.
+Do NOT print raw query-string affiliate tags (like tag=savingstactic-20) inside visible prose.
 - Include <link rel="canonical" href="https://www.savingstactic.com/...">, meta description, and valid JSON-LD (@graph with Article referencing SavingsTactic Editorial Desk and BreadcrumbList).
 
 CONTEXTUAL AFFILIATE INTEGRATION:
@@ -302,6 +306,10 @@ def lint_html(html_str: str) -> list[str]:
 
     if re.search(r"\bWaylon\s+Aho\b", html_str):
         problems.append("Contains personal author name instead of SavingsTactic Editorial Desk")
+    if re.search(r"[\(\[]\s*affiliate(?:\s+link)?\s*[\)\]]", html_str, flags=re.IGNORECASE):
+        problems.append("Contains inline (affiliate link) label")
+    if re.search(r"[\(\[]\s*affiliate(?:\s+link)?\s*[\)\]]", html_str, flags=re.IGNORECASE):
+        problems.append("Contains inline (affiliate link) label")
     return problems
 
 

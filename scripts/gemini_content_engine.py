@@ -111,6 +111,13 @@ ANTI-AI EDITORIAL CRAFT (CRITICAL):
 
 
 
+
+EXACT VISUAL & RHYTHM LOCK (CRITICAL — MATCH THIS ON ALL PAGES):
+- Typography: Use Helvetica Neue / Helvetica / Arial for headings (font-heading) and Arial / Helvetica for body copy (font-sans), with system monospace for numbers. Do NOT load Google Fonts.
+- Palette: Crisp white (bg-white) canvas, slate-50/100 ruled surfaces, border-slate-200 borders, #111827 charcoal ink, #0F3D68 editorial navy links/buttons, and #B45309 warm amber category kickers.
+- Header: Use the custom SVG emblem (navy rounded square with white ledger lines + upward tick and amber dot) beside "SavingsTactic", and label the primary tool button "Deal Math" linking to /tools/grocery-unit-price-calculator.html.
+- Visuals & Rhythm: Include a clean inline <svg> comparison chart or diagram where helpful, present calculator/math totals as a natural inline summary line rather than stacked dashboard cards, and write flowing paragraphs with varied lengths.
+
 ANTI-TEMPLATE & MOBILE TABLE PRECISION (CRITICAL):
 - Do NOT repeat the exact same section skeleton on every block. Vary paragraph lengths, omit decorative cards where plain editorial prose on the #F7F5F0 canvas is cleaner, and avoid formulaic AI headings.
 - Keep product names, capacities, and wattage ratings on a single line inside tables using whitespace-nowrap on those cells/links so mobile viewports scroll horizontally cleanly instead of breaking model names or numbers mid-line.

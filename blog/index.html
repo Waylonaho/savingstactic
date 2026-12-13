@@ -23,7 +23,6 @@
   "dateModified": "2026-11-28"
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
 tailwind.config = {
   theme: {
@@ -44,7 +43,11 @@ tailwind.config = {
     <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-2xs">
         <div class="max-w-6xl mx-auto px-4 py-3.5 flex justify-between items-center gap-4">
             <a href="/" class="flex items-center space-x-2.5 shrink-0">
-                <span class="bg-blue-600 text-white font-black text-lg px-2.5 py-1 rounded-lg tracking-wider">ST</span>
+                <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
+          <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="23" cy="11" r="2" fill="#F59E0B" />
+        </svg>
                 <span class="text-lg font-extrabold tracking-tight text-slate-900">Savings<span class="text-blue-600">Tactic</span></span>
             </a>
             <nav aria-label="Archive Navigation" class="flex items-center gap-4 sm:gap-5 text-xs font-bold text-slate-600">
@@ -165,7 +168,7 @@ tailwind.config = {
                 <a href="/tools/grocery-unit-price-calculator.html" class="archive-item bg-white p-5 rounded-2xl border border-slate-200 hover:border-emerald-500 shadow-2xs transition flex flex-col justify-between space-y-2">
                     <div class="space-y-1.5">
                         <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase">Unit Price Math</span>
-                        <h3 class="text-base font-bold text-slate-900">Grocery Unit Price Calculator</h3>
+                        <h3 class="text-base font-bold text-slate-900">Grocery Deal Mathulator</h3>
                         <p class="text-xs text-slate-600">Compare true unit costs across fluid ounces, pounds, paper towel sheets, and detergent loads.</p>
                     </div>
                     <span class="text-xs font-bold text-emerald-800 pt-1">Open Calculator &rarr;</span>

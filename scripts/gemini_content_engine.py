@@ -4,10 +4,11 @@ import json
 import os
 import re
 import time
+import urllib.error
 import urllib.request
-from urllib.parse import urlparse
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from urllib.parse import urlparse
 from google import genai
 from google.genai import errors, types
 
@@ -15,6 +16,8 @@ UPGRADE_BATCH_SIZE = 2
 GEMINI_SPACING_SECONDS = 18
 GROQ_SPACING_SECONDS = 2
 OPENROUTER_SPACING_SECONDS = 2
+MAX_FAILURES_PER_TARGET = 2
+
 STATE_FILE = Path("scripts/upgrade_state.json")
 AUDIT_FILE = Path("content_priority_audit.md")
 SITEMAP_FILE = Path("sitemap.xml")
@@ -25,6 +28,8 @@ ALREADY_DONE_MANUALLY = [
     "earn/how-to-get-free-target-gift-cards-target-circle.html",
     "rewards/cvs-coupon-center-not-printing.html",
 ]
+
+HANDOFF_STATE: dict[str, str] = {}
 
 AFFILIATE_POOL = {
     "coupon_wallet": {
@@ -125,6 +130,32 @@ CONTEXTUAL AFFILIATE INTEGRATION:
 
 class QuotaExceededError(Exception):
     pass
+
+
+def _is_valid_http_url(url: str) -> bool:
+    parsed = urlparse((url or "").strip())
+    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
+
+
+def _build_handoff_prompt(task_key: str, base_prompt: str, prior_note: str | None) -> str:
+    handoff_memory = HANDOFF_STATE.get(task_key, "")
+    parts = [base_prompt]
+    if handoff_memory or prior_note:
+        handoff_lines = [
+            "CONTEXT HANDOFF (model switched mid-task; preserve all established facts, numbers, and rules):",
+        ]
+        if handoff_memory:
+            handoff_lines.append(f"- Prior context/draft summary: {handoff_memory[:900]}")
+        if prior_note:
+            handoff_lines.append(f"- Switch reason / refinement note: {prior_note[:500]}")
+        parts.append("\n".join(handoff_lines))
+    return "\n\n".join(parts)
+
+
+def _record_handoff_progress(task_key: str, summary: str) -> None:
+    cleaned = " ".join((summary or "").split())
+    if cleaned:
+        HANDOFF_STATE[task_key] = cleaned[:900]
 
 
 def choose_archetype(rel_path: str) -> str:
@@ -298,15 +329,15 @@ def save_state(state: dict) -> None:
 def append_to_sitemap(rel_path: str, lastmod: str) -> None:
     if not SITEMAP_FILE.exists():
         return
-    url = f"https://www.savingstactic.com/{rel_path}"
+    url = f"[https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}"
     raw_xml = SITEMAP_FILE.read_text(encoding="utf-8")
     if url in raw_xml:
         return
 
-    ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
+    ET.register_namespace("", "[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)")
     tree = ET.parse(SITEMAP_FILE)
     root = tree.getroot()
-    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    ns = "{[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)}"
 
     url_el = ET.SubElement(root, f"{ns}url")
     loc_el = ET.SubElement(url_el, f"{ns}loc")
@@ -320,86 +351,6 @@ def append_to_sitemap(rel_path: str, lastmod: str) -> None:
 
     ET.indent(tree, space="  ")
     tree.write(SITEMAP_FILE, encoding="utf-8", xml_declaration=True)
-
-
-def _is_valid_http_url(url: str) -> bool:
-    parsed = urlparse(url.strip())
-    return parsed.scheme in ("http", "https") and bool(parsed.netloc)
-
-
-def call_groq(prompt: str, system_instruction: str | None = None, temperature: float = 0.5) -> str | None:
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if not groq_key:
-        return None
-
-    model = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip()
-    messages = []
-    if system_instruction:
-        messages.append({"role": "system", "content": system_instruction})
-    messages.append({"role": "user", "content": prompt})
-
-    payload = json.dumps({
-        "model": model,
-        "messages": messages,
-        "temperature": temperature,
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {groq_key}",
-            "User-Agent": "SavingsTactic-EditorialEngine/2.3",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            time.sleep(GROQ_SPACING_SECONDS)
-            return data["choices"][0]["message"]["content"]
-    except Exception as e:
-        print(f"Groq request fallback ({e}).")
-        return None
-
-
-def call_openrouter(prompt: str, system_instruction: str | None = None, temperature: float = 0.5) -> str | None:
-    or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
-    if not or_key:
-        return None
-
-    model = os.environ.get("OPENROUTER_MODEL", "openrouter/free").strip()
-    messages = []
-    if system_instruction:
-        messages.append({"role": "system", "content": system_instruction})
-    messages.append({"role": "user", "content": prompt})
-
-    payload = json.dumps({
-        "model": model,
-        "messages": messages,
-        "temperature": temperature,
-    }).encode("utf-8")
-
-    req = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions",
-        data=payload,
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {or_key}",
-            "HTTP-Referer": "https://www.savingstactic.com/",
-            "X-Title": "Savings Tactic Editorial Engine",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            time.sleep(OPENROUTER_SPACING_SECONDS)
-            return data["choices"][0]["message"]["content"]
-    except Exception as e:
-        print(f"OpenRouter request fallback ({e}).")
-        return None
 
 
 def call_gemini(
@@ -428,158 +379,217 @@ def call_gemini(
             raise QuotaExceededError(f"Gemini API rate/quota limit (429): {e}") from e
         raise
     time.sleep(GEMINI_SPACING_SECONDS)
-    return resp.text or ""
+    out = resp.text or ""
+    if not out.strip():
+        raise RuntimeError(f"Empty response from Gemini model {model_id}")
+    return out
 
 
-def build_deterministic_fallback_html(
+def _call_openai_compat(
     *,
-    rel_path: str,
-    title: str,
-    headline: str,
-    summary_text: str,
-    matches: list[dict],
-    today_str: str,
+    endpoint: str,
+    api_key: str,
+    model: str,
+    prompt: str,
+    system_instruction: str | None = None,
+    temperature: float = 0.5,
+    sleep_after: float = 2.0,
+    extra_headers: dict[str, str] | None = None,
 ) -> str:
-    canonical = f"https://www.savingstactic.com/{rel_path}"
-    links_html = ""
-    for m in matches[:2]:
-        rel_attr = ' target="_blank" rel="nofollow sponsored noopener"'
-        links_html += f'<p class="text-[#3E3B35] leading-relaxed">For practical setup, see <a href="{html.escape(m["url"])}"{rel_attr} class="text-[#143628] font-semibold underline">{html.escape(m["label"])}</a>. {html.escape(m["note"])}</p>'
-    if not links_html:
-        links_html = '<p class="text-[#3E3B35] leading-relaxed">Check cost per ounce or count with the <a href="/tools/grocery-unit-price-calculator.html" class="text-[#143628] font-semibold underline">Grocery Unit Price Calculator</a> before buying extra units.</p>'
+    clean_key = (api_key or "").strip()
+    clean_endpoint = (endpoint or "").strip()
+    if not clean_key or not _is_valid_http_url(clean_endpoint):
+        raise ValueError(f"Missing API key or invalid endpoint '{clean_endpoint}' for model '{model}'")
 
-    schema = {
-        "@context": "https://schema.org",
-        "@graph": [
-            {
-                "@type": "Article",
-                "headline": headline,
-                "url": canonical,
-                "datePublished": today_str,
-                "dateModified": today_str,
-                "author": {
-                    "@type": "Person",
-                    "name": "Waylon Aho",
-                    "url": "https://www.savingstactic.com/authors.html",
-                },
-            },
-            {
-                "@type": "BreadcrumbList",
-                "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.savingstactic.com/"},
-                    {"@type": "ListItem", "position": 2, "name": headline, "item": canonical},
-                ],
-            },
-        ],
+    messages = []
+    if system_instruction:
+        messages.append({"role": "system", "content": system_instruction})
+    messages.append({"role": "user", "content": prompt})
+
+    payload = json.dumps({
+        "model": model,
+        "messages": messages,
+        "temperature": temperature,
+    }).encode("utf-8")
+
+    headers = {
+        "Content-Type": "application/json",
+        "Authorization": f"Bearer {clean_key}",
+        "User-Agent": "SavingsTactic-EditorialEngine/2.5",
     }
+    if extra_headers:
+        headers.update(extra_headers)
 
-    return f"""<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{html.escape(title)}</title>
-  <meta name="description" content="{html.escape(summary_text[:155])}" />
-  <link rel="canonical" href="{canonical}" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {{
-      theme: {{
-        extend: {{
-          fontFamily: {{
-            serif: ['Fraunces', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }}
-        }}
-      }}
-    }};
-  </script>
-  <script type="application/ld+json">{json.dumps(schema, separators=(",", ":"))}</script>
-</head>
-<body class="bg-[#F7F5F0] text-[#1C1B18] font-sans antialiased">
-  <header class="sticky top-0 z-40 bg-[#F7F5F0]/95 backdrop-blur border-b border-[#1C1B18]/15">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="/" class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-[#143628]"></span>
-        <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[#143628]">Savings Tactic</span>
-      </a>
-      <nav aria-label="Primary" class="hidden md:flex items-center gap-6 text-xs font-medium text-[#4A4740]">
-        <a href="/tools/" class="hover:text-[#143628]">Calculators</a>
-        <a href="/tactics/" class="hover:text-[#143628]">Store Tactics</a>
-        <a href="/rewards/" class="hover:text-[#143628]">Store Rewards</a>
-        <a href="/earn/" class="hover:text-[#143628]">Cashback &amp; Apps</a>
-        <a href="/credit/" class="hover:text-[#143628]">Credit Math</a>
-      </nav>
-      <a href="/tools/grocery-unit-price-calculator.html" class="bg-[#143628] hover:bg-[#0E261C] text-[#F7F5F0] text-xs font-semibold px-4 py-2 rounded-full">Unit Calculator</a>
-    </div>
-  </header>
+    req = urllib.request.Request(clean_endpoint, data=payload, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    time.sleep(sleep_after)
+    choices = data.get("choices") or []
+    if not choices:
+        raise RuntimeError(f"Empty choices returned by {model}")
+    content = (choices[0].get("message") or {}).get("content") or ""
+    if not content.strip():
+        raise RuntimeError(f"Blank content returned by {model}")
+    return content
 
-  <main class="max-w-3xl mx-auto px-4 sm:px-8 py-10 sm:py-14 space-y-8">
-    <div class="space-y-4 border-b border-[#1C1B18]/15 pb-8">
-      <h1 class="font-serif text-3xl sm:text-5xl font-medium text-[#143628] tracking-[-0.02em] leading-[1.08]">{html.escape(headline)}</h1>
-      <div class="text-xs text-[#5C584F] flex flex-wrap gap-2">
-        <a href="/authors.html" class="font-semibold text-[#1C1B18] hover:text-[#143628]">By Waylon Aho</a>
-        <span>•</span>
-        <a href="/editorial-guidelines.html" class="hover:text-[#143628]">Verified by SavingsTactic Research Desk</a>
-        <span>•</span>
-        <span class="font-mono">Updated Dec 2026</span>
-      </div>
-      <p class="text-base sm:text-lg text-[#3E3B35] leading-relaxed">{html.escape(summary_text)}</p>
-    </div>
 
-    <div class="bg-white border border-[#1C1B18]/15 rounded-2xl p-5 space-y-2">
-      <div class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5C584F]">Worked Receipt &amp; Unit Math</div>
-      <p class="text-sm text-[#143628] font-mono tabular-nums">$12.00 Shelf Price − $2.00 Store/Digital Promo − $1.50 Rebate = $8.50 Net Cost</p>
-      <p class="text-xs text-[#5C584F]">Confirm coupon clip status, spend thresholds, and excluded items before paying.</p>
-    </div>
+def build_model_chain(
+    client: genai.Client | None,
+    main_model: str,
+    lite_model: str,
+    *,
+    prefer_lite: bool = False,
+    use_search: bool = True,
+) -> list[dict]:
+    chain: list[dict] = []
 
-    <section id="register-checks" class="space-y-4">
-      <h2 class="font-serif text-2xl font-medium text-[#143628]">What to Check Before Checkout</h2>
-      <p class="text-[#3E3B35] leading-relaxed">Store rules, digital clip limits, and rebate terms vary by chain and location. Checking unit cost and qualifying totals ahead of time keeps small checkout snags from turning a good deal into a mediocre one.</p>
-      <div class="overflow-x-auto bg-white border border-[#1C1B18]/15 rounded-xl">
-        <table class="w-full text-left text-sm border-collapse">
-          <thead class="bg-[#F2EFE9] text-[#5C584F] font-mono text-[11px] uppercase tracking-wider border-b border-[#1C1B18]/15">
-            <tr>
-              <th class="py-3 px-4">Checkpoint</th>
-              <th class="py-3 px-4">Practical Detail</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[#1C1B18]/10 text-[#3E3B35]">
-            <tr>
-              <td class="py-3 px-4 font-semibold text-[#1C1B18]">Unit Cost</td>
-              <td class="py-3 px-4">Compare price per ounce, count, or load in the <a href="/tools/grocery-unit-price-calculator.html" class="text-[#143628] underline">Unit Price Calculator</a>.</td>
-            </tr>
-            <tr>
-              <td class="py-3 px-4 font-semibold text-[#1C1B18]">Offer Terms</td>
-              <td class="py-3 px-4">Verify exact package size, limit per trip/account, and active dates in the store app or circular.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      {links_html}
-    </section>
-  </main>
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
+    openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
+    cerebras_key = os.environ.get("CEREBRAS_API_KEY", "").strip()
+    mistral_key = os.environ.get("MISTRAL_API_KEY", "").strip()
 
-  <footer class="bg-[#F2EFE9] text-[#5C584F] border-t border-[#1C1B18]/15 mt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-9 text-xs space-y-3">
-      <p class="text-[#5C584F]">SavingsTactic.com is an independent consumer shopping reference. Some partner, referral, and Amazon Associates links earn a commission at no extra cost to you.</p>
-      <div class="flex flex-wrap gap-4 text-[#3E3B35]">
-        <a href="/about.html" class="hover:text-[#143628]">About</a>
-        <a href="/editorial-guidelines.html" class="hover:text-[#143628]">Editorial Guidelines</a>
-        <a href="/affiliate-disclosure.html" class="hover:text-[#143628]">Affiliate Disclosure</a>
-        <a href="/deals-disclaimer.html" class="hover:text-[#143628]">Deals Disclaimer</a>
-        <a href="/authors.html" class="hover:text-[#143628]">Editorial Team</a>
-        <a href="/privacy.html" class="hover:text-[#143628]">Privacy</a>
-        <a href="/terms.html" class="hover:text-[#143628]">Terms</a>
-        <a href="/contact.html" class="hover:text-[#143628]">Contact</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
-"""
+    gemini_candidates = (
+        [lite_model, main_model, "gemini-2.5-flash-lite", "gemini-2.5-flash"]
+        if prefer_lite
+        else [main_model, lite_model, "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+    )
+    seen_gemini = set()
+    if client is not None and gemini_key:
+        for gm in gemini_candidates:
+            gm = (gm or "").strip()
+            if gm and gm not in seen_gemini:
+                seen_gemini.add(gm)
+                chain.append({
+                    "id": f"gemini:{gm}",
+                    "provider": "gemini",
+                    "model": gm,
+                    "use_search": use_search and not prefer_lite,
+                })
+
+    if cerebras_key:
+        cm = os.environ.get("CEREBRAS_MODEL", "llama-3.3-70b").strip()
+        if cm:
+            chain.append({
+                "id": f"cerebras:{cm}",
+                "provider": "openai_compat",
+                "endpoint": "[https://api.cerebras.ai/v1/chat/completions](https://api.cerebras.ai/v1/chat/completions)",
+                "api_key": cerebras_key,
+                "model": cm,
+                "sleep": 2.0,
+            })
+
+    if mistral_key:
+        mm = os.environ.get("MISTRAL_MODEL", "mistral-small-latest").strip()
+        if mm:
+            chain.append({
+                "id": f"mistral:{mm}",
+                "provider": "openai_compat",
+                "endpoint": "[https://api.mistral.ai/v1/chat/completions](https://api.mistral.ai/v1/chat/completions)",
+                "api_key": mistral_key,
+                "model": mm,
+                "sleep": 2.0,
+            })
+
+    groq_primary = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b").strip()
+    if groq_key:
+        for qm in [groq_primary, "llama-3.3-70b-versatile", "llama-3.1-8b-instant"]:
+            if qm:
+                chain.append({
+                    "id": f"groq:{qm}",
+                    "provider": "openai_compat",
+                    "endpoint": "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)",
+                    "api_key": groq_key,
+                    "model": qm,
+                    "sleep": GROQ_SPACING_SECONDS,
+                })
+
+    or_primary = os.environ.get("OPENROUTER_MODEL", "openrouter/free").strip()
+    if openrouter_key:
+        for om in [or_primary, "openrouter/free"]:
+            if om:
+                chain.append({
+                    "id": f"openrouter:{om}",
+                    "provider": "openai_compat",
+                    "endpoint": "[https://openrouter.ai/api/v1/chat/completions](https://openrouter.ai/api/v1/chat/completions)",
+                    "api_key": openrouter_key,
+                    "model": om,
+                    "sleep": OPENROUTER_SPACING_SECONDS,
+                    "extra_headers": {
+                        "HTTP-Referer": "[https://www.savingstactic.com/](https://www.savingstactic.com/)",
+                        "X-Title": "Savings Tactic Editorial Engine",
+                    },
+                })
+
+    return chain
+
+
+def run_with_rotation_and_handoff(
+    *,
+    task_key: str,
+    client: genai.Client | None,
+    chain: list[dict],
+    prompt: str,
+    system_instruction: str | None = None,
+    temperature: float = 0.55,
+    cooldown_ids: set[str] | None = None,
+    fail_counts: dict[str, int] | None = None,
+) -> tuple[str, str | None]:
+    cooldown_ids = cooldown_ids if cooldown_ids is not None else set()
+    fail_counts = fail_counts if fail_counts is not None else {}
+    switch_note: str | None = None
+
+    for target in chain:
+        tid = target["id"]
+        if tid in cooldown_ids:
+            continue
+
+        composed_prompt = _build_handoff_prompt(task_key, prompt, switch_note)
+        try:
+            if target["provider"] == "gemini":
+                text = call_gemini(
+                    client,
+                    target["model"],
+                    composed_prompt,
+                    system_instruction=system_instruction,
+                    use_search=target.get("use_search", False),
+                    temperature=temperature,
+                )
+            else:
+                text = _call_openai_compat(
+                    endpoint=target["endpoint"],
+                    api_key=target["api_key"],
+                    model=target["model"],
+                    prompt=composed_prompt,
+                    system_instruction=system_instruction,
+                    temperature=temperature,
+                    sleep_after=target.get("sleep", 2.0),
+                    extra_headers=target.get("extra_headers"),
+                )
+
+            if text and text.strip():
+                _record_handoff_progress(task_key, text[:900])
+                print(f"[{tid}] succeeded for {task_key}")
+                return text, tid
+        except Exception as exc:
+            fail_counts[tid] = fail_counts.get(tid, 0) + 1
+            err_str = str(exc)
+            is_rate_or_server = (
+                "429" in err_str
+                or "RESOURCE_EXHAUSTED" in err_str
+                or "500" in err_str
+                or "502" in err_str
+                or "503" in err_str
+                or "504" in err_str
+            )
+            if is_rate_or_server or fail_counts[tid] >= MAX_FAILURES_PER_TARGET:
+                cooldown_ids.add(tid)
+                print(f"[{tid}] cooled down after error: {err_str[:180]}")
+            else:
+                print(f"[{tid}] transient error: {err_str[:180]}")
+            switch_note = f"Previous target {tid} failed ({err_str[:140]}); continue cleanly with full context."
+
+    return "", None
 
 
 def generate_with_craft_check(
@@ -587,83 +597,81 @@ def generate_with_craft_check(
     main_model: str,
     lite_model: str,
     prompt: str,
-    fallback_meta: dict,
+    task_key: str,
+    cooldown_ids: set[str],
+    fail_counts: dict[str, int],
 ) -> str | None:
-    raw_text = ""
-    if client is not None:
-        try:
-            raw_text = call_gemini(
-                client,
-                main_model,
-                prompt,
-                system_instruction=EDITORIAL_DESIGN_SYSTEM,
-                use_search=True,
-                temperature=0.55,
-            )
-        except QuotaExceededError as qe:
-            print(f"Gemini quota hit ({qe}); cascading to Groq / OpenRouter...")
-            raw_text = ""
-
-    if not raw_text:
-        raw_text = call_groq(prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.5) or ""
-
-    if not raw_text:
-        raw_text = call_openrouter(prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.5) or ""
+    chain = build_model_chain(client, main_model, lite_model, prefer_lite=False, use_search=True)
+    raw_text, used_id = run_with_rotation_and_handoff(
+        task_key=task_key,
+        client=client,
+        chain=chain,
+        prompt=prompt,
+        system_instruction=EDITORIAL_DESIGN_SYSTEM,
+        temperature=0.55,
+        cooldown_ids=cooldown_ids,
+        fail_counts=fail_counts,
+    )
 
     candidate = extract_html(raw_text) if raw_text else ""
-    if candidate:
-        issues = lint_html(candidate)
-        if not issues:
-            return candidate
+    if not candidate:
+        print(f"All models failed or returned empty output for {task_key}; skipping write so existing content stays safe.")
+        return None
 
-        refine_prompt = f"""
+    issues = lint_html(candidate)
+    if not issues:
+        return candidate
+
+    _record_handoff_progress(task_key, candidate[:900])
+    refine_prompt = f"""
 Refine the HTML below to resolve these specific editorial and design issues while preserving all factual shopper substance, worked math, and any interactive calculator scripts:
 Issues to fix: {"; ".join(issues)}
 
 HTML TO REFINE:
 {candidate}
 """
-        refined_text = call_groq(refine_prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.4)
-        if not refined_text:
-            refined_text = call_openrouter(refine_prompt, system_instruction=EDITORIAL_DESIGN_SYSTEM, temperature=0.4)
-        if not refined_text and client is not None:
-            try:
-                refined_text = call_gemini(
-                    client,
-                    lite_model,
-                    refine_prompt,
-                    system_instruction=EDITORIAL_DESIGN_SYSTEM,
-                    use_search=False,
-                    temperature=0.4,
-                )
-            except QuotaExceededError:
-                refined_text = None
+    refined_text, _ = run_with_rotation_and_handoff(
+        task_key=f"{task_key}:refine",
+        client=client,
+        chain=chain,
+        prompt=refine_prompt,
+        system_instruction=EDITORIAL_DESIGN_SYSTEM,
+        temperature=0.4,
+        cooldown_ids=cooldown_ids,
+        fail_counts=fail_counts,
+    )
 
-        refined = extract_html(refined_text or "")
-        if "<!DOCTYPE html>" in refined and "</html>" in refined and len(refined) >= 2800:
-            return refined
+    refined = extract_html(refined_text or "")
+    if "<!DOCTYPE html>" in refined and "</html>" in refined and len(refined) >= 2800:
+        return refined
 
-    if not fallback_meta.get("allow_static_fallback", False):
-        print(f"All external model calls unavailable or rate-limited for {fallback_meta['rel_path']}; skipping write so existing page stays intact.")
-        return None
-    print(f"All external model calls unavailable or rate-limited for {fallback_meta['rel_path']}; building deterministic editorial fallback.")
-    return build_deterministic_fallback_html(**fallback_meta)
+    if "<!DOCTYPE html>" in candidate and "</html>" in candidate and len(candidate) >= 2800:
+        print(f"Refinement pass did not improve {task_key} ({'; '.join(issues)}); keeping validated candidate HTML.")
+        return candidate
+
+    print(f"Candidate HTML for {task_key} failed validation ({'; '.join(issues)}); skipping write.")
+    return None
 
 
-def upgrade_article(client: genai.Client | None, main_model: str, lite_model: str, rel_path: str, today_str: str) -> bool:
+def upgrade_article(
+    client: genai.Client | None,
+    main_model: str,
+    lite_model: str,
+    rel_path: str,
+    today_str: str,
+    cooldown_ids: set[str],
+    fail_counts: dict[str, int],
+) -> bool:
     file_path = Path(rel_path)
     original_html = file_path.read_text(encoding="utf-8", errors="ignore")
-    title_match = re.search(r"<title>(.*?)</title>", original_html, flags=re.IGNORECASE | re.DOTALL)
-    title_text = html.unescape(title_match.group(1).strip()) if title_match else f"Savings Tactic Guide | {rel_path}"
-    h1_match = re.search(r"<h1[^>]*>(.*?)</h1>", original_html, flags=re.IGNORECASE | re.DOTALL)
-    h1_text = html.unescape(re.sub(r"<[^>]+>", "", h1_match.group(1)).strip()) if h1_match else title_text.split("|")[0].strip()
+    _record_handoff_progress(rel_path, f"Upgrading existing file {rel_path}. Preserve all interactive scripts/calculators if present.")
 
     archetype = choose_archetype(rel_path)
     affiliate_matches = select_affiliate_matches(rel_path, original_html[:1500])
     affiliate_brief = format_affiliate_brief(affiliate_matches)
 
     prompt = f"""
-Upgrade `{rel_path}` (canonical URL: https://www.savingstactic.com/{rel_path}) using layout archetype: `{archetype}`.
+Upgrade `{rel_path}` (canonical URL: [https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}) using layout archetype: `{archetype}`.
 Today's date is {today_str} (label as Dec 2026).
 
 ARCHETYPE STRUCTURE:
@@ -681,19 +689,17 @@ EXISTING HTML:
 {original_html}
 """
 
-    fallback_meta = {
-        "rel_path": rel_path,
-        "title": title_text,
-        "headline": h1_text,
-        "summary_text": f"Updated guide and register math for {h1_text} on SavingsTactic.com.",
-        "matches": affiliate_matches,
-        "today_str": today_str,
-        "allow_static_fallback": False,
-    }
-
-    new_html = generate_with_craft_check(client, main_model, lite_model, prompt, fallback_meta)
+    new_html = generate_with_craft_check(
+        client,
+        main_model,
+        lite_model,
+        prompt,
+        task_key=rel_path,
+        cooldown_ids=cooldown_ids,
+        fail_counts=fail_counts,
+    )
     if not new_html:
-        print(f"Skipping write for {rel_path}: failed craft validation.")
+        print(f"Skipping write for {rel_path}: no valid AI output.")
         return False
 
     file_path.write_text(new_html, encoding="utf-8")
@@ -702,7 +708,13 @@ EXISTING HTML:
 
 
 def create_daily_longtail_article(
-    client: genai.Client | None, main_model: str, lite_model: str, existing_pages: list[str], today_str: str
+    client: genai.Client | None,
+    main_model: str,
+    lite_model: str,
+    existing_pages: list[str],
+    today_str: str,
+    cooldown_ids: set[str],
+    fail_counts: dict[str, int],
 ) -> str | None:
     existing_list = "\n".join(f"- {p}" for p in existing_pages)
 
@@ -724,19 +736,17 @@ Return ONLY valid JSON:
 Allowed values for "folder": "tactics", "rewards", "earn", or "credit".
 """
 
-    raw_plan = call_groq(plan_prompt, temperature=0.65) or call_openrouter(plan_prompt, temperature=0.65)
-    if not raw_plan and client is not None:
-        try:
-            raw_plan = call_gemini(
-                client,
-                lite_model,
-                plan_prompt,
-                system_instruction=None,
-                use_search=False,
-                temperature=0.65,
-            )
-        except QuotaExceededError:
-            raw_plan = None
+    plan_chain = build_model_chain(client, main_model, lite_model, prefer_lite=True, use_search=True)
+    raw_plan, _ = run_with_rotation_and_handoff(
+        task_key="longtail-plan",
+        client=client,
+        chain=plan_chain,
+        prompt=plan_prompt,
+        system_instruction=None,
+        temperature=0.65,
+        cooldown_ids=cooldown_ids,
+        fail_counts=fail_counts,
+    )
 
     plan = None
     if raw_plan:
@@ -744,20 +754,16 @@ Allowed values for "folder": "tactics", "rewards", "earn", or "credit".
         cleaned_plan = re.sub(r"^```json\s*", "", cleaned_plan, flags=re.IGNORECASE)
         cleaned_plan = re.sub(r"^```\s*", "", cleaned_plan)
         cleaned_plan = re.sub(r"\s*```$", "", cleaned_plan)
-        try:
-            plan = json.loads(cleaned_plan)
-        except Exception:
-            plan = None
+        json_match = re.search(r"\{.*\}", cleaned_plan, flags=re.DOTALL)
+        if json_match:
+            try:
+                plan = json.loads(json_match.group(0))
+            except Exception:
+                plan = None
 
     if not plan:
-        day_slug = f"grocery-unit-price-vs-sale-price-{today_str}"
-        plan = {
-            "folder": "tactics",
-            "slug": f"{day_slug}.html",
-            "target_keyword": "grocery unit price vs sale price",
-            "title": "Grocery Unit Price vs. Sale Price: How to Spot Real Deals | Savings Tactic",
-            "angle": "Sale tags often highlight a percentage discount while hiding a smaller package size or higher per-ounce price than a standard everyday item. This guide walks through comparing true unit cost at checkout with a clear dollar example.",
-        }
+        print("Could not generate a valid long-tail topic plan from available models; skipping new article today.")
+        return None
 
     folder = plan.get("folder", "tactics").strip().strip("/")
     if folder not in {"tactics", "rewards", "earn", "credit"}:
@@ -777,6 +783,8 @@ Allowed values for "folder": "tactics", "rewards", "earn", or "credit".
     matches = select_affiliate_matches(rel_path, hint)
     affiliate_brief = format_affiliate_brief(matches)
 
+    _record_handoff_progress(rel_path, f"Keyword: {plan.get('target_keyword')} | Angle: {plan.get('angle')}")
+
     article_prompt = f"""
 Create an authoritative, bespoke HTML guide for SavingsTactic.com using layout archetype: `{archetype}`.
 - Path: `{rel_path}`
@@ -790,19 +798,17 @@ Include ~950–1,250 words of natural narrative editorial prose, a compact Table
 {affiliate_brief}
 """
 
-    fallback_meta = {
-        "rel_path": rel_path,
-        "title": plan.get("title", "Savings Tactic Guide"),
-        "headline": plan.get("title", "Savings Tactic Guide").split("|")[0].strip(),
-        "summary_text": plan.get("angle", "Practical shopping math and checkout rules."),
-        "matches": matches,
-        "today_str": today_str,
-        "allow_static_fallback": False,
-    }
-
-    new_html = generate_with_craft_check(client, main_model, lite_model, article_prompt, fallback_meta)
+    new_html = generate_with_craft_check(
+        client,
+        main_model,
+        lite_model,
+        article_prompt,
+        task_key=rel_path,
+        cooldown_ids=cooldown_ids,
+        fail_counts=fail_counts,
+    )
     if not new_html:
-        print(f"Skipping new article {rel_path}: failed craft validation.")
+        print(f"Skipping new article {rel_path}: no valid AI output.")
         return None
 
     out_path = Path(rel_path)
@@ -815,10 +821,13 @@ Include ~950–1,250 words of natural narrative editorial prose, a compact Table
 
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    main_model = os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip()
-    lite_model = os.environ.get("GEMINI_LITE_MODEL", "gemini-3.5-flash-lite").strip()
+    main_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    lite_model = os.environ.get("GEMINI_LITE_MODEL", "gemini-2.5-flash-lite").strip()
     client = genai.Client(api_key=api_key) if api_key else None
     today_str = datetime.date.today().isoformat()
+
+    cooldown_ids: set[str] = set()
+    fail_counts: dict[str, int] = {}
 
     root = Path(".")
     state = load_state()
@@ -828,11 +837,13 @@ def main() -> None:
     batch = candidates[:UPGRADE_BATCH_SIZE]
 
     for rel_path in batch:
-        if upgrade_article(client, main_model, lite_model, rel_path, today_str):
+        if upgrade_article(client, main_model, lite_model, rel_path, today_str, cooldown_ids, fail_counts):
             upgraded_set.add(rel_path)
 
     all_pages = get_all_existing_pages(root)
-    new_article = create_daily_longtail_article(client, main_model, lite_model, all_pages, today_str)
+    new_article = create_daily_longtail_article(
+        client, main_model, lite_model, all_pages, today_str, cooldown_ids, fail_counts
+    )
     if new_article:
         state["created"].append(new_article)
         upgraded_set.add(new_article)

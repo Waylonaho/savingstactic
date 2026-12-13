@@ -17,10 +17,12 @@
     <meta name="twitter:card" content="summary">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        html { scroll-behavior: smooth; }
-        .fade-in { animation: fadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    </style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Arial, Helvetica, sans-serif; }
+  .font-sans { font-family: Arial, Helvetica, sans-serif; }
+  .font-heading, h1, h2, h3, h4, h5, h6 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .font-mono, .tabular-nums { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+</style>
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,7 +43,7 @@
       "description": "Compare grocery unit prices across ounces, pounds, grams, fluid ounces, quarts, gallons, milliliters, detergent loads, and per 100 paper sheets while saving target stock-up prices locally in your browser.",
       "publisher": {
         "@type": "Organization",
-        "name": "Savings Tactic",
+        "name": "SavingsTactic Editorial Desk",
         "url": "https://www.savingstactic.com/"
       }
     },
@@ -359,7 +361,7 @@
                 <p>Enter any two items in the calculator above and click <strong>"+ Save Winning Unit Price to My Price-Book"</strong> to build your personal benchmark list.</p>
             </div>
 
-            <div id="pb-table-wrap" class="hidden overflow-x-auto border border-slate-200 rounded-xl">
+            <div id="pb-table-wrap" class="hidden w-full overflow-x-auto border border-slate-200 rounded-xl">
                 <table class="min-w-full text-left text-xs">
                     <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b border-slate-200">
                         <tr>
@@ -383,7 +385,7 @@
                     Grocery shelf tags frequently mix units—displaying one package per <strong>ounce</strong>, the neighbor per <strong>pound</strong>, and paper goods per <strong>roll</strong> instead of per <strong>100 sheets</strong>. Use these conversion rules to spot hidden shrinkflation:
                 </p>
 
-                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                <div class="w-full overflow-x-auto border border-slate-200 rounded-xl">
                     <table class="min-w-full bg-white text-left text-xs">
                         <thead class="bg-slate-100 text-slate-900 uppercase font-bold border-b border-slate-200">
                             <tr>
@@ -441,7 +443,7 @@
             <section class="bg-slate-900 text-white rounded-2xl p-6 sm:p-7 space-y-4">
                 <div class="space-y-1.5 max-w-xl">
                     <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Free Printable Reference</span>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-white">Download the 2026 Grocery Unit Price Cheat Sheet (PDF)</h2>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">Want an easier way to compare grocery prices?</h2>
                     <p class="text-xs text-slate-300 leading-relaxed">
                         Get our 2-page printable conversion chart and stock-up target guide. Want the full editable Google Sheets &amp; Excel household workbook? <a href="https://davidboyd13.gumroad.com/l/hcwfl" target="_blank" rel="nofollow sponsored noopener" class="text-emerald-300 underline font-bold">Get the 2026 Household System ($24) &rarr;</a>
                     </p>
@@ -449,7 +451,7 @@
                 <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="flex flex-col sm:flex-row gap-2.5">
                     <input type="email" name="EMAIL" placeholder="Enter your email for instant PDF access..." required class="bg-white text-slate-900 placeholder-slate-400 text-xs font-semibold px-4 py-3 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-400 flex-grow">
                     <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-5 py-3 rounded-xl transition whitespace-nowrap">
-                        Send Free PDF &rarr;
+                        Email me the guide &rarr;
                     </button>
                 </form>
             </section>
@@ -765,7 +767,8 @@
 
         function renderPriceBook() {
             const book = getPriceBook();
-            document.getElementById('nav-pb-count').innerText = book.length;
+            const navPbCount = document.getElementById('nav-pb-count');
+            if (navPbCount) navPbCount.innerText = book.length;
             const emptyEl = document.getElementById('pb-empty');
             const wrapEl = document.getElementById('pb-table-wrap');
             const tbody = document.getElementById('pb-tbody');
@@ -778,17 +781,32 @@
 
             emptyEl.classList.add('hidden');
             wrapEl.classList.remove('hidden');
-            tbody.innerHTML = book.map(row => `
-                <tr>
-                    <td class="py-2.5 px-3.5 font-bold text-slate-900">${row.name}</td>
-                    <td class="py-2.5 px-3.5 font-mono font-bold text-emerald-700">${row.unitPrice}</td>
-                    <td class="py-2.5 px-3.5">${row.checkoutTotal}</td>
-                    <td class="py-2.5 px-3.5 text-slate-500">${row.date}</td>
-                    <td class="py-2.5 px-3.5 text-right">
-                        <button type="button" onclick="deletePriceBookItem(${row.id})" class="text-rose-600 hover:underline font-semibold">Remove</button>
-                    </td>
-                </tr>
-            `).join('');
+            tbody.replaceChildren();
+            book.forEach(row => {
+              const tr = document.createElement('tr');
+              const cols = [
+                [row.name, 'py-2.5 px-3.5 font-bold text-slate-900 whitespace-nowrap'],
+                [row.unitPrice, 'py-2.5 px-3.5 font-mono font-bold text-emerald-700 whitespace-nowrap'],
+                [row.checkoutTotal, 'py-2.5 px-3.5 whitespace-nowrap'],
+                [row.date, 'py-2.5 px-3.5 text-slate-500 whitespace-nowrap']
+              ];
+              cols.forEach(([val, cls]) => {
+                const td = document.createElement('td');
+                td.className = cls;
+                td.textContent = String(val ?? '');
+                tr.appendChild(td);
+              });
+              const act = document.createElement('td');
+              act.className = 'py-2.5 px-3.5 text-right whitespace-nowrap';
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'text-rose-600 hover:underline font-semibold';
+              btn.textContent = 'Remove';
+              btn.addEventListener('click', () => deletePriceBookItem(row.id));
+              act.appendChild(btn);
+              tr.appendChild(act);
+              tbody.appendChild(tr);
+            });
         }
 
         function loadSample(scenario) {

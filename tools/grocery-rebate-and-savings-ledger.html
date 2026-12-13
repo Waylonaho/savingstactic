@@ -37,12 +37,12 @@
       "headline": "How to Track Grocery Rebates Without Counting Money You Haven't Received",
       "author": {
         "@type": "Organization",
-        "name": "Savings Tactic Editorial Team",
+        "name": "SavingsTactic Editorial Desk",
         "url": "https://www.savingstactic.com/"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Savings Tactic",
+        "name": "SavingsTactic Editorial Desk",
         "url": "https://www.savingstactic.com/"
       },
       "datePublished": "2026-10-28",
@@ -107,8 +107,15 @@
   ]
 }
 </script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: Arial, Helvetica, sans-serif; }
+  .font-sans { font-family: Arial, Helvetica, sans-serif; }
+  .font-heading, h1, h2, h3, h4, h5, h6 { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  .font-mono, .tabular-nums { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+</style>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-slate-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
 
     <!-- Header Navigation -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
@@ -148,7 +155,7 @@
 
         <!-- INTERACTIVE REBATE & SAVINGS LEDGER -->
         <section class="bg-white border-2 border-emerald-500 rounded-3xl p-6 md:p-8 shadow-sm space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gray-200 pb-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-4">
                 <div>
                     <h2 class="text-lg font-black text-gray-900">Interactive Household Rebate Ledger</h2>
                     <p class="text-[11px] text-gray-500">Stored locally in your browser only—no receipts, bank logins, or account signups required.</p>
@@ -161,7 +168,7 @@
 
             <!-- Summary KPI Cards -->
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-                <div class="bg-gray-50 border border-gray-200 rounded-xl p-3">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
                     <span class="text-[10px] font-bold uppercase text-gray-500 block">Out-of-Pocket Paid</span>
                     <span id="kpi-oop" class="text-lg font-black text-gray-900">$0.00</span>
                     <span class="text-[10px] text-gray-400 block">Shelf minus instant coupons</span>
@@ -184,7 +191,7 @@
             </div>
 
             <!-- Add Entry Form -->
-            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 space-y-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
                 <h3 class="text-xs font-extrabold uppercase text-gray-700">Add Purchase &amp; Rebate Item</h3>
                 <div class="grid grid-cols-2 md:grid-cols-6 gap-2.5 text-xs">
                     <input type="text" id="led-store" placeholder="Store (e.g. Walmart)" class="bg-white border border-gray-300 rounded-lg p-2 font-semibold">
@@ -204,9 +211,9 @@
             </div>
 
             <!-- Ledger Table -->
-            <div class="overflow-x-auto">
-                <table class="min-w-full bg-white border border-gray-200 rounded-xl text-left text-xs">
-                    <thead class="bg-gray-100 text-gray-900 uppercase font-bold border-b border-gray-200">
+            <div class="w-full overflow-x-auto">
+                <table class="min-w-full bg-white border border-slate-200 rounded-xl text-left text-xs">
+                    <thead class="bg-gray-100 text-gray-900 uppercase font-bold border-b border-slate-200">
                         <tr>
                             <th class="py-2.5 px-3">Store &amp; Item</th>
                             <th class="py-2.5 px-3">Shelf ($)</th>
@@ -271,7 +278,7 @@
         </section>
 
         <!-- Educational Article + 3-Store Comparison -->
-        <article class="bg-white rounded-2xl border border-gray-200 p-6 md:p-10 space-y-8 text-sm text-gray-700 leading-relaxed">
+        <article class="bg-white rounded-2xl border border-slate-200 p-6 md:p-10 space-y-8 text-sm text-gray-700 leading-relaxed">
 
             <div class="space-y-3">
                 <h2 class="text-xl font-extrabold text-gray-900">1. Why You Should Never Subtract Pending Rebates From Your Grocery Budget Upfront</h2>
@@ -295,9 +302,9 @@
                     Illustrative calculation example showing how to normalize different package sizes across three store types—actual shelf prices vary by store and week.
                 </p>
 
-                <div class="overflow-x-auto">
-                    <table class="min-w-full bg-gray-50 border border-gray-200 rounded-xl text-left text-xs">
-                        <thead class="bg-gray-100 text-gray-900 uppercase font-bold border-b border-gray-200">
+                <div class="w-full overflow-x-auto">
+                    <table class="min-w-full bg-slate-50 border border-slate-200 rounded-xl text-left text-xs">
+                        <thead class="bg-gray-100 text-gray-900 uppercase font-bold border-b border-slate-200">
                             <tr>
                                 <th class="py-3 px-3">Item &amp; Base Unit</th>
                                 <th class="py-3 px-3">Store A (Discount Grocer)</th>
@@ -333,7 +340,7 @@
                 </div>
 
                 <p class="mt-2">
-                    Want to run side-by-side package math in the aisle? Open our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 font-bold hover:underline">Grocery Deal Mathulator</a> or check our <a href="/tactics/how-to-calculate-shrinkflation.html" class="text-emerald-700 font-bold hover:underline">Shrinkflation Formula Guide</a>.
+                    Want to run side-by-side package math in the aisle? Open our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 font-bold hover:underline">Grocery Deal Math Tool</a> or check our <a href="/tactics/how-to-calculate-shrinkflation.html" class="text-emerald-700 font-bold hover:underline">Shrinkflation Formula Guide</a>.
                 </p>
             </div>
 
@@ -385,7 +392,7 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
         <div class="max-w-6xl mx-auto px-4 text-center space-y-4">
             <p class="text-xs text-gray-500 max-w-3xl mx-auto leading-relaxed">
                 <strong>Advertiser &amp; Editorial Disclosure:</strong> SavingsTactic.com is an independent digital media publisher. As an Amazon Associate, SavingsTactic earns from qualifying purchases. We may also earn compensation from partner/referral links (including Rakuten, Fetch, Upside, PrizeRebel, and Gumroad). Local ledger entries stay stored in your browser. Inquiries: <a href="mailto:partners@savingstactic.com" class="underline">partners@savingstactic.com</a>.
@@ -417,7 +424,8 @@
                 return defaultEntries;
             }
             try {
-                return JSON.parse(raw);
+                const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
             } catch (e) {
                 return [];
             }
@@ -428,7 +436,10 @@
             renderLedger();
         }
 
-        function renderLedger() {
+        function escapeHTML(v) {
+  return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function renderLedger() {
             const entries = loadLedger();
             const tbody = document.getElementById('ledger-body');
             tbody.innerHTML = '';
@@ -460,7 +471,7 @@
 
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td class="py-2.5 px-3 font-bold text-gray-900">${entry.store}: ${entry.item}</td>
+                    <td class="py-2.5 px-3 font-bold text-gray-900">${escapeHTML(entry.store)}: ${escapeHTML(entry.item)}</td>
                     <td class="py-2.5 px-3">$${shelf.toFixed(2)}</td>
                     <td class="py-2.5 px-3 text-emerald-700 font-semibold">-$${coupon.toFixed(2)}</td>
                     <td class="py-2.5 px-3 font-bold text-gray-900">$${oop.toFixed(2)}</td>
@@ -526,7 +537,8 @@
             let csv = 'Store,Item,Shelf Price,Instant Coupon,Register OOP,Rebate Amount,Rebate Status\n';
             entries.forEach(e => {
                 const oop = Math.max(0, (parseFloat(e.shelf) || 0) - (parseFloat(e.coupon) || 0)).toFixed(2);
-                csv += `"${e.store}","${e.item}",${e.shelf},${e.coupon},${oop},${e.rebate},${e.status}\n`;
+                const f = x => `"${String(x ?? '').replace(/"/g, '""')}"`;
+        csv += [e.store, e.item, e.shelf, e.coupon, oop, e.rebate, e.status].map(f).join(',') + '\n';
             });
             const blob = new Blob([csv], { type: 'text/csv' });
             const url = window.URL.createObjectURL(blob);

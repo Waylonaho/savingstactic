@@ -313,6 +313,10 @@ def lint_html(html_str: str) -> list[str]:
         problems.append("Contains inline (affiliate link) label")
     if re.search(r"[\(\[]\s*affiliate(?:\s+link)?\s*[\)\]]", html_str, flags=re.IGNORECASE):
         problems.append("Contains inline (affiliate link) label")
+    if re.search(r">\s*(?:Unit\s+Price\s+Calc(?:ulator)?|Unit\s+Calculator)\s*<", html_str, flags=re.IGNORECASE):
+        problems.append("Uses robotic Unit Price Calc label instead of Deal Math")
+    if "<svg" not in html_str:
+        problems.append("Missing custom inline SVG emblem/visual")
     return problems
 
 

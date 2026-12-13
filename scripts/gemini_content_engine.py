@@ -297,15 +297,15 @@ def save_state(state: dict) -> None:
 def append_to_sitemap(rel_path: str, lastmod: str) -> None:
     if not SITEMAP_FILE.exists():
         return
-    url = f"[https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}"
+    url = f"https://www.savingstactic.com/{rel_path}"
     raw_xml = SITEMAP_FILE.read_text(encoding="utf-8")
     if url in raw_xml:
         return
 
-    ET.register_namespace("", "[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)")
+    ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     tree = ET.parse(SITEMAP_FILE)
     root = tree.getroot()
-    ns = "{[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)}"
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
     url_el = ET.SubElement(root, f"{ns}url")
     loc_el = ET.SubElement(url_el, f"{ns}loc")
@@ -339,7 +339,7 @@ def call_groq(prompt: str, system_instruction: str | None = None, temperature: f
     }).encode("utf-8")
 
     req = urllib.request.Request(
-        "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)",
+        "https://api.groq.com/openai/v1/chat/completions",
         data=payload,
         headers={
             "Content-Type": "application/json",
@@ -376,12 +376,12 @@ def call_openrouter(prompt: str, system_instruction: str | None = None, temperat
     }).encode("utf-8")
 
     req = urllib.request.Request(
-        "[https://openrouter.ai/api/v1/chat/completions](https://openrouter.ai/api/v1/chat/completions)",
+        "https://openrouter.ai/api/v1/chat/completions",
         data=payload,
         headers={
             "Content-Type": "application/json",
             "Authorization": f"Bearer {or_key}",
-            "HTTP-Referer": "[https://www.savingstactic.com/](https://www.savingstactic.com/)",
+            "HTTP-Referer": "https://www.savingstactic.com/",
             "X-Title": "Savings Tactic Editorial Engine",
         },
         method="POST",
@@ -434,7 +434,7 @@ def build_deterministic_fallback_html(
     matches: list[dict],
     today_str: str,
 ) -> str:
-    canonical = f"[https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}"
+    canonical = f"https://www.savingstactic.com/{rel_path}"
     links_html = ""
     for m in matches[:2]:
         rel_attr = ' target="_blank" rel="nofollow sponsored noopener"'
@@ -443,7 +443,7 @@ def build_deterministic_fallback_html(
         links_html = '<p class="text-[#3E3B35] leading-relaxed">Check cost per ounce or count with the <a href="/tools/grocery-unit-price-calculator.html" class="text-[#143628] font-semibold underline">Grocery Unit Price Calculator</a> before buying extra units.</p>'
 
     schema = {
-        "@context": "[https://schema.org](https://schema.org)",
+        "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "Article",
@@ -454,13 +454,13 @@ def build_deterministic_fallback_html(
                 "author": {
                     "@type": "Person",
                     "name": "Waylon Aho",
-                    "url": "[https://www.savingstactic.com/authors.html](https://www.savingstactic.com/authors.html)",
+                    "url": "https://www.savingstactic.com/authors.html",
                 },
             },
             {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
-                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "[https://www.savingstactic.com/](https://www.savingstactic.com/)"},
+                    {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.savingstactic.com/"},
                     {"@type": "ListItem", "position": 2, "name": headline, "item": canonical},
                 ],
             },
@@ -475,8 +475,8 @@ def build_deterministic_fallback_html(
   <title>{html.escape(title)}</title>
   <meta name="description" content="{html.escape(summary_text[:155])}" />
   <link rel="canonical" href="{canonical}" />
-  <link href="[https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap](https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap)" rel="stylesheet" />
-  <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {{
       theme: {{
@@ -637,6 +637,9 @@ HTML TO REFINE:
         if "<!DOCTYPE html>" in refined and "</html>" in refined and len(refined) >= 2800:
             return refined
 
+    if not fallback_meta.get("allow_static_fallback", False):
+        print(f"All external model calls unavailable or rate-limited for {fallback_meta['rel_path']}; skipping write so existing page stays intact.")
+        return None
     print(f"All external model calls unavailable or rate-limited for {fallback_meta['rel_path']}; building deterministic editorial fallback.")
     return build_deterministic_fallback_html(**fallback_meta)
 
@@ -654,7 +657,7 @@ def upgrade_article(client: genai.Client | None, main_model: str, lite_model: st
     affiliate_brief = format_affiliate_brief(affiliate_matches)
 
     prompt = f"""
-Upgrade `{rel_path}` (canonical URL: [https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}) using layout archetype: `{archetype}`.
+Upgrade `{rel_path}` (canonical URL: https://www.savingstactic.com/{rel_path}) using layout archetype: `{archetype}`.
 Today's date is {today_str} (label as Dec 2026).
 
 ARCHETYPE STRUCTURE:
@@ -679,6 +682,7 @@ EXISTING HTML:
         "summary_text": f"Updated guide and register math for {h1_text} on SavingsTactic.com.",
         "matches": affiliate_matches,
         "today_str": today_str,
+        "allow_static_fallback": False,
     }
 
     new_html = generate_with_craft_check(client, main_model, lite_model, prompt, fallback_meta)
@@ -787,6 +791,7 @@ Include ~950–1,250 words of natural narrative editorial prose, a compact Table
         "summary_text": plan.get("angle", "Practical shopping math and checkout rules."),
         "matches": matches,
         "today_str": today_str,
+        "allow_static_fallback": False,
     }
 
     new_html = generate_with_craft_check(client, main_model, lite_model, article_prompt, fallback_meta)

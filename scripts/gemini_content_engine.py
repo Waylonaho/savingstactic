@@ -329,15 +329,15 @@ def save_state(state: dict) -> None:
 def append_to_sitemap(rel_path: str, lastmod: str) -> None:
     if not SITEMAP_FILE.exists():
         return
-    url = f"[https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}"
+    url = f"https://www.savingstactic.com/{rel_path}"
     raw_xml = SITEMAP_FILE.read_text(encoding="utf-8")
     if url in raw_xml:
         return
 
-    ET.register_namespace("", "[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)")
+    ET.register_namespace("", "http://www.sitemaps.org/schemas/sitemap/0.9")
     tree = ET.parse(SITEMAP_FILE)
     root = tree.getroot()
-    ns = "{[http://www.sitemaps.org/schemas/sitemap/0.9](http://www.sitemaps.org/schemas/sitemap/0.9)}"
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
     url_el = ET.SubElement(root, f"{ns}url")
     loc_el = ET.SubElement(url_el, f"{ns}loc")
@@ -450,9 +450,9 @@ def build_model_chain(
     mistral_key = os.environ.get("MISTRAL_API_KEY", "").strip()
 
     gemini_candidates = (
-        [lite_model, main_model, "gemini-2.5-flash-lite", "gemini-2.5-flash"]
+        [lite_model, main_model, "gemini-3.5-flash-lite", "gemini-3.6-flash"]
         if prefer_lite
-        else [main_model, lite_model, "gemini-2.5-flash", "gemini-2.5-flash-lite"]
+        else [main_model, lite_model, "gemini-3.6-flash", "gemini-3.5-flash-lite"]
     )
     seen_gemini = set()
     if client is not None and gemini_key:
@@ -473,7 +473,7 @@ def build_model_chain(
             chain.append({
                 "id": f"cerebras:{cm}",
                 "provider": "openai_compat",
-                "endpoint": "[https://api.cerebras.ai/v1/chat/completions](https://api.cerebras.ai/v1/chat/completions)",
+                "endpoint": "https://api.cerebras.ai/v1/chat/completions",
                 "api_key": cerebras_key,
                 "model": cm,
                 "sleep": 2.0,
@@ -485,7 +485,7 @@ def build_model_chain(
             chain.append({
                 "id": f"mistral:{mm}",
                 "provider": "openai_compat",
-                "endpoint": "[https://api.mistral.ai/v1/chat/completions](https://api.mistral.ai/v1/chat/completions)",
+                "endpoint": "https://api.mistral.ai/v1/chat/completions",
                 "api_key": mistral_key,
                 "model": mm,
                 "sleep": 2.0,
@@ -498,7 +498,7 @@ def build_model_chain(
                 chain.append({
                     "id": f"groq:{qm}",
                     "provider": "openai_compat",
-                    "endpoint": "[https://api.groq.com/openai/v1/chat/completions](https://api.groq.com/openai/v1/chat/completions)",
+                    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
                     "api_key": groq_key,
                     "model": qm,
                     "sleep": GROQ_SPACING_SECONDS,
@@ -511,12 +511,12 @@ def build_model_chain(
                 chain.append({
                     "id": f"openrouter:{om}",
                     "provider": "openai_compat",
-                    "endpoint": "[https://openrouter.ai/api/v1/chat/completions](https://openrouter.ai/api/v1/chat/completions)",
+                    "endpoint": "https://openrouter.ai/api/v1/chat/completions",
                     "api_key": openrouter_key,
                     "model": om,
                     "sleep": OPENROUTER_SPACING_SECONDS,
                     "extra_headers": {
-                        "HTTP-Referer": "[https://www.savingstactic.com/](https://www.savingstactic.com/)",
+                        "HTTP-Referer": "https://www.savingstactic.com/",
                         "X-Title": "Savings Tactic Editorial Engine",
                     },
                 })
@@ -671,7 +671,7 @@ def upgrade_article(
     affiliate_brief = format_affiliate_brief(affiliate_matches)
 
     prompt = f"""
-Upgrade `{rel_path}` (canonical URL: [https://www.savingstactic.com/](https://www.savingstactic.com/){rel_path}) using layout archetype: `{archetype}`.
+Upgrade `{rel_path}` (canonical URL: https://www.savingstactic.com/{rel_path}) using layout archetype: `{archetype}`.
 Today's date is {today_str} (label as Dec 2026).
 
 ARCHETYPE STRUCTURE:
@@ -821,8 +821,8 @@ Include ~950–1,250 words of natural narrative editorial prose, a compact Table
 
 def main() -> None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    main_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
-    lite_model = os.environ.get("GEMINI_LITE_MODEL", "gemini-2.5-flash-lite").strip()
+    main_model = os.environ.get("GEMINI_MODEL", "gemini-3.6-flash").strip()
+    lite_model = os.environ.get("GEMINI_LITE_MODEL", "gemini-3.5-flash-lite").strip()
     client = genai.Client(api_key=api_key) if api_key else None
     today_str = datetime.date.today().isoformat()
 

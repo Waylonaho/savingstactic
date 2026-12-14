@@ -1,257 +1,327 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Stack Receipt-Scanning Apps Without Violating Terms (2026 Guide)</title>
-    <meta name="description" content="Learn how to safely stack receipt-scanning apps, cashback portals, and gas/grocery rewards without account bans—plus use our interactive payout estimator.">
-    <link rel="canonical" href="https://www.savingstactic.com/tactics/best-receipt-scanning-apps-stacked.html">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta property="og:type" content="article">
-    <meta property="og:site_name" content="Savings Tactic">
-    <meta property="og:title" content="How to Stack Receipt-Scanning Apps Without Violating Terms">
-    <meta property="og:description" content="Safe receipt-stacking rules, deduplication guardrails, and an interactive monthly rewards estimator.">
-    <meta property="og:url" content="https://www.savingstactic.com/tactics/best-receipt-scanning-apps-stacked.html">
-    <meta name="twitter:card" content="summary_large_image">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script type="application/ld+json">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Stack Receipt‑Scanning Apps Safely (Dec 2026)</title>
+  <meta name="description" content="Step‑by‑step guide to stacking receipt‑scanning apps, with unit‑price math, watch‑outs, and a live calculator.">
+  <link rel="canonical" href="https://www.savingstactic.com/tactics/best-receipt-scanning-apps-stacked.html">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F7F5F0',
+            ink: '#1C1B18',
+            ruled: '#F2EFE9',
+            forest: '#143628',
+          },
+          fontFamily: {
+            heading: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+            sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      "headline": "How to Stack Receipt-Scanning Apps Without Violating Terms (2026 Guide)",
-      "description": "Practical rules for stacking receipt-scanning rewards, shopping portals, and fuel/grocery rebates while avoiding duplicate-claim flags or account bans.",
+      "headline": "How to Stack Receipt‑Scanning Apps Safely (Dec 2026)",
+      "description": "Step‑by‑step guide to stacking receipt‑scanning apps, with unit‑price math, watch‑outs, and a live calculator.",
       "author": {
         "@type": "Organization",
-        "name": "Savings Tactic Editorial Team",
+        "name": "SavingsTactic Editorial Desk",
         "url": "https://www.savingstactic.com/"
       },
       "publisher": {
         "@type": "Organization",
-        "name": "Savings Tactic",
+        "name": "SavingsTactic",
         "url": "https://www.savingstactic.com/"
       },
-      "datePublished": "2026-12-01",
-      "dateModified": "2026-12-01"
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-14"
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.savingstactic.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Tactics",
-          "item": "https://www.savingstactic.com/tactics/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Stacking Receipt-Scanning Apps Safely",
-          "item": "https://www.savingstactic.com/tactics/best-receipt-scanning-apps-stacked.html"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Can you scan the same receipt on multiple apps without breaking terms?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "General receipt-scan or points apps often allow scanning an eligible receipt as long as you do not submit duplicate claims for the exact same manufacturer offer where terms prohibit stacking, or submit altered, shared, or third-party receipts."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What gets receipt-scanning accounts flagged or banned?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Common account flags include uploading blurry or cropped receipts, submitting receipts from other people or online orders you didn't place, using VPNs/multiple accounts on one device, and scanning high volumes of unrelated receipts rapidly."
-          }
-        }
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.savingstactic.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Tactics", "item": "https://www.savingstactic.com/tactics/" },
+        { "@type": "ListItem", "position": 3, "name": "Stacking Receipt‑Scanning Apps", "item": "https://www.savingstactic.com/tactics/best-receipt-scanning-apps-stacked.html" }
       ]
     }
   ]
 }
-</script>
+  </script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-canvas text-ink font-sans antialiased min-h-screen flex flex-col">
 
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-2.5 text-[#0F3D68] font-heading font-bold text-lg sm:text-xl tracking-tight shrink-0">
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
-          <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="23" cy="11" r="2" fill="#F59E0B" />
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-ink/10">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <a href="/" class="flex items-center gap-2.5 text-forest font-heading font-bold text-lg tracking-tight">
+        <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="3" y="4" width="26" height="24" rx="4" fill="#143628"/>
+          <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="23" cy="11" r="2" fill="#B45309"/>
         </svg>
-        <span>SavingsTactic</span>
+        SavingsTactic
       </a>
-      <a href="/tools/grocery-unit-price-calculator.html" class="sm:order-3 px-3.5 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition shrink-0">
+      <a href="/tools/grocery-unit-price-calculator.html" class="order-3 px-3.5 py-2 rounded bg-forest text-[#F7F5F0] text-sm font-bold hover:bg-forest/80 transition">
         Deal Math Tool
       </a>
-      <nav aria-label="Primary" class="w-full sm:w-auto sm:order-2 flex items-center gap-4 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-medium text-slate-700 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-        <a href="/tactics/" class="hover:text-[#0F3D68] whitespace-nowrap">Tactics</a>
-        <a href="/rewards/" class="hover:text-[#0F3D68] whitespace-nowrap">Rewards</a>
-        <a href="/earn/" class="hover:text-[#0F3D68] whitespace-nowrap">Earn</a>
-        <a href="/credit/" class="hover:text-[#0F3D68] whitespace-nowrap">Credit</a>
-        <a href="/tools/" class="hover:text-[#0F3D68] whitespace-nowrap">Tools</a>
+      <nav aria-label="Primary" class="w-full sm:w-auto flex items-center gap-4 text-sm font-medium text-ink/70 border-t sm:border-0 pt-1 sm:pt-0">
+        <a href="/tactics/" class="hover:text-forest">Tactics</a>
+        <a href="/rewards/" class="hover:text-forest">Rewards</a>
+        <a href="/earn/" class="hover:text-forest">Earn</a>
+        <a href="/credit/" class="hover:text-forest">Credit</a>
+        <a href="/tools/" class="hover:text-forest">Tools</a>
       </nav>
     </div>
   </header>
 
-    <main class="max-w-4xl mx-auto px-4 py-8 flex-grow w-full">
+  <!-- Main -->
+  <main class="flex-grow w-full">
+    <div class="max-w-3xl mx-auto px-4 py-8 space-y-6">
+      <article class="space-y-6">
 
-        <article class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-10 space-y-8">
+        <!-- Article Header -->
+        <header class="space-y-3 border-b border-ink/5 pb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-forest font-heading font-bold text-xs uppercase tracking-wider">Cashback & Rebate Stacking</span>
+            <span class="text-xs text-ink/60">Updated Dec 2026 • 8 Min Read</span>
+          </div>
+          <h1 class="text-2xl md:text-4xl font-extrabold text-ink tracking-tight">
+            How to Stack Receipt‑Scanning Apps Safely
+          </h1>
+          <p class="text-xs text-ink/50 flex items-center gap-2">
+            By <a href="/authors.html" class="text-ink hover:underline">SavingsTactic Editorial Desk</a> •
+            Verified by <a href="/editorial-guidelines.html" class="text-ink hover:underline">SavingsTactic Research Desk</a> •
+            Updated Dec 2026
+          </p>
+          <p class="text-sm text-ink/80 leading-relaxed">
+            You can stack receipt‑scanning apps without triggering bans by keeping each claim distinct, honoring manufacturer terms, and checking unit price first. Most shoppers leave $3 to $8 a month on the table by scanning a receipt into one app and stopping there. Adding a second app typically adds $1 to $4 in monthly rebates on the same grocery trip, provided you never submit the same manufacturer offer twice.
+          </p>
+        </header>
 
-            <header class="space-y-3 border-b border-gray-100 pb-6">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="bg-emerald-100 text-emerald-800 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                        Cashback &amp; Rebate Stacking
-                    </span>
-                    <span class="text-xs text-gray-500">Updated December 1, 2026 &bull; 7 Min Read</span>
-                </div>
-                <h1 class="text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
-                    How to Stack Receipt-Scanning Apps Without Violating Terms (2026 Guide)
-                </h1>
-                <p class="text-sm sm:text-base text-gray-600 leading-relaxed">
-                    Receipt apps and cashback tools turn everyday grocery and fuel runs into small steady payouts&mdash;<em>if</em> you respect offer fine print and avoid behavior that triggers account reviews. Here is how to stack them cleanly and estimate realistic monthly returns.
-                </p>
-            </header>
+        <!-- Table of Contents -->
+        <nav aria-label="Table of Contents" class="border-l-2 border-forest pl-4 space-y-2 text-sm">
+          <a href="#rules" class="block hover:underline">1 . Core Rules to Avoid Flags</a>
+          <a href="#apps" class="block hover:underline">2 . Apps & Features Comparison</a>
+          <a href="#math" class="block hover:underline">3 . Worked Receipt Math</a>
+          <a href="#watchouts" class="block hover:underline">4 . Checkout Watch‑Outs</a>
+          <a href="#calculator" class="block hover:underline">5 . Stack Estimator Calculator</a>
+        </nav>
 
-            <section class="bg-gradient-to-br from-slate-50 to-emerald-50 border-2 border-emerald-500/40 rounded-2xl p-6 space-y-5">
-                <div class="space-y-1">
-                    <span class="bg-emerald-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">Interactive Estimator</span>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 pt-1">Monthly Receipt &amp; Cashback Stack Estimator</h2>
-                    <p class="text-xs text-gray-600">Conservative baseline estimates based on typical household grocery and fuel receipts.</p>
-                </div>
+        <!-- 1. Core Rules -->
+        <section id="rules" class="space-y-4">
+          <h2 class="text-xl font-extrabold text-ink">1 . Core Rules to Avoid Flags</h2>
+          <p class="text-sm text-ink/80">
+            The biggest risk is submitting the same purchase to multiple apps that forbid overlapping rebates. Follow these three guardrails.
+          </p>
+          <p class="text-sm text-ink/80">
+            One receipt, one claim per manufacturer. If a brand offers a $0.25 rebate on a cereal box, you may claim it on Ibotta or Fetch, but not both. Submitting the same barcode to two apps is the fastest way to get flagged.
+          </p>
+          <p class="text-sm text-ink/80">
+            Keep receipts crisp and complete. Blurry or cropped receipts are flagged automatically. A clear photo of the merchant name, date, and line items is mandatory.
+          </p>
+          <p class="text-sm text-ink/80">
+            Never recycle or share receipts. Scanning a friend’s receipt or re‑uploading an old receipt is a quick path to a ban.
+          </p>
+        </section>
 
-                <div class="grid sm:grid-cols-3 gap-4">
-                    <div>
-                        <label for="weekly-groceries" class="block text-xs font-bold text-gray-700 mb-1">Weekly Grocery Spend ($)</label>
-                        <input id="weekly-groceries" type="number" min="0" step="10" value="140" oninput="calcStack()" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-xs font-bold text-gray-900">
-                    </div>
-                    <div>
-                        <label for="monthly-gas" class="block text-xs font-bold text-gray-700 mb-1">Monthly Fuel Spend ($)</label>
-                        <input id="monthly-gas" type="number" min="0" step="10" value="180" oninput="calcStack()" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-xs font-bold text-gray-900">
-                    </div>
-                    <div>
-                        <label for="portal-spend" class="block text-xs font-bold text-gray-700 mb-1">Monthly Online Portal Spend ($)</label>
-                        <input id="portal-spend" type="number" min="0" step="10" value="120" oninput="calcStack()" class="w-full bg-white border border-gray-300 rounded-xl px-3.5 py-2 text-xs font-bold text-gray-900">
-                    </div>
-                </div>
+        <!-- 2. Apps Comparison -->
+        <section id="apps" class="space-y-4">
+          <h2 class="text-xl font-extrabold text-ink">2 . Apps & Features Comparison</h2>
+          <p class="text-sm text-ink/80">
+            Not all receipt apps play by the same rules. The table below shows how the two most common stacking partners differ on daily limits and overlap policy.
+          </p>
+          <div class="w-full overflow-x-auto my-6 border border-[#1C1B18]/15 rounded">
+            <table class="min-w-[560px] w-full text-left border-collapse font-mono text-sm">
+              <thead class="bg-ruled">
+                <tr class="border-b border-ink/10">
+                  <th class="px-3 py-2 whitespace-nowrap">App</th>
+                  <th class="px-3 py-2 whitespace-nowrap">Primary Reward</th>
+                  <th class="px-3 py-2 whitespace-nowrap">Max Daily Scan</th>
+                  <th class="px-3 py-2 whitespace-nowrap">Overlap Policy</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr class="border-b border-ink/5">
+                  <td class="px-3 py-2 whitespace-nowrap"><a href="https://ibotta.onelink.me/iUfE/8cc13c64?friend_code=jiiycks" target="_blank" rel="nofollow sponsored noopener" class="text-forest font-medium hover:underline">Ibotta</a></td>
+                  <td class="px-3 py-2 whitespace-nowrap">Cashback (up to $10 / mo)</td>
+                  <td class="px-3 py-2 whitespace-nowrap">30</td>
+                  <td class="px-3 py-2 whitespace-nowrap">Allows stacking with store coupons, but not duplicate manufacturer rebates.</td>
+                </tr>
+                <tr class="border-b border-ink/5">
+                  <td class="px-3 py-2 whitespace-nowrap"><a href="https://referral.fetch.com/vvv3/referralemail" target="_blank" rel="nofollow sponsored noopener" class="text-forest font-medium hover:underline">Fetch</a></td>
+                  <td class="px-3 py-2 whitespace-nowrap">Points → Gift cards</td>
+                  <td class="px-3 py-2 whitespace-nowrap">35</td>
+                  <td class="px-3 py-2 whitespace-nowrap">Receipts only; points cannot be combined with the same brand offer on another app.</td>
+                </tr>
+                <tr class="border-b border-ink/5">
+                  <td class="px-3 py-2 whitespace-nowrap">Receipt Hog</td>
+                  <td class="px-3 py-2 whitespace-nowrap">Coins → Cash / gift cards</td>
+                  <td class="px-3 py-2 whitespace-nowrap">20</td>
+                  <td class="px-3 py-2 whitespace-nowrap">Accepts most receipts but excludes duplicate submissions across households.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-ink/80">
+            Ibotta’s referral code jiiycks is attached to the link above, but you can sign up directly and skip it. Fetch works best when paired with a separate cashback app rather than another points‑only service.
+          </p>
+        </section>
 
-                <div class="bg-slate-900 text-white rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <span class="text-xs text-slate-400 block">Estimated Monthly Stack Return</span>
-                        <span id="stack-monthly" class="text-2xl font-extrabold text-emerald-400">~$17.80 / mo</span>
-                    </div>
-                    <p class="text-[11px] text-slate-300 max-w-sm">
-                        Assumes ~1.5% points/rebate value on groceries, ~$0.05/gal equivalent on fuel, and ~2% portal cashback on eligible online orders.
-                    </p>
-                </div>
-            </section>
+        <!-- 3. Worked Receipt Math -->
+        <section id="math" class="space-y-4">
+          <h2 class="text-xl font-extrabold text-ink">3 . Worked Receipt Math</h2>
+          <p class="text-sm text-ink/80">
+            Our goal is to do the hard math to help you save money and take the confusion out of shopping. Here is what a single stacked trip looks like at the register.
+          </p>
+          <div class="w-full overflow-x-auto my-6 border border-[#1C1B18]/15 rounded">
+            <table class="min-w-[560px] w-full text-left border-collapse font-mono text-sm">
+              <thead>
+                <tr class="border-b border-ink/10">
+                  <th class="px-3 py-2 whitespace-nowrap text-left">Line</th>
+                  <th class="px-3 py-2 whitespace-nowrap text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white">
+                <tr class="border-b border-ink/5">
+                  <td class="px-3 py-2 whitespace-nowrap">Shelf price (peanut butter, 16 oz)</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-right">$5.49</td>
+                </tr>
+                <tr class="border-b border-ink/5">
+                  <td class="px-3 py-2 whitespace-nowrap">Store digital coupon</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-right">-$0.75</td>
+                </tr>
+                <tr class="border-b border-ink/5">
+                  <td class="px-3 py-2 whitespace-nowrap">Ibotta rebate</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-right">-$0.50</td>
+                </tr>
+                <tr class="border-b border-ink/5">
+                  <td class="px-3 py-2 whitespace-nowrap">Fetch points (estimated cash value)</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-right">-$0.10</td>
+                </tr>
+                <tr class="font-bold border-t border-ink/20">
+                  <td class="px-3 py-2 whitespace-nowrap">Net out-of-pocket</td>
+                  <td class="px-3 py-2 whitespace-nowrap text-right">$4.14</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm text-ink/80">
+            Unit math: $5.49 ÷ 16 oz = $0.34 per oz at shelf. After stacking, $4.14 ÷ 16 oz = $0.26 per oz. That is an $0.08 per oz effective discount before you factor in any store loyalty multiplier.
+          </p>
+          <svg class="w-full h-24 mt-4" viewBox="0 0 600 120" aria-label="Unit price comparison: shelf vs net after stacking" role="img">
+            <rect x="40" y="40" width="220" height="30" fill="#143628" rx="2"/>
+            <text x="30" y="60" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#F7F5F0">Shelf $0.34/oz</text>
+            <rect x="40" y="80" width="160" height="30" fill="#B45309" rx="2"/>
+            <text x="30" y="100" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#1C1B18">Net $0.26/oz</text>
+          </svg>
+          <p class="text-sm text-ink/80">
+            Real exceptions apply. Many apps enforce spend thresholds before a rebate posts, exclude travel or convenience‑store receipts, and trigger return clawbacks if you bring the item back after claiming. Read the offer terms before you scan.
+          </p>
+        </section>
 
-            <section class="space-y-4 text-sm text-gray-700 leading-relaxed">
-                <h2 class="text-xl font-extrabold text-gray-900">1. Five Rules to Avoid Flags, Clawbacks &amp; Bans</h2>
-                <ol class="list-decimal pl-5 space-y-2">
-                    <li><strong>Never share or recycle receipts:</strong> Only scan receipts from your own purchases. Submitting receipts from friends, trash bins, or repeat scans of the same receipt is the fastest way to get banned.</li>
-                    <li><strong>Watch overlapping manufacturer rebates:</strong> Stacking a store digital coupon with a points/receipt app is common, but claiming conflicting cash rebates on the exact same item across overlapping apps can cause rejections or reversals. See <a href="/earn/walmart-cash-vs-ibotta-stacking-rules.html" class="text-blue-600 font-semibold hover:underline">Walmart Cash vs. Ibotta Stacking Rules</a>.</li>
-                    <li><strong>Capture full, crisp receipt details:</strong> Make sure the merchant name, date, itemized lines, and total are sharp and uncropped before submitting.</li>
-                    <li><strong>One account per person &amp; device:</strong> Avoid running multiple accounts on the same phone or hiding behind VPNs during reward redemption.</li>
-                    <li><strong>Check unit price before chasing points:</strong> Never pay $1.50 extra for a small box just to earn $0.25 in points. Verify unit cost in our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-700 font-bold hover:underline">Grocery Deal Mathulator</a> first.</li>
-                </ol>
-            </section>
+        <!-- 4. Checkout Watch-Outs -->
+        <section id="watchouts" class="space-y-4">
+          <h2 class="text-xl font-extrabold text-ink">4 . Checkout Watch‑Outs</h2>
+          <p class="text-sm text-ink/80">
+            Stacking fails at the register when shoppers confuse store coupons with manufacturer rebates. A store coupon lowers the shelf price immediately; a manufacturer rebate pays you back later. You can usually use both on the same item, but you cannot claim the same manufacturer rebate in two apps.
+          </p>
+          <p class="text-sm text-ink/80">
+            Watch for minimum payout thresholds. Some apps hold your earnings until you reach $5 or $10, which means a small stack may sit idle for weeks. Receipt expiration windows are another trap—most apps want the scan within 14 days of purchase, and some brands shorten that to seven days for fresh‑food offers.
+          </p>
+          <p class="text-sm text-ink/80">
+            Return clawbacks are the most common surprise. If you return an item after the rebate posts, the app can deduct the rebate from your balance or ban the account if it detects a pattern. Keep your receipts until the return window closes.
+          </p>
+        </section>
 
-            <section class="bg-emerald-50/90 border border-emerald-200 rounded-2xl p-6 space-y-4">
-                <div class="space-y-1">
-                    <span class="bg-emerald-700 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">Reader Referral Codes &amp; Portals</span>
-                    <h2 class="text-lg sm:text-xl font-extrabold text-gray-900 pt-1">Apps &amp; Portals We Use in Our Stack</h2>
-                    <p class="text-xs text-gray-600">If you sign up for any of these services, using our referral links or codes below supports SavingsTactic at no extra cost to you:</p>
-                </div>
-
-                <div class="grid sm:grid-cols-2 gap-3 text-xs">
-                    <div class="bg-white border border-emerald-200 rounded-xl p-4 space-y-1.5">
-                        <p class="font-extrabold text-gray-900">Rakuten (Online Cash Back Portal)</p>
-                        <p class="text-gray-600">Activate browser cashback before online checkout on eligible stores.</p>
-                        <a href="https://www.rakuten.com/r/WAYLON40" target="_blank" rel="nofollow noopener" class="inline-block font-extrabold text-emerald-700 hover:underline">Join via Rakuten Invite (WAYLON40) &rarr;</a>
-                    </div>
-
-                    <div class="bg-white border border-emerald-200 rounded-xl p-4 space-y-1.5">
-                        <p class="font-extrabold text-gray-900">Fetch (Receipt Points App)</p>
-                        <p class="text-gray-600">Snap grocery and retail receipts to earn points toward gift cards.</p>
-                        <p class="font-mono font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded inline-block">Invite Code: M9PDUJ</p>
-                    </div>
-
-                    <div class="bg-white border border-emerald-200 rounded-xl p-4 space-y-1.5">
-                        <p class="font-extrabold text-gray-900">Upside (Fuel, Grocery &amp; Dining Cash Back)</p>
-                        <p class="text-gray-600">Claim per-gallon or percentage offers before paying with your card.</p>
-                        <p class="font-mono font-bold text-slate-900 bg-slate-100 px-2.5 py-1 rounded inline-block">Invite Code: 83P69</p>
-                    </div>
-
-                    <div class="bg-white border border-emerald-200 rounded-xl p-4 space-y-1.5">
-                        <p class="font-extrabold text-gray-900">Creator &amp; Video Side-Income Tools</p>
-                        <p class="text-gray-600">Repurpose clips and source royalty-free audio for content projects:</p>
-                        <div class="flex flex-wrap gap-3 pt-0.5 font-bold">
-                            <a href="https://opus.pro/?via=waylon" target="_blank" rel="nofollow noopener" class="text-blue-600 hover:underline">OpusClip &rarr;</a>
-                            <a href="https://share.epidemicsound.com/mvog5c" target="_blank" rel="nofollow noopener" class="text-blue-600 hover:underline">Epidemic Sound &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-5 md:p-6 space-y-3">
-                <span class="bg-amber-500 text-gray-900 text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">Recommended Organization</span>
-                <h2 class="text-lg font-extrabold text-gray-900">Keep Receipts Organized Until Rebates Clear</h2>
-                <p class="text-xs text-gray-700 leading-relaxed">
-                    Missing a payout usually happens when a paper receipt gets lost before a rebate posts or a return is completed. A simple pocket accordion folder or receipt organizer keeps proof of purchase intact.
-                </p>
-                <a href="https://www.amazon.com/s?k=pocket+receipt+organizer+folder&amp;tag=savingstactic-20" target="_blank" rel="sponsored nofollow noopener" class="inline-block bg-amber-400 hover:bg-amber-500 text-gray-900 font-bold text-xs py-2.5 px-4 rounded-lg shadow-sm transition">
-                    Browse Receipt Organizers on Amazon &rarr;
-                </a>
-                <p class="text-[11px] text-gray-500">As an Amazon Associate I earn from qualifying purchases.</p>
-            </section>
-
-        </article>
-
-    </main>
-
-    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
-        <div class="max-w-6xl mx-auto px-4 text-center space-y-4">
-            <p class="text-xs text-gray-500 max-w-3xl mx-auto leading-relaxed">
-                <strong>Advertiser &amp; Editorial Disclosure:</strong> SavingsTactic.com is an independent publisher. Referral links, invite codes, and Amazon Associate links may earn us a commission or bonus at no extra cost to you.
-            </p>
-            <div class="flex justify-center space-x-6 text-xs text-gray-500">
-                <a href="/" class="hover:underline font-semibold">Home</a>
-                <span>&bull;</span>
-                <a href="/earn/" class="hover:underline font-semibold">Earn Section</a>
-                <span>&bull;</span>
-                <a href="/privacy.html" class="hover:underline font-semibold">Privacy Policy</a>
-                <span>&bull;</span>
-                <a href="/terms.html" class="hover:underline font-semibold">Terms of Service</a>
+        <!-- 5. Stack Estimator Calculator -->
+        <section id="calculator" class="space-y-4 border border-ink/10 rounded bg-white p-6">
+          <h2 class="text-xl font-extrabold text-ink">5 . Stack Estimator Calculator</h2>
+          <p class="text-sm text-ink/80">Estimate monthly rebates from stacking two receipt apps on the same grocery trips.</p>
+          <form id="stack-form" class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+            <div class="flex flex-col gap-1">
+              <label class="text-ink/70">Receipts per week</label>
+              <input type="number" id="receipts" value="4" min="0" class="bg-white border border-ink/20 rounded px-3 py-2 text-ink">
             </div>
-            <p class="text-xs text-gray-400">&copy; 2026 SavingsTactic.com &mdash; All Rights Reserved.</p>
+            <div class="flex flex-col gap-1">
+              <label class="text-ink/70">Avg rebate per receipt (App 1)</label>
+              <input type="number" id="rebate1" value="0.75" step="0.01" min="0" class="bg-white border border-ink/20 rounded px-3 py-2 text-ink">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="text-ink/70">Avg rebate per receipt (App 2)</label>
+              <input type="number" id="rebate2" value="0.40" step="0.01" min="0" class="bg-white border border-ink/20 rounded px-3 py-2 text-ink">
+            </div>
+          </form>
+          <p class="mt-4 text-sm font-mono text-ink" id="calc-result">Estimated monthly total: <span id="total" class="font-bold">$0.00</span></p>
+        </section>
+
+        <!-- Shopper Reference -->
+        <div class="border border-ink/10 rounded bg-ruled p-4">
+          <p class="text-sm text-ink/80">
+            Want to check unit price before you stack? Use the <a href="/tools/grocery-unit-price-calculator.html" class="text-forest font-medium hover:underline">Deal Math Tool</a> to compare ounce cost across package sizes.
+          </p>
         </div>
-    </footer>
 
-    <script>
-        function calcStack() {
-            const g = Math.max(0, parseFloat(document.getElementById('weekly-groceries').value) || 0);
-            const gas = Math.max(0, parseFloat(document.getElementById('monthly-gas').value) || 0);
-            const portal = Math.max(0, parseFloat(document.getElementById('portal-spend').value) || 0);
+        <!-- Newsletter -->
+        <div class="border border-ink/10 rounded bg-ruled p-6">
+          <h3 class="text-sm font-extrabold text-ink uppercase tracking-wider">Grocery & Deal Notes</h3>
+          <p class="text-sm text-ink/80">Want the ounce & stock-up cheat sheet? We send short, human notes when the math changes.</p>
+          <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="mt-4 space-y-3">
+            <input type="email" name="email" placeholder="you@example.com" required class="bg-white text-[#1C1B18] placeholder-[#1C1B18]/55 border border-ink/20 rounded px-3 py-2 w-full text-sm">
+            <button type="submit" class="bg-forest text-[#F7F5F0] font-bold py-2 px-4 rounded text-sm hover:bg-forest/80 transition">Send it over</button>
+          </form>
+        </div>
 
-            const est = (g * 4.333 * 0.015) + (gas * 0.018) + (portal * 0.02);
-            document.getElementById('stack-monthly').textContent = '~$' + est.toFixed(2) + ' / mo';
-        }
-        calcStack();
-    </script>
+      </article>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-ink/10 mt-12 py-8">
+    <div class="max-w-3xl mx-auto px-4 text-xs text-ink/50 space-y-2">
+      <p>
+        <a href="/about.html" class="text-ink hover:underline">About</a> •
+        <a href="/editorial-guidelines.html" class="text-ink hover:underline">Editorial Guidelines</a> •
+        <a href="/affiliate-disclosure.html" class="text-ink hover:underline">Affiliate Disclosure</a> •
+        <a href="/deals-disclaimer.html" class="text-ink hover:underline">Deals Disclaimer</a> •
+        <a href="/authors.html" class="text-ink hover:underline">Authors</a> •
+        <a href="/privacy.html" class="text-ink hover:underline">Privacy</a> •
+        <a href="/terms.html" class="text-ink hover:underline">Terms</a> •
+        <a href="/contact.html" class="text-ink hover:underline">Contact</a>
+      </p>
+      <p>SavingsTactic may earn a commission through referral links on this site. This does not influence our math or editorial guidance.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('stack-form');
+      const receipts = document.getElementById('receipts');
+      const rebate1 = document.getElementById('rebate1');
+      const rebate2 = document.getElementById('rebate2');
+      const total = document.getElementById('total');
+
+      function update() {
+        const r = parseFloat(receipts.value) || 0;
+        const b1 = parseFloat(rebate1.value) || 0;
+        const b2 = parseFloat(rebate2.value) || 0;
+        const monthly = ((b1 + b2) * r * 4.33).toFixed(2);
+        total.textContent = '$' + monthly;
+      }
+
+      form.addEventListener('input', update);
+      update();
+    })();
+  </script>
 </body>
 </html>

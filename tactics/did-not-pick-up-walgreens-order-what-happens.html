@@ -3,213 +3,322 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <title>Did Not Pick Up Walgreens Order? What Happens to Points & Coupons (2026)</title>
     <meta name="description" content="Did not pick up your Walgreens order? Learn the 72-hour auto-void timeline, when Walgreens Cash refunds return to your balance, and how to recover clipped coupons.">
     <link rel="canonical" href="https://www.savingstactic.com/tactics/did-not-pick-up-walgreens-order-what-happens.html">
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F7F5F0',
+                        ink: '#1C1B18',
+                        inkLight: '#4A4640',
+                        forest: '#143628',
+                        forestLight: '#1E5A3D',
+                        navy: '#0F3D68',
+                        amber: '#B45309',
+                        slateBorder: '#1C1B18',
+                    },
+                    fontFamily: {
+                        heading: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
     <style>
-        .fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-        .pulse-subtle { animation: pulseGlow 2s infinite; }
-        @keyframes pulseGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.02); } }
+        .prose { @apply text-ink leading-relaxed; }
+        .prose h2 { @apply text-2xl font-heading font-semibold text-ink mt-10 mb-4 pb-2 border-b border-slateBorder/15; }
+        .prose h3 { @apply text-xl font-heading font-medium text-ink mt-8 mb-3; }
+        .prose p { @apply mb-4 text-base; }
+        .prose a { @apply text-navy underline underline-offset-2 hover:text-forest transition-colors; }
+        .prose ul { @apply list-disc pl-6 mb-4 space-y-2; }
+        .prose ol { @apply list-decimal pl-6 mb-4 space-y-2; }
+        .prose li { @apply text-base; }
+        .prose strong { @apply font-semibold; }
+        .prose em { @apply italic; }
+        .prose code { @apply font-mono text-sm bg-slateBorder/10 px-1.5 py-0.5 rounded; }
+        .prose blockquote { @apply border-l-4 border-amber pl-4 italic text-inkLight my-6; }
+        .toc-link { @apply text-navy hover:text-forest underline underline-offset-1; }
+        .table-wrap { @apply w-full overflow-x-auto my-6 border border-slateBorder/15 rounded; }
+        .ledger-table { @apply min-w-[560px] w-full text-left border-collapse; }
+        .ledger-table th { @apply bg-slateBorder/5 px-4 py-3 font-semibold text-ink border-b border-slateBorder/15 whitespace-nowrap; }
+        .ledger-table td { @apply px-4 py-3 border-b border-slateBorder/10 whitespace-nowrap; }
+        .ledger-table tr:last-child td { @apply border-b-0; }
+        .ledger-table .num { @apply font-mono tabular-nums text-right; }
+        .diagnostic-table { @apply min-w-[640px] w-full text-left border-collapse; }
+        .diagnostic-table th { @apply bg-forest text-white/85 px-4 py-3 font-semibold border-b border-forestLight whitespace-nowrap; }
+        .diagnostic-table td { @apply px-4 py-3 border-b border-slateBorder/10; }
+        .diagnostic-table tr:last-child td { @apply border-b-0; }
+        .diagnostic-table .symptom { @apply font-medium text-ink; }
+        .diagnostic-table .cause { @apply text-inkLight; }
+        .diagnostic-table .fix { @apply text-forest font-medium; }
+        .reference-strip { @apply bg-forest text-white/85 rounded-xl p-6 my-8; }
+        .reference-strip h3 { @apply text-lg font-heading font-semibold mb-3; }
+        .reference-strip a { @apply text-amber underline underline-offset-2 hover:text-amber/80; }
+        .newsletter-form { @apply bg-white border border-slateBorder/15 rounded-xl p-6 my-8; }
+        .newsletter-form input { @apply bg-white text-ink placeholder-ink/55 border border-slateBorder/20 rounded-lg px-4 py-3 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-navy; }
+        .newsletter-form button { @apply bg-navy text-white font-semibold px-5 py-3 rounded-lg hover:bg-forest transition-colors whitespace-nowrap; }
+        .byline { @apply text-sm text-inkLight mb-6 flex flex-wrap items-center gap-4; }
+        .byline a { @apply text-navy hover:text-forest underline underline-offset-1; }
+        .kicker { @apply text-xs font-semibold text-amber uppercase tracking-wider mb-2 block; }
     </style>
-    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Article",
-  "headline": "Did Not Pick Up Walgreens Order? What Happens to Points & Coupons",
-  "description": "Explaining the 72-hour pickup cancellation process at Walgreens, how redeemed Walgreens Cash is credited, and digital coupon release windows.",
-  "author": {
-    "@type": "Organization",
-    "name": "Savings Tactic Editorial Team",
-    "url": "https://www.savingstactic.com/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Savings Tactic",
-    "url": "https://www.savingstactic.com/"
-  },
-  "datePublished": "2026-10-17",
-  "dateModified": "2026-11-28"
-}
-</script>
-<!-- BreadcrumbList Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
+  "@graph": [
     {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://www.savingstactic.com/"
+      "@type": "Article",
+      "headline": "Did Not Pick Up Walgreens Order? What Happens to Points & Coupons",
+      "description": "Explaining the 72-hour pickup cancellation process at Walgreens, how redeemed Walgreens Cash is credited, and digital coupon release windows.",
+      "author": {
+        "@type": "Organization",
+        "name": "SavingsTactic Editorial Desk",
+        "url": "https://www.savingstactic.com/authors.html"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "SavingsTactic",
+        "url": "https://www.savingstactic.com/"
+      },
+      "datePublished": "2026-10-17",
+      "dateModified": "2026-12-15",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.savingstactic.com/tactics/did-not-pick-up-walgreens-order-what-happens.html"
+      }
     },
     {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Tactics",
-      "item": "https://www.savingstactic.com/tactics/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Did Not Pick Up Walgreens Order? What Happens to Points & Coupons (2026)",
-      "item": "https://www.savingstactic.com/tactics/did-not-pick-up-walgreens-order-what-happens.html"
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.savingstactic.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tactics",
+          "item": "https://www.savingstactic.com/tactics/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Did Not Pick Up Walgreens Order? What Happens to Points & Coupons",
+          "item": "https://www.savingstactic.com/tactics/did-not-pick-up-walgreens-order-what-happens.html"
+        }
+      ]
     }
   ]
 }
 </script>
 </head>
-<body class="bg-gray-50 text-gray-800 font-sans antialiased min-h-screen flex flex-col justify-between">
+<body class="bg-paper text-ink font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <a href="/" class="flex items-center gap-2.5 text-[#0F3D68] font-heading font-bold text-lg sm:text-xl tracking-tight shrink-0">
-        <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
-          <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-          <circle cx="23" cy="11" r="2" fill="#F59E0B" />
-        </svg>
-        <span>SavingsTactic</span>
-      </a>
-      <a href="/tools/grocery-unit-price-calculator.html" class="sm:order-3 px-3.5 py-2 rounded bg-[#0F3D68] text-white text-xs sm:text-sm font-bold hover:bg-[#174f85] transition shrink-0">
-        Deal Math Tool
-      </a>
-      <nav aria-label="Primary" class="w-full sm:w-auto sm:order-2 flex items-center gap-4 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-medium text-slate-700 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-        <a href="/tactics/" class="hover:text-[#0F3D68] whitespace-nowrap">Tactics</a>
-        <a href="/rewards/" class="hover:text-[#0F3D68] whitespace-nowrap">Rewards</a>
-        <a href="/earn/" class="hover:text-[#0F3D68] whitespace-nowrap">Earn</a>
-        <a href="/credit/" class="hover:text-[#0F3D68] whitespace-nowrap">Credit</a>
-        <a href="/tools/" class="hover:text-[#0F3D68] whitespace-nowrap">Tools</a>
-      </nav>
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slateBorder/15">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="/" class="flex items-center gap-2.5 text-navy font-heading font-bold text-lg sm:text-xl tracking-tight shrink-0">
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="3" y="4" width="26" height="24" rx="4" fill="#0F3D68" />
+                <path d="M9 11h14M9 16h10M16 22l3-3 4 4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="23" cy="11" r="2" fill="#F59E0B" />
+            </svg>
+            <span>SavingsTactic</span>
+        </a>
+        <a href="/tools/grocery-unit-price-calculator.html" class="sm:order-3 px-3.5 py-2 rounded bg-navy text-white text-xs sm:text-sm font-bold hover:bg-forest transition shrink-0">
+            Deal Math Tool
+        </a>
+        <nav aria-label="Primary" class="w-full sm:w-auto sm:order-2 flex items-center gap-4 sm:gap-6 overflow-x-auto text-xs sm:text-sm font-medium text-inkLight pt-1 sm:pt-0 border-t sm:border-t-0 border-slateBorder/15">
+            <a href="/tactics/" class="hover:text-navy whitespace-nowrap">Tactics</a>
+            <a href="/rewards/" class="hover:text-navy whitespace-nowrap">Rewards</a>
+            <a href="/earn/" class="hover:text-navy whitespace-nowrap">Earn</a>
+            <a href="/credit/" class="hover:text-navy whitespace-nowrap">Credit</a>
+            <a href="/tools/" class="hover:text-navy whitespace-nowrap">Tools</a>
+        </nav>
     </div>
-  </header>
+</header>
 
-    <!-- Main Content Area -->
-    <main class="max-w-3xl mx-auto px-4 py-8 flex-grow w-full">
-
-        <article class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 md:p-10 space-y-7">
-            
-            <div class="space-y-3">
-                <div class="flex items-center gap-2">
-                    <span class="bg-red-100 text-red-800 text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">
-                        Walgreens Pickup Guide
-                    </span>
-                    <span class="text-xs text-gray-400">• 5 Min Read</span>
-                </div>
-                <h1 class="text-2xl md:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">
-                    Did Not Pick Up Walgreens Order? What Happens to Points & Coupons
-                </h1>
-                <p class="text-xs text-gray-500">
-                    By Savings Tactic Editorial Team • Published October 17, 2026
-                </p>
-            </div>
-
-            <div class="text-base text-gray-700 leading-relaxed space-y-3">
-                <p>
-                    If life got in the way and you <strong>did not pick up your Walgreens order</strong>, you do not need to worry about being charged for merchandise you never received. Under official Walgreens store policy, orders are held for <strong>72 hours</strong> before the system automatically voids the transaction.
-                </p>
-                <p>
-                    While your credit or debit card authorization hold is released, what happens to your digital manufacturer coupons, spent Walgreens Cash rewards, and booster offers requires careful tracking to avoid losing deal value.
-                </p>
-            </div>
-
-            <!-- Pre-Qualification Micro Survey Widget -->
-            <!-- Clean Editorial Tool & PDF Callout -->
-<aside class="my-8 bg-slate-900 text-white rounded-2xl p-6 space-y-3">
-    <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">Free Shopper Toolkit</span>
-    <h3 class="text-lg font-extrabold text-white">Compare Unit Prices &amp; Download the 2026 Savings Cheat Sheet</h3>
-    <p class="text-xs text-slate-300 leading-relaxed">
-        Check whether a sale or coupon actually beats bulk pricing with our <a href="/tools/grocery-unit-price-calculator.html" class="text-emerald-300 underline font-bold">Free Grocery Deal Mathulator</a>, or get our 2-page printable reference sheet sent straight to your inbox:
-    </p>
-    <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="flex flex-col sm:flex-row gap-2 pt-1">
-        <input type="email" name="EMAIL" placeholder="Enter your email for the free PDF..." required class="bg-white text-slate-900 placeholder-slate-400 text-xs font-semibold px-3.5 py-2.5 rounded-xl flex-grow">
-        <button type="submit" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition whitespace-nowrap">Send Free PDF &rarr;</button>
-    </form>
-</aside>
-
-            <!-- Auto-Void Breakdown -->
-            <div class="space-y-6 text-sm text-gray-700 leading-relaxed border-t border-gray-100 pt-6">
-                <div>
-                    <h2 class="text-xl font-extrabold text-gray-900">1. What Happens to Spent Walgreens Cash?</h2>
-                    <p class="mt-2">
-                        If you redeemed $5.00 or $10.00 in Walgreens Cash to pay for part of the order, <strong>those points are refunded back to your myWalgreens account balance</strong>.
-                    </p>
-                    <p class="mt-2">
-                        However, the point restoration is not immediate. The store associate must first scan the unclaimed tote and complete the "Restock Void" procedure on their handheld terminal. Once processed, the points typically reappear in your digital wallet within <strong>24 to 48 hours</strong>.
-                    </p>
-                </div>
-
-                <div>
-                    <h2 class="text-xl font-extrabold text-gray-900">2. Will Clipped Manufacturer Coupons Return to Your App?</h2>
-                    <p class="mt-2">
-                        Yes, but with an important time constraint:
-                    </p>
-                    <ul class="list-disc pl-5 mt-2 space-y-1.5">
-                        <li><strong>System Release:</strong> Once the order is canceled, the digital manufacturer coupons attached to the UPC barcodes are unlocked and returned to your clipped list.</li>
-                        <li><strong>Expiration Risk:</strong> If a coupon expired during the 72-hour window while waiting on the shelf, the coupon will be lost permanently once unattached.</li>
-                    </ul>
-                    <p class="mt-2">
-                        For more details on manual order adjustments, review <a href="/tactics/can-you-cancel-walgreens-curbside-order-after-coupons.html" class="text-red-600 font-semibold hover:underline">Can You Cancel a Walgreens Curbside Order After Coupons Apply?</a>.
-                    </p>
-                </div>
-
-                <div>
-                    <h2 class="text-xl font-extrabold text-gray-900">3. Spend Booster Rewards Are Voided</h2>
-                    <p class="mt-2">
-                        If the order was placed to satisfy a personalized digital spend booster (such as <em>"Earn $7 WC on a $25 spend"</em>), that booster will <strong>not credit</strong> because payment was never finalized. In most cases, the booster coupon resets in your account if the promotion period is still active.
-                    </p>
-                    <p class="mt-2">
-                        To ensure your next pickup order processes correctly without dropped discounts, consult our checklist on <a href="/tactics/walgreens-digital-coupon-not-applying-pickup-order.html" class="text-red-600 font-semibold hover:underline">Walgreens Coupon Missing on a Pickup Order? Check These Rules</a>, and review account longevity terms in <a href="/tactics/when-do-walgreens-cash-rewards-expire.html" class="text-red-600 font-semibold hover:underline">When Do Walgreens Cash Rewards Expire?</a>.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Phase 3 Practical Action Checklist -->
-<section class="bg-slate-50 border border-slate-200 rounded-2xl p-5 md:p-6 space-y-3">
-    <h2 class="text-lg font-extrabold text-slate-900">Quick Action Checklist Before You Checkout</h2>
-    <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
-        <li><strong>Check Unit Price First:</strong> Compare cost per ounce, pound, or count—never let a coupon or rebate push you into a higher unit price on a bigger or brand-name pack.</li>
-        <li><strong>Clip &amp; Verify Before Entering the Store:</strong> Load digital offers ahead of time, confirm exact size/UPC eligibility in the app, and set your exact store location.</li>
-        <li><strong>Separate Register Cash From Rebates:</strong> Track what you pay out of pocket at checkout separately from pending app rebates or gift card rewards.</li>
-        <li><strong>Keep Your Receipt Until Rewards Post:</strong> Snap or save receipts right away and verify points/rebates before discarding proof of purchase.</li>
-    </ol>
-    <div class="pt-2 flex flex-wrap gap-3 text-xs font-bold">
-        <a href="/tools/grocery-unit-price-calculator.html" class="text-blue-600 hover:underline">Open Deal Mathulator &rarr;</a>
-        <a href="/tools/free-grocery-price-book-template.html" class="text-emerald-700 hover:underline">2026 Price-Book Template &rarr;</a>
-        <a href="/earn/" class="text-slate-800 hover:underline">Cashback &amp; Rewards Section &rarr;</a>
-    </div>
-</section>
-
-            <div class="bg-gray-100 rounded-xl p-4 text-xs text-gray-600 flex items-center justify-between">
-                <span>Written by <strong>Savings Tactic Editorial Team</strong></span>
-                <span>Verified for 2026 myWalgreens Pickup Systems</span>
-            </div>
-
-        </article>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
-        <div class="max-w-6xl mx-auto px-4 text-center space-y-4">
-            <p class="text-xs text-gray-500 max-w-3xl mx-auto leading-relaxed">
-                <strong>Advertiser & Editorial Disclosure:</strong> SavingsTactic.com is an independent publisher. We provide retail loyalty tutorials and referral links to third-party brand studies. We may earn a commission when you participate through sponsored links. All trademarks belong to their respective owners.
-            </p>
-            <div class="flex justify-center space-x-6 text-xs text-gray-500">
-                <a href="/" class="hover:underline font-semibold">Home</a>
+<main class="max-w-3xl mx-auto px-4 py-8 flex-grow w-full">
+    <article class="space-y-8">
+        
+        <header class="space-y-3">
+            <span class="kicker">Diagnostic Playbook</span>
+            <h1 class="text-3xl sm:text-4xl font-heading font-bold text-ink tracking-tight leading-tight">
+                Did Not Pick Up Walgreens Order? What Happens to Points & Coupons
+            </h1>
+            <div class="byline">
+                <span>By <a href="/authors.html">SavingsTactic Editorial Desk</a></span>
                 <span>•</span>
-                <a href="/privacy.html" class="hover:underline font-semibold">Privacy Policy</a>
-                <span>•</span>
-                <a href="/terms.html" class="hover:underline font-semibold">Terms of Service</a>
+                <span><a href="/editorial-guidelines.html">Verified by SavingsTactic Research Desk</a> • Updated Dec 2026</span>
             </div>
-            <p class="text-xs text-gray-400">© 2026 SavingsTactic.com — All Rights Reserved.</p>
+        </header>
+
+        <div class="prose">
+            <p>If you miss the pickup window, Walgreens automatically voids the order after 72 hours and releases any authorization hold on your card — no merchandise charge occurs. The critical variables are whether your Walgreens Cash refund posts within 48 hours, whether clipped manufacturer coupons return before their expiration dates, and whether any spend-booster progress resets or disappears.</p>
+
+            <nav aria-label="Table of Contents" class="bg-white border border-slateBorder/15 rounded-xl p-5 my-6 space-y-2">
+                <h3 class="font-heading font-semibold text-ink">On This Page</h3>
+                <ol class="list-decimal pl-5 space-y-1.5 text-sm">
+                    <li><a href="#auto-void-timeline" class="toc-link">The 72-Hour Auto-Void Timeline</a></li>
+                    <li><a href="#walgreens-cash-refund" class="toc-link">Walgreens Cash Refund Mechanics</a></li>
+                    <li><a href="#coupon-recovery" class="toc-link">Clipped Coupon Recovery & Expiration Risk</a></li>
+                    <li><a href="#spend-boosters" class="toc-link">Spend Booster & Booster Offer Handling</a></li>
+                    <li><a href="#diagnostic-table" class="toc-link">Diagnostic Table: Symptom → Cause → Fix</a></li>
+                    <li><a href="#edge-cases" class="toc-link">Register & App Edge Cases</a></li>
+                </ol>
+            </nav>
+
+            <h2 id="auto-void-timeline">The 72-Hour Auto-Void Timeline</h2>
+            <p>Walgreens holds curbside and in-store pickup orders for exactly 72 hours from the moment you receive the "Ready for Pickup" notification. At the 72-hour mark, the store associate scans the tote into the "Restock Void" workflow on their handheld terminal. That scan triggers three simultaneous events: the payment authorization is voided (so no capture posts to your card), the Walgreens Cash redemption is queued for refund, and any attached digital manufacturer coupons are detached from the order and returned to your clipped list.</p>
+            <p>If you realize you cannot pick up before the window closes, you can manually cancel in the app or website — this accelerates the refund by bypassing the overnight batch job that processes auto-voids. Manual cancellation also prevents the tote from occupying shelf space, which store managers appreciate during peak hours.</p>
+
+            <h2 id="walgreens-cash-refund">Walgreens Cash Refund Mechanics</h2>
+            <p>When you redeem Walgreens Cash (the $5, $10, or $20 increments) to pay for part of a pickup order, those points are not spent until the order is marked "Picked Up" at the register. An auto-void or manual cancellation returns the exact point balance to your myWalgreens account. The refund typically appears within 24–48 hours after the void scan, though weekends can push it to 72 hours because the loyalty ledger batch runs on business days.</p>
+            <p>One practical nuance: if you redeemed a <em>partial</em> Walgreens Cash balance (say $7 of a $10 reward) and the order voids, the full $10 returns — the system does not support partial-point consumption on voided transactions. This is a quiet advantage if you were trying to preserve a specific threshold for a future booster.</p>
+
+            <div class="table-wrap">
+                <table class="ledger-table" aria-label="Walgreens Cash refund ledger example">
+                    <thead>
+                        <tr>
+                            <th>Ledger Step</th>
+                            <th class="num">Points Before</th>
+                            <th class="num">Transaction</th>
+                            <th class="num">Points After</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Starting Balance</td>
+                            <td class="num">12,500 pts ($12.50)</td>
+                            <td class="num">—</td>
+                            <td class="num">12,500 pts</td>
+                        </tr>
+                        <tr>
+                            <td>Redeem $10 WC on Pickup Order</td>
+                            <td class="num">12,500 pts</td>
+                            <td class="num">-10,000 pts (pending)</td>
+                            <td class="num">2,500 pts (available)</td>
+                        </tr>
+                        <tr>
+                            <td>Order Auto-Voids at 72 hrs</td>
+                            <td class="num">2,500 pts</td>
+                            <td class="num">+10,000 pts (refund)</td>
+                            <td class="num">12,500 pts (restored)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="coupon-recovery">Clipped Coupon Recovery & Expiration Risk</h2>
+            <p>Digital manufacturer coupons clipped in the Walgreens app attach to specific UPCs at checkout. When an order voids, those coupons detach and return to your "Clipped" tab — <em>provided they have not expired during the hold window</em>. If a coupon's "Valid Through" date falls inside the 72-hour period, the coupon disappears permanently once the order cancels because the system treats it as expired inventory.</p>
+            <p>This is the most common value leak. A $3/1 coupon on a specific shampoo UPC that expires Tuesday will be lost if your order sits from Saturday through Tuesday. The fix: check expiration dates before placing a pickup order you might not collect, or manually cancel early to release the coupon back to your account while it's still valid.</p>
+            <p>For organizing paper coupons, ExtraBucks slips, and itemized receipts by expiration date, a simple <a href="https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20" target="_blank" rel="nofollow sponsored noopener">accordion coupon and receipt organizer wallet</a> keeps the physical side of the workflow tidy.</p>
+
+            <h2 id="spend-boosters">Spend Booster & Booster Offer Handling</h2>
+            <p>Personalized spend boosters (e.g., "Earn $7 Walgreens Cash on a $25 spend") require a completed, paid transaction to credit. An auto-voided pickup order never reaches "Paid" status, so the booster does not trigger. In most cases the booster coupon remains in your account and resets for the next qualifying order <em>if the promotion period is still active</em>. If the booster's earning window ended while the order sat on the shelf, the offer expires unused.</p>
+            <p>Stacking item-level grocery rebates on top of store sales or digital coupons can recover some of that lost booster value. <a href="https://ibotta.onelink.me/iUfE/8cc13c64?friend_code=jiiycks" target="_blank" rel="nofollow sponsored noopener">Ibotta</a> (referral code <code>jiiycks</code>) often has matching brand offers that pay independently of Walgreens' booster calendar.</p>
+
+            <h2 id="diagnostic-table">Diagnostic Table: Symptom → Cause → Fix</h2>
+            <div class="table-wrap">
+                <table class="diagnostic-table" aria-label="Diagnostic table for missed Walgreens pickup scenarios">
+                    <thead>
+                        <tr>
+                            <th class="symptom">Symptom</th>
+                            <th class="cause">Likely Cause</th>
+                            <th class="fix">Practical Fix</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="symptom">Walgreens Cash not refunded after 72+ hours</td>
+                            <td class="cause">Weekend batch delay; void scan not yet processed</td>
+                            <td class="fix">Wait one business day; then chat support with order number</td>
+                        </tr>
+                        <tr>
+                            <td class="symptom">Clipped manufacturer coupon missing from app</td>
+                            <td class="cause">Coupon expired during 72-hour hold window</td>
+                            <td class="fix">Cannot recover; check expiration before placing future pickup orders</td>
+                        </tr>
+                        <tr>
+                            <td class="symptom">Spend booster shows "Expired" after order void</td>
+                            <td class="cause">Booster earning window closed while order sat uncollected</td>
+                            <td class="fix">No retroactive credit; watch booster calendar before committing to pickup</td>
+                        </tr>
+                        <tr>
+                            <td class="symptom">Authorization hold still shows on card after 5 business days</td>
+                            <td class="cause">Bank-side hold release lag (not Walgreens)</td>
+                            <td class="fix">Contact card issuer; Walgreens void is instant on their side</td>
+                        </tr>
+                        <tr>
+                            <td class="symptom">Order shows "Picked Up" but you never collected</td>
+                            <td class="cause">Associate error: scanned wrong tote or marked picked up prematurely</td>
+                            <td class="fix">Call store immediately; ask manager to pull security footage and reverse</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2 id="edge-cases">Register & App Edge Cases</h2>
+            <p>Two scenarios trip up even experienced shoppers. First, if a store associate manually marks an order "Picked Up" without you present — sometimes done to clear queue metrics — the transaction finalizes, Walgreens Cash is consumed, coupons are burned, and the booster credits. You must call the store <em>that day</em> and ask the manager to reverse it; the register can void a "Picked Up" order within 24 hours with manager override, but after that it requires district-level escalation.</p>
+            <p>Second, the app occasionally shows a "phantom" order in your history after an auto-void — the order appears with a $0 total and a "Canceled" badge, but the Walgreens Cash line still shows as "Redeemed." This is a display bug in the loyalty ledger view; the points have already returned to your available balance. Refresh the app or log out and back in to clear the stale view.</p>
+            <p>If you're comparing unit prices across stores to decide whether a Walgreens pickup deal is worth the hassle, our <a href="/tools/grocery-unit-price-calculator.html">Grocery Unit Price Calculator</a> does the per-ounce math instantly. Our goal is to do the hard math to help you save money and take the confusion out of shopping.</p>
         </div>
-    </footer>
+
+        <aside class="reference-strip">
+            <h3>Shopper Reference</h3>
+            <p class="text-sm text-white/85 mb-4">Quick links for the next time a pickup window slips:</p>
+            <div class="flex flex-wrap gap-3 text-sm">
+                <a href="/tools/grocery-unit-price-calculator.html" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded">Deal Math Tool</a>
+                <a href="/rewards/" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded">Rewards Guides</a>
+                <a href="/tactics/" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded">Tactics Library</a>
+                <a href="/earn/" class="bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded">Cashback &amp; Rebates</a>
+            </div>
+        </aside>
+
+        <div class="newsletter-form">
+            <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+                <div>
+                    <p class="font-semibold text-ink">Grocery &amp; Deal Notes</p>
+                    <p class="text-sm text-inkLight">Want the ounce &amp; stock-up cheat sheet? We'll send the 2-page PDF plus a Saturday morning note on what's actually worth clipping.</p>
+                </div>
+                <form action="https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==" method="POST" class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                    <input type="email" name="EMAIL" placeholder="Enter your email for the free PDF..." required class="bg-white text-ink placeholder-ink/55 border border-slateBorder/20 rounded-lg px-4 py-3 text-sm w-full sm:w-64 focus:outline-none focus:ring-2 focus:ring-navy">
+                    <button type="submit" class="bg-navy text-white font-semibold px-5 py-3 rounded-lg hover:bg-forest transition-colors whitespace-nowrap">Send it over →</button>
+                </form>
+            </div>
+        </div>
+
+    </article>
+</main>
+
+<footer class="bg-white border-t border-slateBorder/15 mt-12 py-8">
+    <div class="max-w-3xl mx-auto px-4 text-center space-y-4">
+        <p class="text-xs text-inkLight max-w-3xl mx-auto leading-relaxed">
+            <strong>Advertiser &amp; Editorial Disclosure:</strong> SavingsTactic.com is an independent publisher. We provide retail loyalty tutorials and referral links to third-party brand studies. We may earn a commission when you participate through sponsored links. All trademarks belong to their respective owners.
+        </p>
+        <nav class="flex justify-center flex-wrap gap-4 text-xs text-inkLight" aria-label="Footer navigation">
+            <a href="/about.html" class="hover:underline">About</a>
+            <a href="/editorial-guidelines.html" class="hover:underline">Editorial Guidelines</a>
+            <a href="/affiliate-disclosure.html" class="hover:underline">Affiliate Disclosure</a>
+            <a href="/deals-disclaimer.html" class="hover:underline">Deals Disclaimer</a>
+            <a href="/authors.html" class="hover:underline">Authors</a>
+            <a href="/privacy.html" class="hover:underline">Privacy</a>
+            <a href="/terms.html" class="hover:underline">Terms</a>
+            <a href="/contact.html" class="hover:underline">Contact</a>
+        </nav>
+        <p class="text-xs text-ink/50">© 2026 SavingsTactic.com — All Rights Reserved.</p>
+    </div>
+</footer>
+
 </body>
 </html>

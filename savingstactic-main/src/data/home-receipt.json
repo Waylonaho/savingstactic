@@ -1,0 +1,17 @@
+{
+  "title": "RECEIPT CHECK",
+  "example": "EXAMPLE 01",
+  "shelfPrice": 18.49,
+  "storeCoupon": 3.00,
+  "rebate": 2.75,
+  "quantity": 60,
+  "unit": "oz",
+  "labels": {
+    "shelfPrice": "Shelf Price",
+    "storeCoupon": "Store/Digital Coupon",
+    "registerDue": "Register Out-of-Pocket",
+    "rebate": "Rebate/Reward (if cleared)",
+    "netCost": "Net After Rebate",
+    "unitPrice": "Unit Price ($/oz)"
+  }
+}

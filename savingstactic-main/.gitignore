@@ -1,0 +1,12 @@
+
+scripts/dump.py
+full_repo_dump*.txt
+__pycache__/
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.env*
+.DS_Store
+.vercel/

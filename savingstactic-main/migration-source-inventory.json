@@ -1,0 +1,1049 @@
+{
+  "migrated": [
+    {
+      "source": "about.html",
+      "section": "legal",
+      "slug": "about.html",
+      "title": "About Savings Tactic",
+      "description_chars": 148,
+      "affiliate": false
+    },
+    {
+      "source": "affiliate-disclosure.html",
+      "section": "legal",
+      "slug": "affiliate-disclosure.html",
+      "title": "Affiliate & Referral Disclosure",
+      "description_chars": 147,
+      "affiliate": false
+    },
+    {
+      "source": "authors.html",
+      "section": "legal",
+      "slug": "authors.html",
+      "title": "Editorial Team & Contributors",
+      "description_chars": 150,
+      "affiliate": false
+    },
+    {
+      "source": "contact.html",
+      "section": "legal",
+      "slug": "contact.html",
+      "title": "Contact Savings Tactic",
+      "description_chars": 140,
+      "affiliate": false
+    },
+    {
+      "source": "credit/how-to-build-credit-for-free-without-security-deposit.html",
+      "section": "credit",
+      "slug": "how-to-build-credit-for-free-without-security-deposit.html",
+      "title": "How to Build Credit for Free Without a Security Deposit (2026 Step-by-Step Guide)",
+      "description_chars": 157,
+      "affiliate": false
+    },
+    {
+      "source": "deals-disclaimer.html",
+      "section": "legal",
+      "slug": "deals-disclaimer.html",
+      "title": "Store Policies, Coupons & Offers Disclaimer",
+      "description_chars": 155,
+      "affiliate": false
+    },
+    {
+      "source": "downloads/grocery-cheat-sheet.html",
+      "section": "downloads",
+      "slug": "grocery-cheat-sheet.html",
+      "title": "Stop Overpaying for Groceries & Household Essentials.",
+      "description_chars": 155,
+      "affiliate": false
+    },
+    {
+      "source": "earn/how-to-get-free-publix-gift-cards-legit.html",
+      "section": "earn",
+      "slug": "how-to-get-free-publix-gift-cards-legit.html",
+      "title": "How to Get Free Publix Gift Cards Legit: 2026 Shopper's Guide",
+      "description_chars": 159,
+      "affiliate": true
+    },
+    {
+      "source": "earn/how-to-get-free-target-gift-cards-target-circle.html",
+      "section": "earn",
+      "slug": "how-to-get-free-target-gift-cards-target-circle.html",
+      "title": "How Target Gift Card Promos & Target Circle Stacking Work",
+      "description_chars": 151,
+      "affiliate": true
+    },
+    {
+      "source": "earn/ibotta-freebies-moneymakers-this-week.html",
+      "section": "earn",
+      "slug": "ibotta-freebies-moneymakers-this-week.html",
+      "title": "Best Ibotta Deals & Freebies This Week: 2026 Moneymakers",
+      "description_chars": 154,
+      "affiliate": true
+    },
+    {
+      "source": "earn/ibotta-vs-fetch-for-grocery-receipts.html",
+      "section": "earn",
+      "slug": "ibotta-vs-fetch-for-grocery-receipts.html",
+      "title": "Ibotta vs. Fetch for Grocery Receipts: Which Pays More in 2026?",
+      "description_chars": 146,
+      "affiliate": true
+    },
+    {
+      "source": "earn/legit-consumer-panel-rewards-reviews.html",
+      "section": "earn",
+      "slug": "legit-consumer-panel-rewards-reviews.html",
+      "title": "Legit Consumer Panel Rewards Reviews: What Programs Are Worth It?",
+      "description_chars": 153,
+      "affiliate": true
+    },
+    {
+      "source": "earn/receipt-apps-vs-consumer-panels.html",
+      "section": "earn",
+      "slug": "receipt-apps-vs-consumer-panels.html",
+      "title": "Receipt Scanning Apps vs. Consumer Opinion Panels: Which Pays Faster?",
+      "description_chars": 144,
+      "affiliate": false
+    },
+    {
+      "source": "earn/target-circle-360-vs-free-target-circle.html",
+      "section": "earn",
+      "slug": "target-circle-360-vs-free-target-circle.html",
+      "title": "Target Circle 360 vs Free Target Circle: Is the $99 Membership Worth It?",
+      "description_chars": 160,
+      "affiliate": false
+    },
+    {
+      "source": "earn/walmart-cash-and-ibotta-together.html",
+      "section": "earn",
+      "slug": "walmart-cash-and-ibotta-together.html",
+      "title": "Walmart Cash and Ibotta Together: Can You Stack Rebates in 2026?",
+      "description_chars": 150,
+      "affiliate": true
+    },
+    {
+      "source": "editorial-guidelines.html",
+      "section": "legal",
+      "slug": "editorial-guidelines.html",
+      "title": "Editorial Guidelines & Fact-Checking Process",
+      "description_chars": 145,
+      "affiliate": false
+    },
+    {
+      "source": "privacy.html",
+      "section": "legal",
+      "slug": "privacy.html",
+      "title": "Privacy Policy",
+      "description_chars": 155,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/can-you-use-cvs-extrabucks-on-gift-cards.html",
+      "section": "rewards",
+      "slug": "can-you-use-cvs-extrabucks-on-gift-cards.html",
+      "title": "Can You Use CVS ExtraBucks on Gift Cards? 2026 Exclusion Rules",
+      "description_chars": 146,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-98-percent-rule-calculator.html",
+      "section": "rewards",
+      "slug": "cvs-98-percent-rule-calculator.html",
+      "title": "CVS 98% Rule & ExtraBucks Spend-Threshold Calculator",
+      "description_chars": 151,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-clearance-markdown-schedule.html",
+      "section": "rewards",
+      "slug": "cvs-clearance-markdown-schedule.html",
+      "title": "CVS Clearance Markdown Schedule 2026: Seasonal Drops, Planogram Resets & Scanner Hacks",
+      "description_chars": 150,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-coupon-center-not-printing.html",
+      "section": "rewards",
+      "slug": "cvs-coupon-center-not-printing.html",
+      "title": "CVS Coupon Center Not Printing? How to Still Use Your Deals",
+      "description_chars": 153,
+      "affiliate": true
+    },
+    {
+      "source": "rewards/cvs-digital-coupon-not-working.html",
+      "section": "rewards",
+      "slug": "cvs-digital-coupon-not-working.html",
+      "title": "CVS Digital Coupon Not Working? A Receipt-First Troubleshooting Guide",
+      "description_chars": 156,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-extrabucks-expired-what-to-do.html",
+      "section": "rewards",
+      "slug": "cvs-extrabucks-expired-what-to-do.html",
+      "title": "CVS ExtraBucks Expired? What to Do Before You Give Up",
+      "description_chars": 143,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-extrabucks-hacks.html",
+      "section": "rewards",
+      "slug": "cvs-extrabucks-hacks.html",
+      "title": "CVS ExtraBucks Hacks 2026: How to Roll Rewards & Stack Coupons for $0 Out-of-Pocket",
+      "description_chars": 151,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-extrabucks-not-printing-self-checkout.html",
+      "section": "rewards",
+      "slug": "cvs-extrabucks-not-printing-self-checkout.html",
+      "title": "CVS ExtraBucks Not Printing at Self-Checkout? What to Check",
+      "description_chars": 144,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-extracare-vs-walgreens-rewards.html",
+      "section": "rewards",
+      "slug": "cvs-extracare-vs-walgreens-rewards.html",
+      "title": "CVS ExtraCare vs. myWalgreens Rewards: Which Drugstore Program Wins in 2026?",
+      "description_chars": 146,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/cvs-returns-extrabucks-reversed.html",
+      "section": "rewards",
+      "slug": "cvs-returns-extrabucks-reversed.html",
+      "title": "What Happens to CVS ExtraBucks When You Return an Item?",
+      "description_chars": 159,
+      "affiliate": false
+    },
+    {
+      "source": "rewards/do-cvs-coupons-count-toward-extrabucks-spend-deals.html",
+      "section": "rewards",
+      "slug": "do-cvs-coupons-count-toward-extrabucks-spend-deals.html",
+      "title": "Do CVS Coupons Count Toward ExtraBucks Spend Deals? (2026 POS Rules + 98% Calculator)",
+      "description_chars": 146,
+      "affiliate": true
+    },
+    {
+      "source": "rewards/how-to-get-cvs-extrabucks-back-after-refund.html",
+      "section": "rewards",
+      "slug": "how-to-get-cvs-extrabucks-back-after-refund.html",
+      "title": "CVS Returns & ExtraBucks: How Refunds & Reissued Rewards Work",
+      "description_chars": 153,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/best-budget-solar-generators-power-outage.html",
+      "section": "tactics",
+      "slug": "best-budget-solar-generators-power-outage.html",
+      "title": "Will a Budget Solar Generator Keep Your Fridge Cold?",
+      "description_chars": 158,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/best-receipt-scanning-apps-stacked.html",
+      "section": "tactics",
+      "slug": "best-receipt-scanning-apps-stacked.html",
+      "title": "How to Stack Receipt‑Scanning Apps Safely",
+      "description_chars": 159,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/can-you-cancel-walgreens-curbside-order-after-coupons.html",
+      "section": "tactics",
+      "slug": "can-you-cancel-walgreens-curbside-order-after-coupons.html",
+      "title": "Can You Cancel a Walgreens Curbside Order After Coupons Apply?",
+      "description_chars": 155,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/can-you-stack-manufacturer-coupons-with-ibotta-walmart-pickup.html",
+      "section": "tactics",
+      "slug": "can-you-stack-manufacturer-coupons-with-ibotta-walmart-pickup.html",
+      "title": "Can You Stack Manufacturer Coupons with Ibotta on Walmart Pickup Orders?",
+      "description_chars": 149,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/can-you-stack-target-circle-offers-on-instacart-grocery-delivery.html",
+      "section": "tactics",
+      "slug": "can-you-stack-target-circle-offers-on-instacart-grocery-delivery.html",
+      "title": "Can You Stack Target Circle Offers On Instacart Grocery Delivery?",
+      "description_chars": 152,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/can-you-use-paper-and-digital-coupons-together-publix.html",
+      "section": "tactics",
+      "slug": "can-you-use-paper-and-digital-coupons-together-publix.html",
+      "title": "Can You Use Paper and Digital Coupons Together at Publix?",
+      "description_chars": 145,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/did-not-pick-up-walgreens-order-what-happens.html",
+      "section": "tactics",
+      "slug": "did-not-pick-up-walgreens-order-what-happens.html",
+      "title": "Did Not Pick Up Walgreens Order? What Happens to Points & Coupons",
+      "description_chars": 150,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/digital-coupon-not-working.html",
+      "section": "tactics",
+      "slug": "digital-coupon-not-working.html",
+      "title": "Digital Coupon Not Working? Quick Diagnostic & Fixes",
+      "description_chars": 158,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/does-aldi-take-coupons-or-price-match.html",
+      "section": "tactics",
+      "slug": "does-aldi-take-coupons-or-price-match.html",
+      "title": "Does ALDI Take Coupons or Price Match? 2026 Policy Breakdown",
+      "description_chars": 145,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/does-sams-club-take-manufacturer-coupons.html",
+      "section": "tactics",
+      "slug": "does-sams-club-take-manufacturer-coupons.html",
+      "title": "Does Sam's Club Take Manufacturer Coupons? (Dec 2026)",
+      "description_chars": 150,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/dollar-general-app-price-higher-at-checkout.html",
+      "section": "tactics",
+      "slug": "dollar-general-app-price-higher-at-checkout.html",
+      "title": "Dollar General App Price Higher at Checkout? How to Get the Shelf Price",
+      "description_chars": 158,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/dollar-general-penny-shopping-clearance-list.html",
+      "section": "tactics",
+      "slug": "dollar-general-penny-shopping-clearance-list.html",
+      "title": "Dollar General Penny Shopping List 2026: Clearance Dot Schedule & How to Find $0.01 Items",
+      "description_chars": 150,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "section": "tactics",
+      "slug": "gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "title": "GTA 6 212 GB Storage Fix (2026): Best PS5 NVMe SSDs & Xbox Expansion Cards Before Launch",
+      "description_chars": 147,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/how-do-kroger-fuel-points-work.html",
+      "section": "tactics",
+      "slug": "how-do-kroger-fuel-points-work.html",
+      "title": "How Do Kroger Fuel Points Work? 2026 Gas Savings Breakdown",
+      "description_chars": 146,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/how-to-calculate-shrinkflation.html",
+      "section": "tactics",
+      "slug": "how-to-calculate-shrinkflation.html",
+      "title": "How to Calculate Shrinkflation: The Math Behind Smaller Packaging and Higher Unit Costs",
+      "description_chars": 156,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "section": "tactics",
+      "slug": "how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "title": "How to Get GTA 6 Cheaper at Launch (2026): Gift Card Stacking & Cashback Hacks",
+      "description_chars": 155,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/how-to-roll-walgreens-register-rewards.html",
+      "section": "tactics",
+      "slug": "how-to-roll-walgreens-register-rewards.html",
+      "title": "How to Roll Walgreens Register Rewards Without Voiding New Coupons",
+      "description_chars": 154,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/how-to-use-ibotta-on-kroger-pickup-receipts.html",
+      "section": "tactics",
+      "slug": "how-to-use-ibotta-on-kroger-pickup-receipts.html",
+      "title": "How to Use Ibotta on Kroger Pickup Receipts",
+      "description_chars": 155,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/how-to-use-walgreens-cash-on-spend-deals.html",
+      "section": "tactics",
+      "slug": "how-to-use-walgreens-cash-on-spend-deals.html",
+      "title": "How to Use Walgreens Cash on Spend Deals: The 2026 Stacking Rules",
+      "description_chars": 158,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/kroger-digital-coupons-not-working.html",
+      "section": "tactics",
+      "slug": "kroger-digital-coupons-not-working.html",
+      "title": "Kroger Digital Coupons Not Working at Checkout? How to Fix It",
+      "description_chars": 150,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/kroger-pickup-substitute-item-digital-coupon-not-applied.html",
+      "section": "tactics",
+      "slug": "kroger-pickup-substitute-item-digital-coupon-not-applied.html",
+      "title": "Kroger Pickup Substitute Item Digital Coupon Not Applied",
+      "description_chars": 160,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/pickup-vs-in-store-digital-coupon-rules.html",
+      "section": "tactics",
+      "slug": "pickup-vs-in-store-digital-coupon-rules.html",
+      "title": "Do Pickup and Delivery Orders Follow the Same Digital Coupon Rules as In-Store?",
+      "description_chars": 157,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/publix-bogo-coupon-stacking.html",
+      "section": "tactics",
+      "slug": "publix-bogo-coupon-stacking.html",
+      "title": "Publix BOGO Coupon Stacking: 2026 Weekly Ad Matching Checklist",
+      "description_chars": 146,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/stretch-grocery-budget-gift-cards.html",
+      "section": "tactics",
+      "slug": "stretch-grocery-budget-gift-cards.html",
+      "title": "How to Stretch Your Grocery Budget With Discounted Gift Cards (2026 Stacking Guide)",
+      "description_chars": 153,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/target-circle-360-delivery-fees-and-digital-coupons.html",
+      "section": "tactics",
+      "slug": "target-circle-360-delivery-fees-and-digital-coupons.html",
+      "title": "Can You Use Target Circle Digital Coupons on Target Circle 360 Delivery Orders?",
+      "description_chars": 153,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/upside-app-not-tracking-gas-cash-back.html",
+      "section": "tactics",
+      "slug": "upside-app-not-tracking-gas-cash-back.html",
+      "title": "Upside App Not Tracking Gas Cash Back? 5 Receipt & Card Fixes",
+      "description_chars": 159,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/walgreens-cash-rewards-hacks.html",
+      "section": "tactics",
+      "slug": "walgreens-cash-rewards-hacks.html",
+      "title": "Walgreens Cash Rewards Hacks 2026: Earn & Redeem Like a Pro",
+      "description_chars": 153,
+      "affiliate": true
+    },
+    {
+      "source": "tactics/walgreens-digital-coupon-not-applying-pickup-order.html",
+      "section": "tactics",
+      "slug": "walgreens-digital-coupon-not-applying-pickup-order.html",
+      "title": "Walgreens Coupon Missing on a Pickup Order? Check These Rules",
+      "description_chars": 159,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/walgreens-manufacturer-vs-store-register-rewards.html",
+      "section": "tactics",
+      "slug": "walgreens-manufacturer-vs-store-register-rewards.html",
+      "title": "Walgreens Manufacturer vs Store Register Rewards: How to Tell the Difference",
+      "description_chars": 157,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/walgreens-register-rewards-expiration-date.html",
+      "section": "tactics",
+      "slug": "walgreens-register-rewards-expiration-date.html",
+      "title": "Walgreens Register Rewards Expiration: How to Check the Date",
+      "description_chars": 156,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/walmart-digital-coupons-disappeared-from-app.html",
+      "section": "tactics",
+      "slug": "walmart-digital-coupons-disappeared-from-app.html",
+      "title": "Walmart Digital Coupons Disappeared From App? How to Get Them Back",
+      "description_chars": 158,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/what-happens-to-target-circle-bonus-when-you-return.html",
+      "section": "tactics",
+      "slug": "what-happens-to-target-circle-bonus-when-you-return.html",
+      "title": "What Happens to Target Circle Bonuses When You Return an Item?",
+      "description_chars": 154,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/when-do-walgreens-cash-rewards-expire.html",
+      "section": "tactics",
+      "slug": "when-do-walgreens-cash-rewards-expire.html",
+      "title": "When Do Walgreens Cash Rewards Expire? Dates & Inactivity Rules",
+      "description_chars": 155,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/why-digital-coupons-fail-at-register.html",
+      "section": "tactics",
+      "slug": "why-digital-coupons-fail-at-register.html",
+      "title": "Why Digital Coupons Fail at the Register (And How to Prevent Checkout Glitches)",
+      "description_chars": 155,
+      "affiliate": false
+    },
+    {
+      "source": "tactics/why-instacart-prices-higher-than-in-store-walmart-kroger.html",
+      "section": "tactics",
+      "slug": "why-instacart-prices-higher-than-in-store-walmart-kroger.html",
+      "title": "Why Instacart Prices Are Higher Than In-Store at Walmart and Kroger",
+      "description_chars": 157,
+      "affiliate": true
+    },
+    {
+      "source": "terms.html",
+      "section": "legal",
+      "slug": "terms.html",
+      "title": "Terms of Service",
+      "description_chars": 154,
+      "affiliate": false
+    },
+    {
+      "source": "tools/emergency-food-water-calculator.html",
+      "section": "tools",
+      "slug": "emergency-food-water-calculator.html",
+      "title": "Emergency Food & Water Ration Calculator (3 to 90 Days)",
+      "description_chars": 140,
+      "affiliate": true
+    },
+    {
+      "source": "tools/free-grocery-price-book-template.html",
+      "section": "tools",
+      "slug": "free-grocery-price-book-template.html",
+      "title": "Free Grocery Price Book Template 2026: Track Unit Prices & Beat Shrinkflation",
+      "description_chars": 141,
+      "affiliate": true
+    },
+    {
+      "source": "tools/grocery-rebate-and-savings-ledger.html",
+      "section": "tools",
+      "slug": "grocery-rebate-and-savings-ledger.html",
+      "title": "Grocery Rebate & Savings Ledger: Track Pending Cashback vs. Real Cost (2026)",
+      "description_chars": 144,
+      "affiliate": true
+    },
+    {
+      "source": "tools/grocery-unit-price-calculator.html",
+      "section": "tools",
+      "slug": "grocery-unit-price-calculator.html",
+      "title": "Compare Two Package Sizes Before You Buy",
+      "description_chars": 144,
+      "affiliate": false
+    }
+  ],
+  "removed_affiliate_urls": [
+    {
+      "route": "credit/how-to-build-credit-for-free-without-security-deposit.html",
+      "url": "https://cred.ai",
+      "reason": "cred.ai referral removed: program is not in the approved registry"
+    },
+    {
+      "route": "credit/how-to-build-credit-for-free-without-security-deposit.html",
+      "url": "https://cred.ai",
+      "reason": "cred.ai referral removed: program is not in the approved registry"
+    },
+    {
+      "route": "earn/how-to-get-free-publix-gift-cards-legit.html",
+      "url": "https://www.amazon.com/s?k=airtight+pantry+food+storage+containers+insulated+grocery+bags&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "earn/how-to-get-free-target-gift-cards-target-circle.html",
+      "url": "https://www.amazon.com/dp/B08CZ82464?tag=savingstactic-20",
+      "reason": "unapproved Amazon direct ASIN"
+    },
+    {
+      "route": "earn/legit-consumer-panel-rewards-reviews.html",
+      "url": "https://www.amazon.com/s?k=pocket+notebook+budget+planner+expense+tracker&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "rewards/cvs-clearance-markdown-schedule.html",
+      "url": "https://www.amazon.com/s?k=Foldable+Reusable+Grocery+Box+Bags+Reinforced+Bottom&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "rewards/cvs-extrabucks-hacks.html",
+      "url": "https://www.amazon.com/dp/B07954L656?tag=savingstactic-20",
+      "reason": "unapproved Amazon direct ASIN"
+    },
+    {
+      "route": "rewards/cvs-extracare-vs-walgreens-rewards.html",
+      "url": "https://www.amazon.com/s?k=2+Tier+Under+Sink+Organizer+Sliding+Drawer+Bathroom&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "rewards/do-cvs-coupons-count-toward-extrabucks-spend-deals.html",
+      "url": "https://www.amazon.com/s?k=Small+Accordion+Coupon+Organizer+Pocket+Wallet&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/best-budget-solar-generators-power-outage.html",
+      "url": "https://www.amazon.com/s?k=EcoFlow+DELTA+2+1024Wh&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/best-budget-solar-generators-power-outage.html",
+      "url": "https://www.amazon.com/s?k=BLUETTI+AC200L+power+station&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/best-budget-solar-generators-power-outage.html",
+      "url": "https://www.amazon.com/s?k=Jackery+Explorer+2000+Plus&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/dollar-general-penny-shopping-clearance-list.html",
+      "url": "https://www.amazon.com/dp/B08V53D6Z1?tag=savingstactic-20",
+      "reason": "unapproved Amazon direct ASIN"
+    },
+    {
+      "route": "tactics/gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "url": "https://www.amazon.com/s?k=WD_BLACK+SN850P+2TB+NVMe+SSD+PS5+Heatsink&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "url": "https://www.amazon.com/s?k=WD_BLACK+C50+Expansion+Card+for+Xbox+Series+X+S&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "url": "https://www.amazon.com/s?k=Seagate+Storage+Expansion+Card+for+Xbox+Series+X+S&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "url": "https://www.amazon.com/s?k=Backbone+One+Mobile+Gaming+Controller&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/how-to-calculate-shrinkflation.html",
+      "url": "https://www.amazon.com/s?k=digital+kitchen+scale&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/how-to-calculate-shrinkflation.html",
+      "url": "https://www.amazon.com/s?k=airtight+cereal+storage+containers&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/how-to-calculate-shrinkflation.html",
+      "url": "https://www.amazon.com/s?k=pocket+solar+calculator&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "url": "https://www.amazon.com/s?k=PlayStation+Store+Gift+Card+Digital+Code&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "url": "https://www.amazon.com/s?k=Xbox+Gift+Card+Digital+Code&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "url": "https://www.amazon.com/s?k=PS5+2TB+NVMe+SSD+Heatsink&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/pickup-vs-in-store-digital-coupon-rules.html",
+      "url": "https://www.amazon.com/s?k=insulated+grocery+bags+car+trunk+organizer&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/stretch-grocery-budget-gift-cards.html",
+      "url": "https://www.amazon.com/s?k=A6+Budget+Binder+with+Cash+Envelopes+and+Card+Slots&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/stretch-grocery-budget-gift-cards.html",
+      "url": "https://www.amazon.com/s?k=Mini+Bluetooth+Thermal+Label+Maker+Machine&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/upside-app-not-tracking-gas-cash-back.html",
+      "url": "https://upside.app.link/5oQtMmg836b",
+      "reason": "Upside link removed: tracking URL is pending registry verification"
+    },
+    {
+      "route": "tactics/walgreens-cash-rewards-hacks.html",
+      "url": "https://www.amazon.com/s?k=portable+power+bank+charger+20000mah&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tactics/walgreens-cash-rewards-hacks.html",
+      "url": "https://www.amazon.com/s?k=toiletry+organizer+bag+bathroom+storage+caddy&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tools/grocery-rebate-and-savings-ledger.html",
+      "url": "https://home.ibotta.com/terms",
+      "reason": "Unrecognized affiliate/referral URL removed"
+    },
+    {
+      "route": "tools/grocery-rebate-and-savings-ledger.html",
+      "url": "https://fetch.com/terms-of-service",
+      "reason": "Unrecognized affiliate/referral URL removed"
+    },
+    {
+      "route": "tools/grocery-rebate-and-savings-ledger.html",
+      "url": "https://www.amazon.com/s?k=Accordion+Receipt+and+Coupon+Organizer+Wallet&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tools/grocery-rebate-and-savings-ledger.html",
+      "url": "https://www.amazon.com/s?k=Portable+Receipt+Scanner+for+Home+Budgeting&tag=savingstactic-20",
+      "reason": "Amazon search URL removed"
+    },
+    {
+      "route": "tools/grocery-rebate-and-savings-ledger.html",
+      "url": "https://davidboyd13.gumroad.com/l/hcwfl",
+      "reason": "Gumroad product link removed: registry product URL is pending verification"
+    }
+  ],
+  "description_range_failures": [],
+  "missing_metadata": [
+    {
+      "route": "about.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "affiliate-disclosure.html",
+      "datePublished": "2026-12-11",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "authors.html",
+      "datePublished": "2026-12-11",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "contact.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "credit/how-to-build-credit-for-free-without-security-deposit.html",
+      "datePublished": "2026-11-30",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "deals-disclaimer.html",
+      "datePublished": "2026-12-11",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "downloads/grocery-cheat-sheet.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/how-to-get-free-publix-gift-cards-legit.html",
+      "datePublished": "2026-08-21",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/how-to-get-free-target-gift-cards-target-circle.html",
+      "datePublished": "Not specified in source",
+      "author": "SavingsTactic Editorial Desk",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/ibotta-freebies-moneymakers-this-week.html",
+      "datePublished": "2026-10-11",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/ibotta-vs-fetch-for-grocery-receipts.html",
+      "datePublished": "2026-10-06",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/legit-consumer-panel-rewards-reviews.html",
+      "datePublished": "2026-08-21",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/receipt-apps-vs-consumer-panels.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/target-circle-360-vs-free-target-circle.html",
+      "datePublished": "2026-10-11",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "earn/walmart-cash-and-ibotta-together.html",
+      "datePublished": "2026-10-03",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "editorial-guidelines.html",
+      "datePublished": "2026-12-11",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "privacy.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/can-you-use-cvs-extrabucks-on-gift-cards.html",
+      "datePublished": "2026-10-17",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-98-percent-rule-calculator.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-clearance-markdown-schedule.html",
+      "datePublished": "2026-08-22",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-coupon-center-not-printing.html",
+      "datePublished": "Not specified in source",
+      "author": "SavingsTactic Editorial Desk",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-digital-coupon-not-working.html",
+      "datePublished": "2026-10-08",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-extrabucks-expired-what-to-do.html",
+      "datePublished": "2026-10-07",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-extrabucks-hacks.html",
+      "datePublished": "2026-08-15",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-extrabucks-not-printing-self-checkout.html",
+      "datePublished": "2026-10-16",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-extracare-vs-walgreens-rewards.html",
+      "datePublished": "2026-10-05",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/cvs-returns-extrabucks-reversed.html",
+      "datePublished": "2026-10-09",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/do-cvs-coupons-count-toward-extrabucks-spend-deals.html",
+      "datePublished": "2026-08-18",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "rewards/how-to-get-cvs-extrabucks-back-after-refund.html",
+      "datePublished": "2026-10-07",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/best-budget-solar-generators-power-outage.html",
+      "datePublished": "2026-12-13",
+      "author": "SavingsTactic Editorial Desk",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/can-you-stack-target-circle-offers-on-instacart-grocery-delivery.html",
+      "datePublished": "2026-12-17",
+      "author": "SavingsTactic Editorial Desk",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/digital-coupon-not-working.html",
+      "datePublished": "2026-10-05",
+      "author": "SavingsTactic Editorial Desk",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/how-do-kroger-fuel-points-work.html",
+      "datePublished": "2026-10-05",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/how-to-calculate-shrinkflation.html",
+      "datePublished": "2026-10-26",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "datePublished": "2026-11-13",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/how-to-roll-walgreens-register-rewards.html",
+      "datePublished": "2026-10-12",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/how-to-use-walgreens-cash-on-spend-deals.html",
+      "datePublished": "2026-08-21",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/kroger-digital-coupons-not-working.html",
+      "datePublished": "2026-10-12",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/pickup-vs-in-store-digital-coupon-rules.html",
+      "datePublished": "2026-10-28",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/publix-bogo-coupon-stacking.html",
+      "datePublished": "2026-10-06",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/stretch-grocery-budget-gift-cards.html",
+      "datePublished": "2026-08-28",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/upside-app-not-tracking-gas-cash-back.html",
+      "datePublished": "2026-10-13",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/walgreens-cash-rewards-hacks.html",
+      "datePublished": "2026-08-21",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/walgreens-digital-coupon-not-applying-pickup-order.html",
+      "datePublished": "2026-10-10",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/walgreens-manufacturer-vs-store-register-rewards.html",
+      "datePublished": "2026-10-11",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/walgreens-register-rewards-expiration-date.html",
+      "datePublished": "2026-10-10",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/walmart-digital-coupons-disappeared-from-app.html",
+      "datePublished": "2026-10-15",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/what-happens-to-target-circle-bonus-when-you-return.html",
+      "datePublished": "2026-10-18",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/when-do-walgreens-cash-rewards-expire.html",
+      "datePublished": "2026-10-09",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tactics/why-digital-coupons-fail-at-register.html",
+      "datePublished": "2026-10-26",
+      "author": "Savings Tactic Editorial Team",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "terms.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tools/grocery-rebate-and-savings-ledger.html",
+      "datePublished": "2026-10-28",
+      "author": "SavingsTactic Editorial Desk",
+      "verifiedBy": "Not listed in source"
+    },
+    {
+      "route": "tools/grocery-unit-price-calculator.html",
+      "datePublished": "Not specified in source",
+      "author": "Not listed in source",
+      "verifiedBy": "Not listed in source"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+export type AffiliateRecord = {
+  program: string;
+  label: string;
+  url: string | null;
+  context: string;
+  status: 'approved' | 'url-pending';
+};
+
+export const affiliates = {
+  'amazon-coupon-wallet': {
+    program: 'Amazon Associates',
+    label: 'Accordion coupon and receipt organizer',
+    url: 'https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20',
+    context: 'Paper coupons, ExtraBucks, Register Rewards, receipt organization',
+    status: 'approved'
+  },
+  'amazon-b0b71r1y9m': {
+    program: 'Amazon Associates',
+    label: 'Portable solar power station',
+    url: 'https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20',
+    context: 'Power outage and emergency gear guides',
+    status: 'approved'
+  },
+  'amazon-b004164sra': {
+    program: 'Amazon Associates',
+    label: 'Digital kitchen scale',
+    url: 'https://www.amazon.com/dp/B004164SRA?tag=savingstactic-20',
+    context: 'Emergency preparation and price-book guides',
+    status: 'approved'
+  },
+  ibotta: {
+    program: 'Ibotta',
+    label: 'Ibotta',
+    url: 'https://ibotta.onelink.me/iUfE/8cc13c64?friend_code=jiiycks',
+    context: 'Grocery rebates, receipt stacking, and eligible store receipts',
+    status: 'approved'
+  },
+  fetch: {
+    program: 'Fetch',
+    label: 'Fetch',
+    url: 'https://fetch.com/?referral=M9PDUJ',
+    context: 'Receipt scanning and post-purchase points',
+    status: 'approved'
+  },
+  rakuten: {
+    program: 'Rakuten',
+    label: 'Rakuten',
+    url: 'https://www.rakuten.com/r/WAYLON40',
+    context: 'Online shopping portal cashback',
+    status: 'approved'
+  },
+  prizerebel: {
+    program: 'PrizeRebel',
+    label: 'PrizeRebel',
+    url: 'https://www.prizerebel.com/index.php?r=1801489',
+    context: 'Survey and consumer-panel reward guides',
+    status: 'approved'
+  },
+  upside: {
+    program: 'Upside',
+    label: 'Upside',
+    url: null,
+    context: 'Gas cashback and fuel-points comparisons; code 83P69 only',
+    status: 'url-pending'
+  },
+  'gumroad-price-book': {
+    program: 'Gumroad / SavingsTactic Digital',
+    label: 'Editable price-book workbook',
+    url: null,
+    context: 'Price-book template upgrades; product URL is pending verification',
+    status: 'url-pending'
+  }
+} satisfies Record<string, AffiliateRecord>;
+
+export type AffiliateId = keyof typeof affiliates;

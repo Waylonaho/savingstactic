@@ -1,0 +1,29 @@
+name: Site quality
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Validate math, links, SEO, calculator behavior, and TypeScript
+        run: npm run check:site
+      - name: Audit dependencies
+        run: npm audit --audit-level=low
+      - name: Build production site and smoke-test routes
+        run: npm run build && npm run check:smoke

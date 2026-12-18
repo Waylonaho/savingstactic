@@ -65,12 +65,11 @@ export const affiliates = {
     status: 'url-pending',
   },
   'gumroad-price-book': {
-    program: 'Gumroad / SavingsTactic Digital',
+    program: 'SavingsTactic Digital (Gumroad)',
     label: 'Editable price-book workbook',
-    url: null,
-    context:
-      'Price-book template upgrades; raw product link (https://davidboyd13.gumroad.com/l/hcwfl) is not a tracked /a/ affiliate URL yet',
-    status: 'url-pending',
+    url: 'https://davidboyd13.gumroad.com/l/hcwfl',
+    context: 'First-party digital product sold directly by SavingsTactic',
+    status: 'approved',
   },
 } satisfies Record<string, AffiliateRecord>;
 

@@ -1,0 +1,154 @@
+name: Export Repository Context Text
+
+on:
+  workflow_dispatch:
+    inputs:
+      max_file_bytes:
+        description: "Skip individual files larger than this many bytes"
+        required: false
+        default: "120000"
+      commit_to_branch:
+        description: "Commit dump to repo-context/savingstactic-context.txt (true/false)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  export-context:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build detailed repository text dump
+        env:
+          MAX_FILE_BYTES: ${{ inputs.max_file_bytes }}
+        run: |
+          python - <<'EOF'
+          import os
+          import subprocess
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          root = Path(".")
+          max_bytes = int(os.environ.get("MAX_FILE_BYTES", "120000"))
+
+          skip_dirs = {
+              ".git", "node_modules", ".next", ".turbo", ".vercel",
+              "out", "dist", "build", "coverage", "__pycache__", ".pytest_cache"
+          }
+          skip_files = {
+              "package-lock.json", "yarn.lock", "pnpm-lock.yaml",
+              "migration-source-inventory.json"
+          }
+          binary_exts = {
+              ".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".svg",
+              ".woff", ".woff2", ".ttf", ".eot", ".pdf", ".zip", ".mp4", ".mp3"
+          }
+
+          def git_out(args):
+              try:
+                  return subprocess.check_output(["git", *args], text=True).strip()
+              except Exception:
+                  return "unavailable"
+
+          out_dir = Path("repo-context")
+          out_dir.mkdir(parents=True, exist_ok=True)
+          out_file = out_dir / "savingstactic-context.txt"
+
+          collected = []
+          tree_lines = []
+          skipped = []
+
+          for current_root, dirs, files in os.walk(root):
+              dirs[:] = sorted(d for d in dirs if d not in skip_dirs and not d.startswith(".next"))
+              rel_root = Path(current_root)
+              if rel_root == Path("repo-context"):
+                  continue
+
+              for name in sorted(files):
+                  if name in skip_files or name.startswith("c8a2e79b4d1f46829f0e1234567"):
+                      skipped.append(f"{rel_root / name} (excluded)")
+                      continue
+                  path = rel_root / name
+                  rel_str = path.as_posix().lstrip("./")
+                  if rel_str.startswith("repo-context/"):
+                      continue
+                  ext = path.suffix.lower()
+                  if ext in binary_exts:
+                      skipped.append(f"{rel_str} (binary)")
+                      continue
+                  try:
+                      size = path.stat().st_size
+                  except OSError:
+                      continue
+                  if size > max_bytes:
+                      skipped.append(f"{rel_str} ({size} bytes > limit)")
+                      continue
+                  try:
+                      content = path.read_text(encoding="utf-8")
+                  except UnicodeDecodeError:
+                      skipped.append(f"{rel_str} (non-utf8)")
+                      continue
+
+                  tree_lines.append(f"{rel_str} ({size} bytes)")
+                  collected.append((rel_str, size, content))
+
+          header = [
+              "SAVINGSTACTIC REPOSITORY CONTEXT DUMP",
+              f"Generated UTC: {datetime.now(timezone.utc).isoformat()}",
+              f"Branch: {git_out(['rev-parse', '--abbrev-ref', 'HEAD'])}",
+              f"HEAD Commit: {git_out(['log', '-1', '--oneline'])}",
+              f"Included Files: {len(collected)}",
+              f"Skipped Files: {len(skipped)}",
+              "",
+              "=== RECENT GIT LOG ===",
+              git_out(["log", "-15", "--oneline"]),
+              "",
+              "=== FILE TREE ===",
+              *tree_lines,
+              "",
+              "=== SKIPPED FILES ===",
+              *(skipped or ["none"]),
+              "",
+          ]
+
+          parts = ["\n".join(header)]
+          for rel_str, size, content in collected:
+              parts.append(
+                  f"\n================================================================================\n"
+                  f"FILE: {rel_str} ({size} bytes)\n"
+                  f"================================================================================\n"
+                  f"{content}"
+              )
+
+          out_file.write_text("\n".join(parts), encoding="utf-8")
+          print(f"Wrote {out_file} ({out_file.stat().st_size} bytes, {len(collected)} files)")
+          EOF
+
+      - name: Upload context text artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: savingstactic-repo-context
+          path: repo-context/savingstactic-context.txt
+          retention-days: 14
+
+      - name: Optional commit to repository
+        if: inputs.commit_to_branch == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add repo-context/savingstactic-context.txt
+          if git diff --staged --quiet; then
+            echo "No context changes to commit."
+          else
+            git commit -m "chore: refresh repository context dump"
+            git push
+          fi

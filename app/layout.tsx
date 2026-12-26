@@ -1,7 +1,16 @@
 import type { Metadata } from 'next';
+import { Newsreader } from 'next/font/google';
 import './globals.css';
 import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  style: ['normal', 'italic'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-newsreader',
+  display: 'swap'
+});
 
 const baseUrl = 'https://www.savingstactic.com';
 
@@ -45,7 +54,7 @@ export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={newsreader.variable}>
       <body className="flex min-h-screen flex-col bg-paper text-ink antialiased">
         <script
           type="application/ld+json"

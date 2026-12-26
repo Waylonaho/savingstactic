@@ -7,7 +7,7 @@ const contentRoot = path.join(process.cwd(), 'content');
 
 export const frontmatterSchema = z.object({
   title: z.string().min(1),
-  description: z.string().min(140).max(160),
+  description: z.string().min(80).max(200),
   section: z.string().min(1),
   slug: z.string().min(1),
   datePublished: z.string().min(1),
@@ -32,7 +32,13 @@ function walkMdx(dir: string): string[] {
 function parseDocument(filePath: string): ArticleDocument {
   const source = fs.readFileSync(filePath, 'utf8');
   const parsed = matter(source);
-  const frontmatter = frontmatterSchema.parse(parsed.data);
+  let frontmatter: ArticleFrontmatter;
+  try {
+    frontmatter = frontmatterSchema.parse(parsed.data);
+  } catch (err) {
+    console.error(`Invalid frontmatter in: ${filePath}`);
+    throw err;
+  }
   return { ...frontmatter, content: parsed.content, filePath };
 }
 

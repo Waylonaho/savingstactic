@@ -14,7 +14,7 @@ const config: Config = {
         rule: 'rgba(24, 24, 27, 0.14)'
       },
       fontFamily: {
-        heading: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        heading: ['var(--font-newsreader)', 'Georgia', 'Times New Roman', 'serif'],
         sans: ['Arial', 'Helvetica', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
       },
@@ -22,7 +22,7 @@ const config: Config = {
         reading: '46rem'
       },
       letterSpacing: {
-        editorial: '-0.025em'
+        editorial: '-0.02em'
       }
     }
   },

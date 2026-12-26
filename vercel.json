@@ -183,7 +183,32 @@
     },
     {
       "source": "/blog/can-you-cancel-walgreens-curbside-order-after-coupons.html",
-      "destination": "/tactics/can-you-cancel-walgreens-curbside-order-after-coupons.html",
+      "destination": "/tactics/walgreens-digital-coupon-not-applying-pickup-order.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/can-you-cancel-walgreens-curbside-order-after-coupons.html",
+      "destination": "/tactics/walgreens-digital-coupon-not-applying-pickup-order.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/did-not-pick-up-walgreens-order-what-happens.html",
+      "destination": "/tactics/walgreens-digital-coupon-not-applying-pickup-order.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/did-not-pick-up-walgreens-order-what-happens.html",
+      "destination": "/tactics/walgreens-digital-coupon-not-applying-pickup-order.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/kroger-pickup-substitute-item-digital-coupon-not-applied.html",
+      "destination": "/tactics/kroger-digital-coupons-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/kroger-pickup-substitute-item-digital-coupon-not-applied.html",
+      "destination": "/tactics/kroger-digital-coupons-not-working.html",
       "permanent": true
     },
     {
@@ -224,11 +249,6 @@
     {
       "source": "/blog/cvs-extracare-vs-walgreens-rewards.html",
       "destination": "/rewards/cvs-extracare-vs-walgreens-rewards.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/did-not-pick-up-walgreens-order-what-happens.html",
-      "destination": "/tactics/did-not-pick-up-walgreens-order-what-happens.html",
       "permanent": true
     },
     {

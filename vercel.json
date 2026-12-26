@@ -142,6 +142,46 @@
       "permanent": true
     },
     {
+      "source": "/blog/when-do-walgreens-cash-rewards-expire.html",
+      "destination": "/tactics/walgreens-cash-rewards-hacks.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/when-do-walgreens-cash-rewards-expire.html",
+      "destination": "/tactics/walgreens-cash-rewards-hacks.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-use-walgreens-cash-on-spend-deals.html",
+      "destination": "/tactics/walgreens-cash-rewards-hacks.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/how-to-use-walgreens-cash-on-spend-deals.html",
+      "destination": "/tactics/walgreens-cash-rewards-hacks.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/walgreens-manufacturer-vs-store-register-rewards.html",
+      "destination": "/tactics/how-to-roll-walgreens-register-rewards.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/walgreens-manufacturer-vs-store-register-rewards.html",
+      "destination": "/tactics/how-to-roll-walgreens-register-rewards.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/walgreens-register-rewards-expiration-date.html",
+      "destination": "/tactics/how-to-roll-walgreens-register-rewards.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/walgreens-register-rewards-expiration-date.html",
+      "destination": "/tactics/how-to-roll-walgreens-register-rewards.html",
+      "permanent": true
+    },
+    {
       "source": "/blog/can-you-cancel-walgreens-curbside-order-after-coupons.html",
       "destination": "/tactics/can-you-cancel-walgreens-curbside-order-after-coupons.html",
       "permanent": true
@@ -262,11 +302,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/how-to-use-walgreens-cash-on-spend-deals.html",
-      "destination": "/tactics/how-to-use-walgreens-cash-on-spend-deals.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/ibotta-vs-fetch-for-grocery-receipts.html",
       "destination": "/earn/ibotta-vs-fetch-for-grocery-receipts.html",
       "permanent": true
@@ -317,16 +352,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/walgreens-manufacturer-vs-store-register-rewards.html",
-      "destination": "/tactics/walgreens-manufacturer-vs-store-register-rewards.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/walgreens-register-rewards-expiration-date.html",
-      "destination": "/tactics/walgreens-register-rewards-expiration-date.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/walmart-cash-and-ibotta-together.html",
       "destination": "/earn/walmart-cash-and-ibotta-together.html",
       "permanent": true
@@ -334,11 +359,6 @@
     {
       "source": "/blog/what-happens-to-target-circle-bonus-when-you-return.html",
       "destination": "/tactics/what-happens-to-target-circle-bonus-when-you-return.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/when-do-walgreens-cash-rewards-expire.html",
-      "destination": "/tactics/when-do-walgreens-cash-rewards-expire.html",
       "permanent": true
     }
   ]

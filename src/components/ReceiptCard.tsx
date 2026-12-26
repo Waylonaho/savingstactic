@@ -7,34 +7,50 @@ export function ReceiptCard() {
   const registerDue = cents(receipt.shelfPrice - receipt.storeCoupon);
   const netCost = cents(registerDue - receipt.rebate);
   const unitPrice = cents(netCost / receipt.quantity);
+
   const rows = [
-    [receipt.labels.shelfPrice, money(receipt.shelfPrice)],
-    [receipt.labels.storeCoupon, `−${money(receipt.storeCoupon)}`],
-    [receipt.labels.registerDue, money(registerDue)],
-    [receipt.labels.rebate, `−${money(receipt.rebate)}`],
-    [receipt.labels.netCost, money(netCost)]
+    { label: receipt.labels.shelfPrice, value: money(receipt.shelfPrice), style: '' },
+    { label: receipt.labels.storeCoupon, value: `−${money(receipt.storeCoupon)}`, style: 'text-forest' },
+    { label: receipt.labels.registerDue, value: money(registerDue), style: 'border-t border-rule pt-2.5 font-bold' },
+    { label: receipt.labels.rebate, value: `−${money(receipt.rebate)}`, style: 'text-forest' },
+    { label: receipt.labels.netCost, value: money(netCost), style: 'border-t border-ink pt-2.5 font-bold text-ink' }
   ];
 
   return (
-    <section aria-label="Worked savings receipt example" className="receipt-card mx-auto w-full max-w-md border border-ink/20 bg-white px-5 py-5 shadow-[0_2px_8px_rgba(28,27,24,0.06)] sm:px-6">
-      <div className="receipt-edge" aria-hidden="true" />
-      <div className="mb-3 flex items-center justify-between border-b border-dashed border-ink/30 pb-3 font-mono text-[10px] uppercase tracking-wide text-ink/80">
-        <span>{receipt.title}</span><span>{receipt.example}</span>
+    <section
+      aria-label="Worked savings receipt example"
+      className="mx-auto w-full max-w-md border border-ink bg-white"
+    >
+      <div className="flex items-center justify-between border-b border-rule bg-ledger px-5 py-3 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-muted">
+        <span>{receipt.title}</span>
+        <span>{receipt.example}</span>
       </div>
-      <div className="space-y-2 font-mono text-[11px] tabular-nums sm:text-xs">
-        {rows.map(([label, value], index) => (
-          <div className={`receipt-row ${index === 2 ? 'border-t border-dashed border-ink/25 pt-2' : ''} ${index === 4 ? 'border-t border-ink/50 pt-2 font-bold' : ''}`} key={label}>
-            <span>{label}</span><span className="receipt-leader" aria-hidden="true" /><span>{value}</span>
+
+      <div className="px-5 py-5">
+        <div className="space-y-2.5 font-mono text-xs tabular-nums">
+          {rows.map((row) => (
+            <div
+              key={row.label}
+              className={`flex items-baseline justify-between gap-4 ${row.style}`}
+            >
+              <span>{row.label}</span>
+              <span>{row.value}</span>
+            </div>
+          ))}
+
+          <div className="flex items-baseline justify-between gap-4 border-t border-dashed border-rule pt-2.5 font-bold text-forest">
+            <span>{receipt.labels.unitPrice}</span>
+            <span>
+              {money(unitPrice)}/{receipt.unit}
+            </span>
           </div>
-        ))}
-        <div className="receipt-row border-t border-dashed border-ink/25 pt-2">
-          <span>{receipt.labels.unitPrice}</span><span className="receipt-leader" aria-hidden="true" /><span>{money(unitPrice)}/{receipt.unit}</span>
         </div>
+
+        <p className="mt-4 border-t border-rule pt-3 text-xs leading-relaxed text-muted">
+          Register cash due is <strong className="font-mono text-ink">{money(registerDue)}</strong>. The{' '}
+          <strong className="font-mono text-ink">{money(receipt.rebate)}</strong> rebate only lowers your net cost after it clears.
+        </p>
       </div>
-      <p className="mt-4 border-t border-dashed border-ink/25 pt-3 font-mono text-[10px] leading-relaxed text-ink/70">
-        Register cash is {money(registerDue)}. The {money(receipt.rebate)} rebate is post-purchase and only lowers the net cost if it clears.
-      </p>
-      <div className="receipt-edge receipt-edge-bottom" aria-hidden="true" />
     </section>
   );
 }

@@ -62,6 +62,26 @@
       "permanent": true
     },
     {
+      "source": "/blog/best-receipt-scanning-apps-stacked.html",
+      "destination": "/earn/ibotta-vs-fetch-for-grocery-receipts.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/best-receipt-scanning-apps-stacked.html",
+      "destination": "/earn/ibotta-vs-fetch-for-grocery-receipts.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/can-you-use-paper-and-digital-coupons-together-publix.html",
+      "destination": "/tactics/publix-bogo-coupon-stacking.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/can-you-use-paper-and-digital-coupons-together-publix.html",
+      "destination": "/tactics/publix-bogo-coupon-stacking.html",
+      "permanent": true
+    },
+    {
       "source": "/blog/best-budget-solar-generators-power-outage.html",
       "destination": "/tactics",
       "permanent": true
@@ -214,11 +234,6 @@
     {
       "source": "/blog/can-you-use-cvs-extrabucks-on-gift-cards.html",
       "destination": "/rewards/can-you-use-cvs-extrabucks-on-gift-cards.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/can-you-use-paper-and-digital-coupons-together-publix.html",
-      "destination": "/tactics/can-you-use-paper-and-digital-coupons-together-publix.html",
       "permanent": true
     },
     {

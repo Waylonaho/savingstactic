@@ -13,22 +13,132 @@
     },
     {
       "source": "/how-to-get-free-publix-gift-cards-legit.html",
-      "destination": "/earn/how-to-get-free-publix-gift-cards-legit.html",
+      "destination": "/earn",
       "permanent": true
     },
     {
       "source": "/blog/how-to-get-free-publix-gift-cards-legit.html",
-      "destination": "/earn/how-to-get-free-publix-gift-cards-legit.html",
+      "destination": "/earn",
+      "permanent": true
+    },
+    {
+      "source": "/earn/how-to-get-free-publix-gift-cards-legit.html",
+      "destination": "/earn",
       "permanent": true
     },
     {
       "source": "/offers/publix-shopper-reward",
-      "destination": "/earn/how-to-get-free-publix-gift-cards-legit.html",
+      "destination": "/earn",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-get-free-target-gift-cards-target-circle.html",
+      "destination": "/earn/target-circle-360-vs-free-target-circle.html",
+      "permanent": true
+    },
+    {
+      "source": "/earn/how-to-get-free-target-gift-cards-target-circle.html",
+      "destination": "/earn/target-circle-360-vs-free-target-circle.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/legit-consumer-panel-rewards-reviews.html",
+      "destination": "/earn/receipt-apps-vs-consumer-panels.html",
+      "permanent": true
+    },
+    {
+      "source": "/earn/legit-consumer-panel-rewards-reviews.html",
+      "destination": "/earn/receipt-apps-vs-consumer-panels.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ibotta-freebies-moneymakers-this-week.html",
+      "destination": "/earn/ibotta-vs-fetch-for-grocery-receipts.html",
+      "permanent": true
+    },
+    {
+      "source": "/earn/ibotta-freebies-moneymakers-this-week.html",
+      "destination": "/earn/ibotta-vs-fetch-for-grocery-receipts.html",
       "permanent": true
     },
     {
       "source": "/blog/best-budget-solar-generators-power-outage.html",
-      "destination": "/tactics/best-budget-solar-generators-power-outage.html",
+      "destination": "/tactics",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/best-budget-solar-generators-power-outage.html",
+      "destination": "/tactics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "destination": "/tactics",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/gta-6-storage-fix-best-ps5-xbox-ssd.html",
+      "destination": "/tactics",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "destination": "/tactics/stretch-grocery-budget-gift-cards.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/how-to-get-gta-6-cheaper-gift-card-stacking.html",
+      "destination": "/tactics/stretch-grocery-budget-gift-cards.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cvs-coupon-center-not-printing.html",
+      "destination": "/rewards/cvs-digital-coupon-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/rewards/cvs-coupon-center-not-printing.html",
+      "destination": "/rewards/cvs-digital-coupon-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cvs-extrabucks-not-printing-self-checkout.html",
+      "destination": "/rewards/cvs-digital-coupon-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/rewards/cvs-extrabucks-not-printing-self-checkout.html",
+      "destination": "/rewards/cvs-digital-coupon-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/cvs-returns-extrabucks-reversed.html",
+      "destination": "/rewards/how-to-get-cvs-extrabucks-back-after-refund.html",
+      "permanent": true
+    },
+    {
+      "source": "/rewards/cvs-returns-extrabucks-reversed.html",
+      "destination": "/rewards/how-to-get-cvs-extrabucks-back-after-refund.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/why-digital-coupons-fail-at-register.html",
+      "destination": "/tactics/digital-coupon-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/why-digital-coupons-fail-at-register.html",
+      "destination": "/tactics/digital-coupon-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/walmart-digital-coupons-disappeared-from-app.html",
+      "destination": "/tactics/digital-coupon-not-working.html",
+      "permanent": true
+    },
+    {
+      "source": "/tactics/walmart-digital-coupons-disappeared-from-app.html",
+      "destination": "/tactics/digital-coupon-not-working.html",
       "permanent": true
     },
     {
@@ -57,11 +167,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/cvs-coupon-center-not-printing.html",
-      "destination": "/rewards/cvs-coupon-center-not-printing.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/cvs-digital-coupon-not-working.html",
       "destination": "/rewards/cvs-digital-coupon-not-working.html",
       "permanent": true
@@ -77,18 +182,8 @@
       "permanent": true
     },
     {
-      "source": "/blog/cvs-extrabucks-not-printing-self-checkout.html",
-      "destination": "/rewards/cvs-extrabucks-not-printing-self-checkout.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/cvs-extracare-vs-walgreens-rewards.html",
       "destination": "/rewards/cvs-extracare-vs-walgreens-rewards.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/cvs-returns-extrabucks-reversed.html",
-      "destination": "/rewards/cvs-returns-extrabucks-reversed.html",
       "permanent": true
     },
     {
@@ -147,11 +242,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/gta-6-storage-fix-best-ps5-xbox-ssd.html",
-      "destination": "/tactics/gta-6-storage-fix-best-ps5-xbox-ssd.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/how-do-kroger-fuel-points-work.html",
       "destination": "/tactics/how-do-kroger-fuel-points-work.html",
       "permanent": true
@@ -167,21 +257,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/how-to-get-free-publix-gift-cards-legit.html",
-      "destination": "/earn/how-to-get-free-publix-gift-cards-legit.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/how-to-get-free-target-gift-cards-target-circle.html",
-      "destination": "/earn/how-to-get-free-target-gift-cards-target-circle.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/how-to-get-gta-6-cheaper-gift-card-stacking.html",
-      "destination": "/tactics/how-to-get-gta-6-cheaper-gift-card-stacking.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/how-to-roll-walgreens-register-rewards.html",
       "destination": "/tactics/how-to-roll-walgreens-register-rewards.html",
       "permanent": true
@@ -192,11 +267,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/ibotta-freebies-moneymakers-this-week.html",
-      "destination": "/earn/ibotta-freebies-moneymakers-this-week.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/ibotta-vs-fetch-for-grocery-receipts.html",
       "destination": "/earn/ibotta-vs-fetch-for-grocery-receipts.html",
       "permanent": true
@@ -204,11 +274,6 @@
     {
       "source": "/blog/kroger-digital-coupons-not-working.html",
       "destination": "/tactics/kroger-digital-coupons-not-working.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/legit-consumer-panel-rewards-reviews.html",
-      "destination": "/earn/legit-consumer-panel-rewards-reviews.html",
       "permanent": true
     },
     {
@@ -267,11 +332,6 @@
       "permanent": true
     },
     {
-      "source": "/blog/walmart-digital-coupons-disappeared-from-app.html",
-      "destination": "/tactics/walmart-digital-coupons-disappeared-from-app.html",
-      "permanent": true
-    },
-    {
       "source": "/blog/what-happens-to-target-circle-bonus-when-you-return.html",
       "destination": "/tactics/what-happens-to-target-circle-bonus-when-you-return.html",
       "permanent": true
@@ -279,11 +339,6 @@
     {
       "source": "/blog/when-do-walgreens-cash-rewards-expire.html",
       "destination": "/tactics/when-do-walgreens-cash-rewards-expire.html",
-      "permanent": true
-    },
-    {
-      "source": "/blog/why-digital-coupons-fail-at-register.html",
-      "destination": "/tactics/why-digital-coupons-fail-at-register.html",
       "permanent": true
     }
   ]

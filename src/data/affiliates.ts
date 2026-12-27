@@ -28,6 +28,13 @@ export const affiliates = {
     context: 'Emergency preparation and price-book guides',
     status: 'approved',
   },
+  credai: {
+    program: 'Cred.ai',
+    label: 'cred.ai',
+    url: 'https://www.cred.ai',
+    context: 'No-deposit credit builder card; sign up using Special Code RZLGDB after entering email address',
+    status: 'approved',
+  },
   ibotta: {
     program: 'Ibotta',
     label: 'Ibotta',

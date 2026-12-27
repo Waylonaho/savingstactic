@@ -189,13 +189,16 @@ export function UnitPriceCalculator() {
   const config = MODE_CONFIG[mode];
   const resultA = useMemo(() => computeOption(a, mode), [a, mode]);
   const resultB = useMemo(() => computeOption(b, mode), [b, mode]);
+
   const comparison = useMemo(() => {
     if (!resultA.valid && !resultB.valid) return null;
+    const isTie = resultA.valid && resultB.valid && Math.abs(resultA.checkoutUnit - resultB.checkoutUnit) < 0.0005;
     const winner = !resultA.valid ? 'B' : !resultB.valid ? 'A' : resultA.checkoutUnit <= resultB.checkoutUnit ? 'A' : 'B';
     const winningResult = winner === 'A' ? resultA : resultB;
     const otherResult = winner === 'A' ? resultB : resultA;
     const otherLabel = winner === 'A' ? 'Option B' : 'Option A';
     return {
+      isTie,
       winner,
       winningResult,
       otherResult,
@@ -414,10 +417,20 @@ export function UnitPriceCalculator() {
       <div className="mt-5 border-y border-ink/30 bg-ledger px-4 py-4" aria-live="polite">
         <p className="kicker">COMPARISON RESULT</p>
         {comparison ? <>
-          <h3 className="mt-1 text-lg font-bold">Option {comparison.winner} wins at checkout ({dollars(comparison.winningResult.checkoutUnit, 3)} / {config.unitLabel}).</h3>
-          {resultA.valid && resultB.valid
-            ? <p className="mt-1 text-sm">Option {comparison.winner} costs {dollars(comparison.difference, 3)} less per {config.unitLabel} at the register than {comparison.otherLabel} ({dollars(comparison.otherResult.checkoutUnit, 3)} / {config.unitLabel}).</p>
-            : <p className="mt-1 text-sm">Only Option {comparison.winner} has a valid size entered right now.</p>}
+          {comparison.isTie ? (
+            <h3 className="mt-1 text-lg font-bold">It&apos;s a tie at checkout ({dollars(comparison.winningResult.checkoutUnit, 3)} / {config.unitLabel}).</h3>
+          ) : (
+            <h3 className="mt-1 text-lg font-bold">Option {comparison.winner} wins at checkout ({dollars(comparison.winningResult.checkoutUnit, 3)} / {config.unitLabel}).</h3>
+          )}
+          {resultA.valid && resultB.valid ? (
+            comparison.isTie ? (
+              <p className="mt-1 text-sm">Both options cost the exact same per {config.unitLabel} after instant store coupons.</p>
+            ) : (
+              <p className="mt-1 text-sm">Option {comparison.winner} costs {dollars(comparison.difference, 3)} less per {config.unitLabel} at the register than {comparison.otherLabel} ({dollars(comparison.otherResult.checkoutUnit, 3)} / {config.unitLabel}).</p>
+            )
+          ) : (
+            <p className="mt-1 text-sm">Only Option {comparison.winner} has a valid size entered right now.</p>
+          )}
           <p className="mt-2 text-xs text-ink/70">{resultA.rebate > 0 || resultB.rebate > 0
             ? `If entered rebates clear later: Option A drops to ${dollars(resultA.rebateUnit, 3)} / ${config.unitLabel}; Option B drops to ${dollars(resultB.rebateUnit, 3)} / ${config.unitLabel}.`
             : 'Checkout comparison uses shelf price minus instant store coupons.'}</p>

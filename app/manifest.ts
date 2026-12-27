@@ -1,4 +1,20 @@
 import type { MetadataRoute } from 'next';
+
 export default function manifest(): MetadataRoute.Manifest {
-  return { name: 'SavingsTactic', short_name: 'SavingsTactic', description: 'Independent consumer math and store rules.', start_url: '/', display: 'standalone', background_color: '#F7F5F0', theme_color: '#0F3D68', icons: [] };
+  return {
+    name: 'SavingsTactic',
+    short_name: 'SavingsTactic',
+    description: 'Independent consumer math and store rules.',
+    start_url: '/',
+    display: 'standalone',
+    background_color: '#F7F5F0',
+    theme_color: '#0F3D68',
+    icons: [
+      {
+        src: '/favicon.svg',
+        sizes: 'any',
+        type: 'image/svg+xml'
+      }
+    ]
+  };
 }

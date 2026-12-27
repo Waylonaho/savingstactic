@@ -1,11 +1,12 @@
-const CACHE_NAME = 'savingstactic-v4';
+const CACHE_NAME = 'savingstactic-v5';
 const CORE_ASSETS = [
   '/',
   '/tools/grocery-unit-price-calculator.html',
   '/earn/',
   '/about.html',
   '/contact.html',
-  '/manifest.json'
+  '/manifest.json',
+  '/favicon.svg'
 ];
 
 self.addEventListener('install', (event) => {

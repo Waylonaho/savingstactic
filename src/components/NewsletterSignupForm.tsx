@@ -1,12 +1,82 @@
-const BREVO_FORM_ACTION = 'https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==';
+'use client';
+
+import { useState, type FormEvent } from 'react';
 
 export function NewsletterSignupForm() {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [message, setMessage] = useState('');
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!email.trim()) return;
+
+    setStatus('submitting');
+    setMessage('');
+
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setStatus('error');
+        setMessage(data.error || 'Could not subscribe right now. Please try again.');
+        return;
+      }
+
+      setStatus('success');
+      setEmail('');
+      setMessage('You are in. Check your inbox for the cheat sheet.');
+    } catch {
+      setStatus('error');
+      setMessage('Network error. Please try again.');
+    }
+  }
+
   return (
-    <form action={BREVO_FORM_ACTION} method="POST" className="mt-5 flex max-w-lg flex-col gap-3 sm:flex-row">
-      <label className="sr-only" htmlFor="EMAIL">Email address</label>
-      <input id="EMAIL" name="EMAIL" type="email" autoComplete="email" required placeholder="name@example.com" className="min-h-10 flex-1 border border-rule bg-white px-3 py-2 text-sm" />
-      <button type="submit" className="button-primary px-5 py-2.5 text-sm font-bold">Send it over</button>
-      <p className="sr-only">Submitting sends this email address to Brevo. Occasional notes may include updates to store rules or deals.</p>
+    <form onSubmit={handleSubmit} className="mt-5 max-w-lg space-y-2">
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <label className="sr-only" htmlFor="newsletter-email">
+          Email address
+        </label>
+        <input
+          id="newsletter-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          required
+          disabled={status === 'submitting' || status === 'success'}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="name@example.com"
+          className="min-h-10 flex-1 border border-rule bg-white px-3 py-2 text-sm disabled:opacity-60"
+        />
+        <button
+          type="submit"
+          disabled={status === 'submitting' || status === 'success'}
+          className="button-primary px-5 py-2.5 text-sm font-bold disabled:opacity-60"
+        >
+          {status === 'submitting' ? 'Sending...' : status === 'success' ? 'Sent' : 'Send it over'}
+        </button>
+      </div>
+
+      {message ? (
+        <p
+          role="status"
+          className={`text-xs font-medium ${status === 'error' ? 'text-red-700' : 'text-ink/80'}`}
+        >
+          {message}
+        </p>
+      ) : (
+        <p className="sr-only">
+          Submitting adds this email address to our list for the cheat sheet and occasional updates.
+        </p>
+      )}
     </form>
   );
 }

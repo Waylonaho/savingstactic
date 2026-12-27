@@ -1,18 +1,85 @@
-const BREVO_FORM_ACTION = 'https://2a1fb247.sibforms.com/serve/MUIFAGkJe4oLNt1pk848WoRGu5xI05BpDiWX1DPuNkVgOVvSEKxOqRgl6VtvDZyG4cIltSteYCSvxjcs6tT6RBkuI5B7G-8gzOOrbSJU6PVdqCuLlkeXzgPS1dBikYkRZj_4vCLNwLJnwCXiveTJQbg3IGGhriG54OclSktcyblQozqrkml2GYsPffFySt9tHtvFxkiAWEVEj5Mmkg==';
+'use client';
+
+import { useState, type FormEvent } from 'react';
 
 export function DownloadSignupForm() {
+  const [email, setEmail] = useState('');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [message, setMessage] = useState('');
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (!email.trim()) return;
+
+    setStatus('submitting');
+    setMessage('');
+
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        setStatus('error');
+        setMessage(data.error || 'Could not process your request. Please try again.');
+        return;
+      }
+
+      setStatus('success');
+      setEmail('');
+      setMessage('Request received. Check your inbox shortly for the PDF link.');
+    } catch {
+      setStatus('error');
+      setMessage('Network error. Please try again.');
+    }
+  }
+
   return (
-    <form action={BREVO_FORM_ACTION} method="POST" className="mt-5 space-y-4 border border-rule bg-white p-4 sm:p-5">
-      <label htmlFor="EMAIL" className="field-label">
+    <form onSubmit={handleSubmit} className="mt-5 space-y-4 border border-rule bg-white p-4 sm:p-5">
+      <label htmlFor="download-email" className="field-label">
         Email address
-        <input id="EMAIL" name="EMAIL" type="email" autoComplete="email" placeholder="name@example.com" required />
+        <input
+          id="download-email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="name@example.com"
+          required
+          disabled={status === 'submitting' || status === 'success'}
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
       </label>
-      <button type="submit" className="button-primary w-full px-4 py-3 text-sm font-bold">
-        Request the PDF by email
+      <button
+        type="submit"
+        disabled={status === 'submitting' || status === 'success'}
+        className="button-primary w-full px-4 py-3 text-sm font-bold disabled:opacity-60"
+      >
+        {status === 'submitting'
+          ? 'Sending request...'
+          : status === 'success'
+            ? 'Sent to your inbox'
+            : 'Request the PDF by email'}
       </button>
-      <p className="text-xs leading-relaxed text-ink/65">
-        Submitting sends this address to Brevo for processing. The form provider manages its confirmation and delivery flow; see the Privacy Policy for details.
-      </p>
+
+      {message ? (
+        <p
+          role="status"
+          className={`text-xs font-medium leading-relaxed ${
+            status === 'error' ? 'text-red-700' : 'text-ink/80'
+          }`}
+        >
+          {message}
+        </p>
+      ) : (
+        <p className="text-xs leading-relaxed text-ink/65">
+          We only use this address to send the PDF toolkit and occasional store-rule updates. See the Privacy Policy for details.
+        </p>
+      )}
     </form>
   );
 }

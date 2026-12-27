@@ -23,6 +23,10 @@ export const metadata: Metadata = {
   description:
     'Learn how store coupon stacking, cashback apps, loyalty rewards, and realistic online income work—broken down into simple math anyone can use.',
   alternates: { canonical: '/' },
+  icons: {
+    icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
+    shortcut: '/favicon.svg'
+  },
   openGraph: {
     type: 'website',
     siteName: 'SavingsTactic',

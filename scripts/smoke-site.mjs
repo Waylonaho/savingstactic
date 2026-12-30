@@ -41,13 +41,23 @@ try {
     '/tools/emergency-food-water-calculator.html',
     '/about.html',
     '/blog',
-    '/blog/index.html',
     '/credit',
-    '/credit/index.html',
   ];
   for (const pathname of routes) {
     const response = await get(pathname);
     assert.equal(response.status, 200, `${pathname} should return HTTP 200`);
+  }
+
+  // Legacy section-index URLs permanently redirect to the canonical section
+  // (next.config.mjs `/:section/index.html` + app/[section]/index.html/page.tsx),
+  // so they must 308 rather than serve duplicate content.
+  for (const [pathname, destination] of [
+    ['/blog/index.html', '/blog'],
+    ['/credit/index.html', '/credit'],
+  ]) {
+    const response = await get(pathname);
+    assert.equal(response.status, 308, `${pathname} should permanently redirect to ${destination}`);
+    assert.ok((response.headers.get('location') || '').endsWith(destination), `${pathname} should redirect to ${destination}`);
   }
 
   const robots = await get('/robots.txt');
@@ -64,7 +74,7 @@ try {
 
   const worker = await get('/sw.js');
   assert.equal(worker.status, 200, '/sw.js should return HTTP 200');
-  assert.match(await worker.text(), /savingstactic-v4/, 'service worker should expose the current cache version');
+  assert.match(await worker.text(), /savingstactic-v6/, 'service worker should expose the current cache version');
 
   for (const pathname of [
     '/index.html',
@@ -76,7 +86,7 @@ try {
     assert.ok(response.headers.get('location'), `${pathname} should include a redirect destination`);
   }
 
-  console.log(`check:smoke passed: ${routes.length} content routes, robots, sitemap, Open Graph image, service worker, and 3 legacy redirects.`);
+  console.log(`check:smoke passed: ${routes.length} content routes, 2 section-index redirects, robots, sitemap, Open Graph image, service worker, and 3 legacy redirects.`);
 } finally {
   server.kill('SIGTERM');
   await new Promise((resolve) => {

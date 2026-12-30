@@ -80,15 +80,15 @@ for (const feature of [
 ]) requireText(ration, feature, 'ration-calculator regression');
 
 for (const feature of [
-  '2a1fb247.sibforms.com/serve/',
-  'method="POST"',
-  'name="EMAIL"',
+  "fetch('/api/subscribe'",
+  "method: 'POST'",
   'type="email"',
   'Send it over',
 ]) requireText(newsletter, feature, 'newsletter-form regression');
+forbidText(newsletter, 'sibforms.com', 'newsletter-form regression');
 requireText(mdxComponents, 'NewsletterSignupForm,', 'newsletter-form regression');
 requireText(unitArticle, '<NewsletterSignupForm />', 'newsletter-form regression');
-requireText(serviceWorker, "const CACHE_NAME = 'savingstactic-v4'", 'service-worker regression');
+requireText(serviceWorker, "const CACHE_NAME = 'savingstactic-v6'", 'service-worker regression');
 requireText(serviceWorker, "'/tools/grocery-unit-price-calculator.html'", 'service-worker regression');
 forbidText(ledgerArticle, '$20.00 in verified earnings', 'ledger policy-claim regression');
 forbidText(ledgerArticle, 'Receipt Organizers on Amazon', 'ledger affiliate-CTA regression');

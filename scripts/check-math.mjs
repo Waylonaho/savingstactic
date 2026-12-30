@@ -45,67 +45,58 @@ for (const [label, value] of [['register due', 'shelfPrice - receipt.storeCoupon
   if (!receiptComponent.includes(value)) errors.push(`Home receipt card is missing the audited ${label} expression (${value})`);
 }
 
-requireText('content/tactics/can-you-cancel-walgreens-curbside-order-after-coupons.mdx', [
-  '| Register cash due, before tax | $18.00 |',
-  '| Potential rebate | -$3.00 |',
-  '| Estimated later net, if paid | $15.00 |'
-], 'Walgreens checkout/rebate math');
+// Only live MDX articles are asserted here. Retired URLs (Walgreens curbside cancel,
+// stacked receipt apps, solar generators, Walgreens cash-on-spend) redirect via
+// vercel.json / next.config.mjs and have no MDX math to verify.
 requireText('content/tactics/does-sams-club-take-manufacturer-coupons.mdx', [
-  '| Shelf total, 60 oz | $12.00 |',
-  '| Instant store coupon | -$0.50 |',
-  '| Register cash due, before tax | $11.50 |',
-  '| Potential post-purchase rebates | Up to -$1.80 |',
-  '| Estimated later net, if paid | $9.70 |'
+  '| Shelf total (60 oz) | $12.00 |',
+  '| Instant Savings | −$0.50 |',
+  '| **Register cash due (before tax)** | **$11.50** |',
+  '| Eligible app rebates (conditional) | −$1.80 |',
+  '| **Estimated net cost, if paid** | **$9.70** |'
 ], 'Sam’s Club math');
 requireText('content/tactics/how-to-use-ibotta-on-kroger-pickup-receipts.mdx', [
-  '| Register cash due, before tax | $21.00 |',
-  '| Potential Ibotta rebate | -$2.00 |',
-  '| Estimated later net, if paid | $19.00 |'
+  '| Shelf price | $25.00 |',
+  '| Kroger sale / digital coupon (`ecpn`) | −$4.00 |',
+  '| **Register cash due (before tax)** | **$21.00** |',
+  '| Eligible Ibotta rebate | −$2.00 |',
+  '| **Estimated net cost, if approved** | **$19.00** |'
 ], 'Kroger pickup math');
-requireText('content/tactics/best-receipt-scanning-apps-stacked.mdx', [
-  '| Register cash due, before tax | $4.74 |',
-  '| Potential Ibotta rebate | Up to -$0.50 |',
-  '| Estimated Fetch points value | Up to -$0.10 |',
-  '| Estimated later net, if both clear | $4.14 |'
-], 'Receipt-app math');
 requireText('content/tactics/stretch-grocery-budget-gift-cards.mdx', [
-  '$150.00 shelf total → $118.00 due at checkout',
-  '$118.00 face value → $108.56 gift-card purchase price',
-  'full $7.50 in eligible cashback',
-  '$101.06'
+  '| **1. Store sales & coupons** | $150.00 | −$32.00 | **$118.00** |',
+  '| **2. Discounted gift card (8% off)** | $118.00 face value | −$9.44 | **$108.56** |',
+  '| **3. Receipt rebates (conditional)** | $108.56 net | −$7.50 | **$101.06** |'
 ], 'Gift-card cash/reward math');
 requireText('content/tactics/target-circle-360-delivery-fees-and-digital-coupons.mdx', [
-  '$12.00 item subtotal less a $2.00 store coupon leaves $10.00 due at checkout',
-  'separate $1.50 app reward',
-  'estimated net $8.50'
+  'Suppose you order **$40.00** in household staples, clip a **$5.00** Target Circle store coupon, and tip **$6.00**:',
+  '**Due at checkout:** `$40.00 − $5.00 + $6.00 tip = $41.00`',
+  'your register bill today is still **$41.00**'
 ], 'Target Circle example math');
 requireText('content/tactics/does-aldi-take-coupons-or-price-match.mdx', [
-  'Register Cash Due                 $3.49',
-  'Potential App Rebate              -$0.30',
-  'Estimated Later Net (if approved) $3.19'
+  '| ALDI shelf price | $3.99 |',
+  '| **Register cash due (before tax)** | **$3.99** |',
+  '| Eligible <AffiliateLink id="ibotta" label="Ibotta" /> rebate | −$0.50 |',
+  '| **Estimated net cost, if approved** | **$3.49** |'
 ], 'ALDI checkout and conditional rebate math');
-requireText('content/tactics/best-budget-solar-generators-power-outage.mdx', [
-  '1,508 ÷ 0.85',
-  'about 1,774Wh'
-], 'Solar inverter-loss math');
 requireText('content/tactics/dollar-general-penny-shopping-clearance-list.mdx', [
-  'Illustrative only—not a universal Dollar General markdown schedule',
-  'off the original $4.99 shelf price'
+  '| Markdown Stage | Example on a $4.99 Item |',
+  '| **Penny stage** | **$0.01** |',
+  '*Exact percentages and timing vary by store, region, and reset schedule.*'
 ], 'Dollar General markdown qualification');
 requireText('content/rewards/cvs-98-percent-rule-calculator.mdx', [
-  'not a guaranteed CVS rule',
-  'percentage arithmetic only',
-  'does not establish which coupons count'
+  'though not a guaranteed corporate floor on every promotion',
+  '98% arithmetic is **`$29.40`**',
+  'keep checkout cash separate from future ExtraBucks rewards'
 ], 'CVS threshold qualification');
-requireText('content/tools/emergency-food-water-calculator.mdx', ['estimate household calorie and water quantities'], 'Emergency calculator copy');
-requireText('content/tools/free-grocery-price-book-template.mdx', ['$4.80 costs $0.20 per oz', '$5.76 costs $0.18 per oz'], 'Price-book unit math');
+requireText('content/tools/emergency-food-water-calculator.mdx', ['total food calories'], 'Emergency calculator copy');
+requireText('content/tools/free-grocery-price-book-template.mdx', ['a 24 oz box at `$4.80` costs **`$0.20/oz`**', 'a 32 oz box at `$5.76` costs **`$0.18/oz`**'], 'Price-book unit math');
 
 const stalePatterns = [
   /\$12\.00\s*Shelf Price\s*[−-]\s*\$2\.00\s*Store\/Digital Promo\s*[−-]\s*\$1\.50\s*Rebate\s*=\s*\$8\.50/i,
   /\|\s*Reward\s*\/\s*Rebate\s*\|\s*\+\$3\.00\s*\|/i,
   /\$9\.96 out of pocket/i,
   /\$0 Out-of-Pocket/i,
-  /RZLGDB|\$25 referral bonus/i
+  /\$25 referral bonus/i
 ];
 for (const file of files) {
   const text = fs.readFileSync(file, 'utf8');

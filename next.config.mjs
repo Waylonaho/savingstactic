@@ -8,7 +8,7 @@ const nextConfig = {
     return [
       { source: '/index.html', destination: '/', permanent: true },
       { source: '/:section/index.html', destination: '/:section', permanent: true },
-      { source: '/tactics/walgreens-cash-spend-deals-rules.html', destination: '/tactics/how-to-use-walgreens-cash-on-spend-deals.html', permanent: true },
+      { source: '/tactics/walgreens-cash-spend-deals-rules.html', destination: '/tactics/walgreens-cash-rewards-hacks.html', permanent: true },
       { source: '/earn/walmart-cash-vs-ibotta-stacking-rules.html', destination: '/earn/walmart-cash-and-ibotta-together.html', permanent: true }
     ];
   }

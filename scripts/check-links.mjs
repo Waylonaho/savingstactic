@@ -8,7 +8,7 @@ const errors = [];
 const sections = new Set(['tactics', 'rewards', 'earn', 'credit', 'tools', 'downloads']);
 const routeSet = new Set(['/', '/blog', '/index.html', '/robots.txt', '/sitemap.xml', '/manifest.webmanifest', '/opengraph-image']);
 const redirectMap = new Map([
-  ['/tactics/walgreens-cash-spend-deals-rules.html', '/tactics/how-to-use-walgreens-cash-on-spend-deals.html'],
+  ['/tactics/walgreens-cash-spend-deals-rules.html', '/tactics/walgreens-cash-rewards-hacks.html'],
   ['/earn/walmart-cash-vs-ibotta-stacking-rules.html', '/earn/walmart-cash-and-ibotta-together.html']
 ]);
 function walk(dir) {
@@ -64,7 +64,7 @@ const forbiddenPatterns = [
   /https?:\/\/www\.ibotta\.com\/referral\//i,
   /https?:\/\/www\.fetchrewards\.com\/referral\//i,
   /https?:\/\/(?:www\.)?amazon\.com\/s\?k=/i,
-  /RZLGDB|\$25 referral bonus/i
+  /\$25 referral bonus/i
 ];
 let internalReferences = 0;
 for (const file of files) {

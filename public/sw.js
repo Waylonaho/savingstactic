@@ -1,11 +1,11 @@
-const CACHE_NAME = 'savingstactic-v5';
+const CACHE_NAME = 'savingstactic-v6';
 const CORE_ASSETS = [
   '/',
   '/tools/grocery-unit-price-calculator.html',
-  '/earn/',
+  '/earn',
   '/about.html',
   '/contact.html',
-  '/manifest.json',
+  '/manifest.webmanifest',
   '/favicon.svg'
 ];
 

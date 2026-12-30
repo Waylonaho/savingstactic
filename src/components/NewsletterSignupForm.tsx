@@ -54,12 +54,12 @@ export function NewsletterSignupForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="name@example.com"
-          className="min-h-10 flex-1 border border-rule bg-white px-3 py-2 text-sm disabled:opacity-60"
+          className="min-h-11 flex-1 border border-rule bg-white px-3 py-2 text-sm disabled:opacity-60"
         />
         <button
           type="submit"
           disabled={status === 'submitting' || status === 'success'}
-          className="button-primary px-5 py-2.5 text-sm font-bold disabled:opacity-60"
+          className="button-primary min-h-11 px-5 py-2.5 text-sm font-bold disabled:opacity-60"
         >
           {status === 'submitting' ? 'Sending...' : status === 'success' ? 'Sent' : 'Send it over'}
         </button>

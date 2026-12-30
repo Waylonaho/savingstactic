@@ -20,5 +20,6 @@ export const blogArchive: BlogArchiveLink[] = [
   { section: 'tactics', slug: 'stretch-grocery-budget-gift-cards.html', category: 'Tactics' },
   { section: 'earn', slug: 'walmart-cash-and-ibotta-together.html', category: 'Earn', href: '/earn/walmart-cash-and-ibotta-together.html' },
   { section: 'credit', slug: 'how-to-build-credit-for-free-without-security-deposit.html', category: 'Credit' },
+  { section: 'credit', slug: 'no-deposit-credit-builders-compared.html', category: 'Credit' },
   { section: 'credit', slug: '', category: 'Credit', href: '/credit/#utilization-calc', title: 'Credit Utilization & Paydown Calculator', description: 'Estimate utilization and the paydown needed to reach common percentage targets.' }
 ];

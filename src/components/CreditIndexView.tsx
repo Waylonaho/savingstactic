@@ -29,6 +29,15 @@ export function CreditIndexView() {
           >
             Read the full guide →
           </Link>
+          <p className="mt-2 text-sm leading-relaxed text-ink/75">
+            Compare cred.ai, Kikoff, Grow Credit, and Self on deposits, monthly cost, credit checks, and bureau reporting.
+          </p>
+          <Link
+            className="mt-2 inline-block text-xs font-bold text-navy underline underline-offset-4"
+            href="/credit/no-deposit-credit-builders-compared.html"
+          >
+            Compare no-deposit credit builders →
+          </Link>
         </div>
 
         <aside className="border border-rule bg-ledger p-4 sm:p-5" aria-label="No-deposit credit builder option">

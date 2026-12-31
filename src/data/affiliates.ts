@@ -68,7 +68,7 @@ export const affiliates = {
     label: 'Upside',
     url: null,
     context:
-      'Gas cashback and fuel-points comparisons; in-app referral code 83P69 only (affiliate application pending)',
+      'Gas cashback and fuel-points comparisons; destination pending affiliate verification',
     status: 'url-pending',
   },
   'gumroad-price-book': {

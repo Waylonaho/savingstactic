@@ -24,14 +24,14 @@ spec.loader.exec_module(engine)
 
 
 APPROVED_URLS = tuple(engine.APPROVED_AMAZON_URLS)
-APPROVED_URL = next(url for url in APPROVED_URLS if "B07K88K67M" in url)
+APPROVED_URL = next(url for url in APPROVED_URLS if "B0DHH3JRLR" in url)
 AMAZON_HOST = "amazon" + ".com"
 UNAPPROVED_ASIN = "B08" + "CZ82464"
 INVALID_URL = f"https://www.{AMAZON_HOST}/dp/{UNAPPROVED_ASIN}?tag=savingstactic-20"
 
 
 def negative_urls() -> dict[str, str]:
-    base = f"https://www.{AMAZON_HOST}/dp/B07K88K67M"
+    base = f"https://www.{AMAZON_HOST}/dp/B0DHH3JRLR"
     return {
         "search": f"https://www.{AMAZON_HOST}/s?k=storage+bins&tag=savingstactic-20",
         "wrong tag": f"{base}?tag=other-tag",
@@ -64,6 +64,13 @@ def html_with_amazon(url: str, *, href_syntax: str = "quoted") -> str:
 
 
 class AmazonUrlPolicyTests(unittest.TestCase):
+    def test_approved_and_retired_asins(self):
+        self.assertEqual(engine.APPROVED_AMAZON_ASINS, {"B0DHH3JRLR", "B0CZDX262N", "B004164SRA"})
+        for retired_asin in ("B07K88K67M", "B0B71R1Y9M"):
+            url = f"https://www.{AMAZON_HOST}/dp/{retired_asin}?tag=savingstactic-20"
+            issues = engine.lint_html(html_with_amazon(url))
+            self.assertTrue(any("not an approved exact URL" in issue for issue in issues), issues)
+
     def test_lint_accepts_only_exact_approved_amazon_url(self):
         for approved_url in APPROVED_URLS:
             with self.subTest(url=approved_url):

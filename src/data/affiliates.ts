@@ -9,15 +9,15 @@ export type AffiliateRecord = {
 export const affiliates = {
   'amazon-coupon-wallet': {
     program: 'Amazon Associates',
-    label: 'Accordion coupon and receipt organizer',
-    url: 'https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20',
+    label: 'Nicecho 13-pocket coupon and receipt organizer',
+    url: 'https://www.amazon.com/dp/B0DHH3JRLR?tag=savingstactic-20',
     context: 'Paper coupons, ExtraBucks, Register Rewards, receipt organization',
     status: 'approved',
   },
-  'amazon-b0b71r1y9m': {
+  'amazon-solar-power-station': {
     program: 'Amazon Associates',
-    label: 'Portable solar power station',
-    url: 'https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20',
+    label: 'MARBERO M823 portable power station with solar panel',
+    url: 'https://www.amazon.com/dp/B0CZDX262N?tag=savingstactic-20',
     context: 'Power outage and emergency gear guides',
     status: 'approved',
   },

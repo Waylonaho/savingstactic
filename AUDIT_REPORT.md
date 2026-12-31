@@ -130,9 +130,9 @@ The typed source of truth is [`src/data/affiliates.ts`](./src/data/affiliates.ts
 
 **Removed or replaced: 34 source URL occurrences.** The inventory records 25 generic Amazon search URLs, 3 unapproved direct Amazon ASINs, 2 cred.ai referrals, 1 unverified Upside tracking URL, 2 unrecognized Ibotta/Fetch terms/referral URLs, and 1 Gumroad product URL pending verification. Generic `amazon.com/s?k=...` links are no longer used for editorial affiliate placements. The 3 unapproved ASINs were replaced only where an approved direct-ASIN registry entry was appropriate; otherwise the offer CTA was removed.
 
-Current approved registry entries:
+Registry entries recorded in this historical audit (see the registry for current entries):
 
-- Amazon direct ASINs: `amazon-coupon-wallet` (B07K88K67M), `amazon-b0b71r1y9m` (B0B71R1Y9M), and `amazon-b004164sra` (B004164SRA).
+- Amazon direct ASINs at the time: `amazon-coupon-wallet` (B07K88K67M) and `amazon-b0b71r1y9m` (B0B71R1Y9M), both since retired after returning 404, and `amazon-b004164sra` (B004164SRA).
 - Ibotta (`ibotta`), Fetch (`fetch`), Rakuten (`rakuten`), and PrizeRebel (`prizerebel`) use the approved destinations recorded in the registry.
 - Upside (`upside`) and the Gumroad price-book product remain URL-pending; the personal Upside referral code was removed from public content after Upside terms prohibited publishing it on a website or blog; no tracking or product URL is invented. The unsupported ledger-page receipt-organizer/scanner CTAs and Gumroad CTA were removed.
 

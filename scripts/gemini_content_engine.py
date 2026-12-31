@@ -32,7 +32,7 @@ ALREADY_DONE_MANUALLY = [
 
 HANDOFF_STATE: dict[str, str] = {}
 
-APPROVED_AMAZON_ASINS = frozenset({"B07K88K67M", "B0B71R1Y9M", "B004164SRA"})
+APPROVED_AMAZON_ASINS = frozenset({"B0DHH3JRLR", "B0CZDX262N", "B004164SRA"})
 APPROVED_AMAZON_URLS = frozenset(
     f"https://www.amazon.com/dp/{asin}?tag=savingstactic-20"
     for asin in APPROVED_AMAZON_ASINS
@@ -41,7 +41,7 @@ APPROVED_AMAZON_URLS = frozenset(
 AFFILIATE_POOL = {
     "coupon_wallet": {
         "label": "accordion coupon and receipt organizer wallet",
-        "url": "https://www.amazon.com/dp/B07K88K67M?tag=savingstactic-20",
+        "url": "https://www.amazon.com/dp/B0DHH3JRLR?tag=savingstactic-20",
         "note": "Weave naturally into advice about keeping paper coupons, ExtraBucks/Register Rewards slips, and itemized receipts sorted by expiration date.",
     },
     "kitchen_scale": {
@@ -51,7 +51,7 @@ AFFILIATE_POOL = {
     },
     "solar_power": {
         "label": "portable solar power station",
-        "url": "https://www.amazon.com/dp/B0B71R1Y9M?tag=savingstactic-20",
+        "url": "https://www.amazon.com/dp/B0CZDX262N?tag=savingstactic-20",
         "note": "Weave naturally into emergency outage preparedness and backup power cost comparisons.",
     },
     "ibotta": {

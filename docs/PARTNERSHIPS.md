@@ -13,6 +13,15 @@ The four emails below were sent from `partners@savingstactic.com` through Brevo 
 | Upside | `affiliate@upside.com`; [official terms](https://www.upside.com/data-and-security/terms) | Skipped Impact; inquiry sent for a non-Impact route. The registry has no approved destination URL. | `<202612310942.54336690293@smtp-relay.mailin.fr>` | 2027-01-07 |
 | Rocket Money | `affiliates@rocketmoney.com`; [affiliate page](https://www.rocketmoney.com/affiliates) | Skipped Impact; inquiry sent for a non-Impact route. Application and approval pending. | `<202612310942.57530860037@smtp-relay.mailin.fr>` | 2027-01-07 |
 
+## Website and property checks — 2026-12-31
+
+| Network | Account or application email | Website and identifier | Result and remaining action |
+| --- | --- | --- | --- |
+| CJ Affiliate | `waylonaho.sfg@gmail.com` | Existing active SavingsTactic website property `101910208`, URL `https://savingstactic.com` | Already present. The Experian terms screen identifies CJ publisher account `8083881`, not a specific promotional property; confirm SavingsTactic association before applying. |
+| Awin | `waylonaho@gmail.com` | Added `https://www.savingstactic.com` under existing Field Season HQ publisher account `2414755`; promotional-space DOM item ID `3698533` | Saved and confirmed after reload. Ownership verification is pending: deploy Awin's exact verification file from this branch, then on [Promotional Spaces](https://ui.awin.com/awin/affiliate/2414755/profile-promotional) use the site's **Verify** control and click **Verify Site**. [Awin says site verification is not currently mandatory](https://success.awin.com/s/article/how-do-i-verify-my-sites); the owner nevertheless requested it. Confirm the intended publisher account before any Credit Karma application. |
+| IdentityIQ / Everflow | `partners@savingstactic.com` (application contact) | Staged form: `www.savingstactic.com` and promotional URL `www.savingstactic.com/credit/`; no property ID shown | Already entered in the unsubmitted form. Complete deferred payout fields and review terms; the form has not established a separate publisher account or property. |
+| SmartCredit / PartnerHub | `partners@savingstactic.com` (application contact) | Staged form: `https://www.savingstactic.com`; no property ID shown | Already entered in the unsubmitted form. Review final permissions and decide whether to submit; no separate publisher account or property has been established. |
+
 ## Staged applications and previous inquiry
 
 ### SmartCredit — PartnerHub
@@ -32,18 +41,18 @@ The four emails below were sent from `partners@savingstactic.com` through Brevo 
 ### Experian — CJ Affiliate
 
 - **Application:** [CJ advertiser join screen](https://members.cj.com/member/accounts/publisher/affiliations/joinprograms.do?onJoin=clickSearch&advertiserId=2591819&publisherId=8083881&norefresh=true); advertiser ID `2591819`.
-- **Status:** Staged at Experian special legal terms; not accepted or submitted. SavingsTactic promotional property ID `101910208` exists, but its association with this join screen was not confirmed.
+- **Status:** Staged at Experian special legal terms; not accepted or submitted. SavingsTactic promotional property ID `101910208` is active with URL `https://savingstactic.com`, but its association with this join screen was not confirmed. The join URL identifies publisher account `8083881`, which is not the same identifier as the promotional property.
 - **Exact next click/review needed from me:** Verify the application is associated with SavingsTactic rather than Field Season HQ, review Experian's terms and restrictions, and decide whether to click **Accept and Apply**.
 - **Sent / follow-up:** No application sent; follow-up date not yet applicable.
 
 ### Credit Karma — Awin
 
-- **Network/listing:** Awin; advertiser ID `66532`. The observed account is Field Season HQ, publisher ID `2414755`.
-- **Status:** Not joined; no Credit Karma application submitted. Do not apply under Field Season HQ.
-- **Exact next click/review needed from me:** Set up or verify a distinct SavingsTactic publisher account and its property, then find Credit Karma in that account, review its current terms and decide whether to apply. Do not apply until Awin confirms the desired account/property association.
+- **Network/listing:** Awin; advertiser ID `66532`. The observed account is Field Season HQ, publisher ID `2414755`; SavingsTactic is now listed there as a promotional space, DOM item ID `3698533`.
+- **Status:** Not joined; no Credit Karma application submitted. The site addition did not create a separate SavingsTactic publisher account. Site ownership verification remains pending deployment and Awin's re-check.
+- **Exact next click/review needed from me:** Confirm the intended publisher account and property before any Credit Karma application. If a separate SavingsTactic account is preferred, set it up first. Review Credit Karma's current terms and decide whether to apply; do not apply under Field Season HQ without explicit authorization.
 - **Observed Awin setup paths:**
   1. From the [user dashboard](https://ui.awin.com/user), choose **Create new publisher account**. The [account setup page](https://ui.awin.com/publisher-signup/us/awin/step1) asks for **Company Name** and **Tax Residency**, followed by displayed stages **Promotional Type**, **Promotional Space**, and **Verification**. The later fields and any verification requirements were not inspected or completed.
-  2. Alternatively, the existing Field Season HQ account has **Account → Promotional Spaces → Add Content Site** ([page](https://ui.awin.com/awin/affiliate/2414755/profile-promotional)). Its form asks for **Promotional Space URL**, **Description**, and **Sectors**, including **Finance & Insurance**, then **Add**. This adds a site to the existing Field Season HQ publisher account; it does **not** establish a separate SavingsTactic publisher account or confirm which account an advertiser application would use. No site was added.
+  2. In the existing Field Season HQ account, **Account → Promotional Spaces → Add Content Site** ([page](https://ui.awin.com/awin/affiliate/2414755/profile-promotional)) was used to add `https://www.savingstactic.com`, with Finance & Insurance sectors Credit Cards and Personal Banking. This does **not** establish a separate SavingsTactic publisher account or confirm which account an advertiser application would use.
 - **Sent / follow-up:** No application sent; follow-up date not yet applicable.
 
 ### Grow Credit — direct inquiry

@@ -7,6 +7,7 @@ import time
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
 from google import genai
@@ -31,6 +32,12 @@ ALREADY_DONE_MANUALLY = [
 
 HANDOFF_STATE: dict[str, str] = {}
 
+APPROVED_AMAZON_ASINS = frozenset({"B07K88K67M", "B0B71R1Y9M", "B004164SRA"})
+APPROVED_AMAZON_URLS = frozenset(
+    f"https://www.amazon.com/dp/{asin}?tag=savingstactic-20"
+    for asin in APPROVED_AMAZON_ASINS
+)
+
 AFFILIATE_POOL = {
     "coupon_wallet": {
         "label": "accordion coupon and receipt organizer wallet",
@@ -41,11 +48,6 @@ AFFILIATE_POOL = {
         "label": "digital kitchen scale",
         "url": "https://www.amazon.com/dp/B004164SRA?tag=savingstactic-20",
         "note": "Weave naturally into advice about weighing net ounces/grams to catch shrinkflation or verify bulk unit prices.",
-    },
-    "storage_bins": {
-        "label": "stackable clear pantry bins",
-        "url": "https://www.amazon.com/dp/B08CZ82464?tag=savingstactic-20",
-        "note": "Weave naturally into advice about organizing stock-up sale purchases so items get used before expiring.",
     },
     "solar_power": {
         "label": "portable solar power station",
@@ -61,11 +63,6 @@ AFFILIATE_POOL = {
         "label": "Fetch (referral code M9PDUJ)",
         "url": "https://referral.fetch.com/vvv3/referralemail",
         "note": "Mention naturally when discussing scanning itemized receipts for baseline points; note code M9PDUJ.",
-    },
-    "upside": {
-        "label": "Upside (referral code 83P69)",
-        "url": "https://upside.app.link/5oQtMmg836b",
-        "note": "Mention naturally when discussing fuel cash-back stacking or gas station offers; note claiming the offer before paying and code 83P69.",
     },
     "rakuten": {
         "label": "Rakuten",
@@ -223,7 +220,7 @@ def select_affiliate_matches(rel_path: str, text_hint: str = "") -> list[dict]:
         return [AFFILIATE_POOL["solar_power"]]
 
     if any(k in s for k in ["fuel-points", "gas-cash-back", "upside"]):
-        picks = [AFFILIATE_POOL["upside"]]
+        picks = []
         if any(k in s for k in ["grocery", "receipt", "kroger"]):
             picks.append(AFFILIATE_POOL["ibotta"])
         return picks[:2]
@@ -267,6 +264,40 @@ def extract_html(text: str) -> str:
     return re.sub(r"\bWaylon\s+Aho\b", "SavingsTactic Editorial Desk", cleaned)
 
 
+class _HrefCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.hrefs: list[str] = []
+
+    def _collect(self, attrs: list[tuple[str, str | None]]) -> None:
+        for name, value in attrs:
+            if name.lower() == "href" and value is not None:
+                self.hrefs.append(value.strip())
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._collect(attrs)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self._collect(attrs)
+
+
+def _amazon_hrefs(html_str: str) -> list[str]:
+    parser = _HrefCollector()
+    parser.feed(html_str)
+    parser.close()
+    amazon_hrefs = []
+    for href in parser.hrefs:
+        parsed = urlparse(href)
+        hostname = (parsed.hostname or "").lower().rstrip(".")
+        if not hostname:
+            # Scheme-less hrefs such as www.amazon.com/dp/... parse as a path.
+            leading = href.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0]
+            hostname = leading.split(":", 1)[0].lower().rstrip(".")
+        if hostname == "amazon.com" or hostname.endswith(".amazon.com") or hostname == "amzn.to":
+            amazon_hrefs.append(href)
+    return amazon_hrefs
+
+
 def lint_html(html_str: str) -> list[str]:
     problems = []
     if "<!DOCTYPE html>" not in html_str or "</html>" not in html_str:
@@ -281,17 +312,22 @@ def lint_html(html_str: str) -> list[str]:
         problems.append("Missing HTML table")
     if "/authors.html" not in html_str or "/affiliate-disclosure.html" not in html_str:
         problems.append("Missing byline/footer links to /authors.html or /affiliate-disclosure.html")
-    if re.search(r"tag=savingstactic-20", html_str):
+    html_without_href_values = re.sub(
+        r"(\bhref\s*=\s*)([\"']).*?\2",
+        r"\1\2\2",
+        html_str,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if re.search(r"tag=savingstactic-20", html_without_href_values):
         problems.append("Avoid printing raw tag=savingstactic-20 in visible text")
 
     bold_colon_bullets = re.findall(r"<li[^>]*>\s*<(?:strong|b)>[^<]{2,60}:</(?:strong|b)>", html_str, flags=re.IGNORECASE)
     if len(bold_colon_bullets) > 6:
         problems.append(f"Too many repetitive 'Bold Lead-In:' bullet items ({len(bold_colon_bullets)}); convert most into natural editorial prose paragraphs")
 
-    amazon_links = re.findall(r'href=["\'](https?://(?:www\.)?amazon\.com/[^"\']*)["\']', html_str, flags=re.IGNORECASE)
-    for url in amazon_links:
-        if "tag=savingstactic-20" not in url:
-            problems.append(f"Amazon link missing tag=savingstactic-20: {url}")
+    for url in _amazon_hrefs(html_str):
+        if url not in APPROVED_AMAZON_URLS:
+            problems.append(f"Amazon link is not an approved exact URL: {url}")
 
     external_promo_links = re.findall(
         r'<a\b([^>]*)href=["\'](https?://(?:www\.)?(?:amazon\.com|ibotta\.onelink\.me|referral\.fetch\.com|rakuten\.com|upside\.app\.link|prizerebel\.com)[^"\']*)["\']([^>]*)>',
@@ -682,14 +718,15 @@ HTML TO REFINE:
     )
 
     refined = extract_html(refined_text or "")
-    if "<!DOCTYPE html>" in refined and "</html>" in refined and len(refined) >= 2800:
+    refined_issues = lint_html(refined) if refined else ["Empty refinement output"]
+    if not refined_issues:
         return refined
 
-    if "<!DOCTYPE html>" in candidate and "</html>" in candidate and len(candidate) >= 2800:
-        print(f"Refinement pass did not improve {task_key} ({'; '.join(issues)}); keeping validated candidate HTML.")
+    if not lint_html(candidate):
+        print(f"Refinement pass did not improve {task_key} ({'; '.join(refined_issues)}); keeping validated candidate HTML.")
         return candidate
 
-    print(f"Candidate HTML for {task_key} failed validation ({'; '.join(issues)}); skipping write.")
+    print(f"Refined HTML for {task_key} failed validation ({'; '.join(refined_issues)}); skipping write.")
     return None
 
 

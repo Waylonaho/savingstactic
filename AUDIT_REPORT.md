@@ -134,7 +134,7 @@ Current approved registry entries:
 
 - Amazon direct ASINs: `amazon-coupon-wallet` (B07K88K67M), `amazon-b0b71r1y9m` (B0B71R1Y9M), and `amazon-b004164sra` (B004164SRA).
 - Ibotta (`ibotta`), Fetch (`fetch`), Rakuten (`rakuten`), and PrizeRebel (`prizerebel`) use the approved destinations recorded in the registry.
-- Upside (`upside`, code `83P69`) and the Gumroad price-book product remain URL-pending; no tracking or product URL is invented. The unsupported ledger-page receipt-organizer/scanner CTAs and Gumroad CTA were removed.
+- Upside (`upside`) and the Gumroad price-book product remain URL-pending; the personal Upside referral code was removed from public content after Upside terms prohibited publishing it on a website or blog; no tracking or product URL is invented. The unsupported ledger-page receipt-organizer/scanner CTAs and Gumroad CTA were removed.
 
 **29 migrated routes are marked with approved affiliate placements:**
 
